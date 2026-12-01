@@ -1,0 +1,549 @@
+{
+ "source": "https://poe2db.tw/kr/Modifiers",
+ "license": "CC BY-NC-SA 3.0 (poe2db.tw)",
+ "fetched_at": "2026-12-01T12:28:34.719Z",
+ "language": "kr",
+ "note": "normal (기본) prefix/suffix only. weight is per item class (poe2db estimate).",
+ "classes": [
+  {
+   "group": "한손 무기",
+   "name": "클로",
+   "slug": "Claws",
+   "prefix_families": 8,
+   "suffix_families": 14,
+   "mod_count": 150,
+   "file": "by_class/Claws.json"
+  },
+  {
+   "group": "한손 무기",
+   "name": "단검",
+   "slug": "Daggers",
+   "prefix_families": 8,
+   "suffix_families": 15,
+   "mod_count": 158,
+   "file": "by_class/Daggers.json"
+  },
+  {
+   "group": "한손 무기",
+   "name": "마법봉",
+   "slug": "Wands",
+   "prefix_families": 11,
+   "suffix_families": 18,
+   "mod_count": 185,
+   "file": "by_class/Wands.json"
+  },
+  {
+   "group": "한손 무기",
+   "name": "한손 검",
+   "slug": "One_Hand_Swords",
+   "prefix_families": 8,
+   "suffix_families": 15,
+   "mod_count": 158,
+   "file": "by_class/One_Hand_Swords.json"
+  },
+  {
+   "group": "한손 무기",
+   "name": "한손 도끼",
+   "slug": "One_Hand_Axes",
+   "prefix_families": 8,
+   "suffix_families": 14,
+   "mod_count": 150,
+   "file": "by_class/One_Hand_Axes.json"
+  },
+  {
+   "group": "한손 무기",
+   "name": "한손 철퇴",
+   "slug": "One_Hand_Maces",
+   "prefix_families": 8,
+   "suffix_families": 14,
+   "mod_count": 150,
+   "file": "by_class/One_Hand_Maces.json"
+  },
+  {
+   "group": "한손 무기",
+   "name": "셉터",
+   "slug": "Sceptres",
+   "prefix_families": 8,
+   "suffix_families": 14,
+   "mod_count": 150,
+   "file": "by_class/Sceptres.json"
+  },
+  {
+   "group": "한손 무기",
+   "name": "창",
+   "slug": "Spears",
+   "prefix_families": 8,
+   "suffix_families": 16,
+   "mod_count": 162,
+   "file": "by_class/Spears.json"
+  },
+  {
+   "group": "한손 무기",
+   "name": "도리깨",
+   "slug": "Flails",
+   "prefix_families": 8,
+   "suffix_families": 15,
+   "mod_count": 158,
+   "file": "by_class/Flails.json"
+  },
+  {
+   "group": "양손 무기",
+   "name": "활",
+   "slug": "Bows",
+   "prefix_families": 8,
+   "suffix_families": 13,
+   "mod_count": 140,
+   "file": "by_class/Bows.json"
+  },
+  {
+   "group": "양손 무기",
+   "name": "지팡이",
+   "slug": "Staves",
+   "prefix_families": 11,
+   "suffix_families": 18,
+   "mod_count": 185,
+   "file": "by_class/Staves.json"
+  },
+  {
+   "group": "양손 무기",
+   "name": "양손 검",
+   "slug": "Two_Hand_Swords",
+   "prefix_families": 8,
+   "suffix_families": 15,
+   "mod_count": 158,
+   "file": "by_class/Two_Hand_Swords.json"
+  },
+  {
+   "group": "양손 무기",
+   "name": "양손 도끼",
+   "slug": "Two_Hand_Axes",
+   "prefix_families": 8,
+   "suffix_families": 14,
+   "mod_count": 150,
+   "file": "by_class/Two_Hand_Axes.json"
+  },
+  {
+   "group": "양손 무기",
+   "name": "양손 철퇴",
+   "slug": "Two_Hand_Maces",
+   "prefix_families": 8,
+   "suffix_families": 14,
+   "mod_count": 150,
+   "file": "by_class/Two_Hand_Maces.json"
+  },
+  {
+   "group": "양손 무기",
+   "name": "육척봉",
+   "slug": "Quarterstaves",
+   "prefix_families": 8,
+   "suffix_families": 15,
+   "mod_count": 158,
+   "file": "by_class/Quarterstaves.json"
+  },
+  {
+   "group": "양손 무기",
+   "name": "쇠뇌",
+   "slug": "Crossbows",
+   "prefix_families": 8,
+   "suffix_families": 14,
+   "mod_count": 146,
+   "file": "by_class/Crossbows.json"
+  },
+  {
+   "group": "양손 무기",
+   "name": "덫",
+   "slug": "Traps",
+   "prefix_families": 8,
+   "suffix_families": 12,
+   "mod_count": 143,
+   "file": "by_class/Traps.json"
+  },
+  {
+   "group": "양손 무기",
+   "name": "부적",
+   "slug": "Talismans",
+   "prefix_families": 8,
+   "suffix_families": 15,
+   "mod_count": 158,
+   "file": "by_class/Talismans.json"
+  },
+  {
+   "group": "장신구",
+   "name": "목걸이",
+   "slug": "Amulets",
+   "prefix_families": 12,
+   "suffix_families": 21,
+   "mod_count": 209,
+   "file": "by_class/Amulets.json"
+  },
+  {
+   "group": "장신구",
+   "name": "반지",
+   "slug": "Rings",
+   "prefix_families": 13,
+   "suffix_families": 18,
+   "mod_count": 203,
+   "file": "by_class/Rings.json"
+  },
+  {
+   "group": "허리띠",
+   "name": "허리띠",
+   "slug": "Belts",
+   "prefix_families": 7,
+   "suffix_families": 11,
+   "mod_count": 135,
+   "file": "by_class/Belts.json"
+  },
+  {
+   "group": "장갑",
+   "name": "장갑(str)",
+   "slug": "Gloves_str",
+   "prefix_families": 10,
+   "suffix_families": 17,
+   "mod_count": 182,
+   "file": "by_class/Gloves_str.json"
+  },
+  {
+   "group": "장갑",
+   "name": "장갑(dex)",
+   "slug": "Gloves_dex",
+   "prefix_families": 10,
+   "suffix_families": 16,
+   "mod_count": 174,
+   "file": "by_class/Gloves_dex.json"
+  },
+  {
+   "group": "장갑",
+   "name": "장갑(int)",
+   "slug": "Gloves_int",
+   "prefix_families": 10,
+   "suffix_families": 17,
+   "mod_count": 178,
+   "file": "by_class/Gloves_int.json"
+  },
+  {
+   "group": "장갑",
+   "name": "장갑(str_dex)",
+   "slug": "Gloves_str_dex",
+   "prefix_families": 10,
+   "suffix_families": 18,
+   "mod_count": 184,
+   "file": "by_class/Gloves_str_dex.json"
+  },
+  {
+   "group": "장갑",
+   "name": "장갑(str_int)",
+   "slug": "Gloves_str_int",
+   "prefix_families": 10,
+   "suffix_families": 19,
+   "mod_count": 188,
+   "file": "by_class/Gloves_str_int.json"
+  },
+  {
+   "group": "장갑",
+   "name": "장갑(dex_int)",
+   "slug": "Gloves_dex_int",
+   "prefix_families": 10,
+   "suffix_families": 18,
+   "mod_count": 180,
+   "file": "by_class/Gloves_dex_int.json"
+  },
+  {
+   "group": "장화",
+   "name": "장화(str)",
+   "slug": "Boots_str",
+   "prefix_families": 6,
+   "suffix_families": 13,
+   "mod_count": 129,
+   "file": "by_class/Boots_str.json"
+  },
+  {
+   "group": "장화",
+   "name": "장화(dex)",
+   "slug": "Boots_dex",
+   "prefix_families": 6,
+   "suffix_families": 13,
+   "mod_count": 129,
+   "file": "by_class/Boots_dex.json"
+  },
+  {
+   "group": "장화",
+   "name": "장화(int)",
+   "slug": "Boots_int",
+   "prefix_families": 6,
+   "suffix_families": 13,
+   "mod_count": 125,
+   "file": "by_class/Boots_int.json"
+  },
+  {
+   "group": "장화",
+   "name": "장화(str_dex)",
+   "slug": "Boots_str_dex",
+   "prefix_families": 6,
+   "suffix_families": 15,
+   "mod_count": 139,
+   "file": "by_class/Boots_str_dex.json"
+  },
+  {
+   "group": "장화",
+   "name": "장화(str_int)",
+   "slug": "Boots_str_int",
+   "prefix_families": 6,
+   "suffix_families": 15,
+   "mod_count": 135,
+   "file": "by_class/Boots_str_int.json"
+  },
+  {
+   "group": "장화",
+   "name": "장화(dex_int)",
+   "slug": "Boots_dex_int",
+   "prefix_families": 6,
+   "suffix_families": 15,
+   "mod_count": 135,
+   "file": "by_class/Boots_dex_int.json"
+  },
+  {
+   "group": "갑옷",
+   "name": "갑옷(str)",
+   "slug": "Body_Armours_str",
+   "prefix_families": 7,
+   "suffix_families": 12,
+   "mod_count": 144,
+   "file": "by_class/Body_Armours_str.json"
+  },
+  {
+   "group": "갑옷",
+   "name": "갑옷(dex)",
+   "slug": "Body_Armours_dex",
+   "prefix_families": 7,
+   "suffix_families": 12,
+   "mod_count": 144,
+   "file": "by_class/Body_Armours_dex.json"
+  },
+  {
+   "group": "갑옷",
+   "name": "갑옷(int)",
+   "slug": "Body_Armours_int",
+   "prefix_families": 7,
+   "suffix_families": 12,
+   "mod_count": 141,
+   "file": "by_class/Body_Armours_int.json"
+  },
+  {
+   "group": "갑옷",
+   "name": "갑옷(str_dex)",
+   "slug": "Body_Armours_str_dex",
+   "prefix_families": 7,
+   "suffix_families": 14,
+   "mod_count": 155,
+   "file": "by_class/Body_Armours_str_dex.json"
+  },
+  {
+   "group": "갑옷",
+   "name": "갑옷(str_int)",
+   "slug": "Body_Armours_str_int",
+   "prefix_families": 7,
+   "suffix_families": 14,
+   "mod_count": 152,
+   "file": "by_class/Body_Armours_str_int.json"
+  },
+  {
+   "group": "갑옷",
+   "name": "갑옷(dex_int)",
+   "slug": "Body_Armours_dex_int",
+   "prefix_families": 7,
+   "suffix_families": 14,
+   "mod_count": 152,
+   "file": "by_class/Body_Armours_dex_int.json"
+  },
+  {
+   "group": "갑옷",
+   "name": "갑옷(str_dex_int)",
+   "slug": "Body_Armours_str_dex_int",
+   "prefix_families": 10,
+   "suffix_families": 16,
+   "mod_count": 203,
+   "file": "by_class/Body_Armours_str_dex_int.json"
+  },
+  {
+   "group": "투구",
+   "name": "투구(str)",
+   "slug": "Helmets_str",
+   "prefix_families": 8,
+   "suffix_families": 13,
+   "mod_count": 137,
+   "file": "by_class/Helmets_str.json"
+  },
+  {
+   "group": "투구",
+   "name": "투구(dex)",
+   "slug": "Helmets_dex",
+   "prefix_families": 8,
+   "suffix_families": 13,
+   "mod_count": 137,
+   "file": "by_class/Helmets_dex.json"
+  },
+  {
+   "group": "투구",
+   "name": "투구(int)",
+   "slug": "Helmets_int",
+   "prefix_families": 8,
+   "suffix_families": 12,
+   "mod_count": 125,
+   "file": "by_class/Helmets_int.json"
+  },
+  {
+   "group": "투구",
+   "name": "투구(str_dex)",
+   "slug": "Helmets_str_dex",
+   "prefix_families": 8,
+   "suffix_families": 15,
+   "mod_count": 147,
+   "file": "by_class/Helmets_str_dex.json"
+  },
+  {
+   "group": "투구",
+   "name": "투구(str_int)",
+   "slug": "Helmets_str_int",
+   "prefix_families": 8,
+   "suffix_families": 14,
+   "mod_count": 135,
+   "file": "by_class/Helmets_str_int.json"
+  },
+  {
+   "group": "투구",
+   "name": "투구(dex_int)",
+   "slug": "Helmets_dex_int",
+   "prefix_families": 8,
+   "suffix_families": 14,
+   "mod_count": 135,
+   "file": "by_class/Helmets_dex_int.json"
+  },
+  {
+   "group": "보조 장비",
+   "name": "화살통",
+   "slug": "Quivers",
+   "prefix_families": 7,
+   "suffix_families": 9,
+   "mod_count": 100,
+   "file": "by_class/Quivers.json"
+  },
+  {
+   "group": "보조 장비",
+   "name": "방패(str)",
+   "slug": "Shields_str",
+   "prefix_families": 6,
+   "suffix_families": 14,
+   "mod_count": 123,
+   "file": "by_class/Shields_str.json"
+  },
+  {
+   "group": "보조 장비",
+   "name": "방패(str_dex)",
+   "slug": "Shields_str_dex",
+   "prefix_families": 6,
+   "suffix_families": 16,
+   "mod_count": 134,
+   "file": "by_class/Shields_str_dex.json"
+  },
+  {
+   "group": "보조 장비",
+   "name": "방패(str_int)",
+   "slug": "Shields_str_int",
+   "prefix_families": 6,
+   "suffix_families": 16,
+   "mod_count": 132,
+   "file": "by_class/Shields_str_int.json"
+  },
+  {
+   "group": "보조 장비",
+   "name": "버클러",
+   "slug": "Bucklers",
+   "prefix_families": 6,
+   "suffix_families": 13,
+   "mod_count": 118,
+   "file": "by_class/Bucklers.json"
+  },
+  {
+   "group": "보조 장비",
+   "name": "집중구",
+   "slug": "Foci",
+   "prefix_families": 10,
+   "suffix_families": 12,
+   "mod_count": 140,
+   "file": "by_class/Foci.json"
+  },
+  {
+   "group": "주얼",
+   "name": "루비",
+   "slug": "Ruby",
+   "prefix_families": 29,
+   "suffix_families": 21,
+   "mod_count": 50,
+   "file": "by_class/Ruby.json"
+  },
+  {
+   "group": "주얼",
+   "name": "에메랄드",
+   "slug": "Emerald",
+   "prefix_families": 30,
+   "suffix_families": 44,
+   "mod_count": 74,
+   "file": "by_class/Emerald.json"
+  },
+  {
+   "group": "주얼",
+   "name": "사파이어",
+   "slug": "Sapphire",
+   "prefix_families": 23,
+   "suffix_families": 35,
+   "mod_count": 58,
+   "file": "by_class/Sapphire.json"
+  },
+  {
+   "group": "주얼",
+   "name": "다이아몬드",
+   "slug": "Diamond",
+   "prefix_families": 70,
+   "suffix_families": 90,
+   "mod_count": 160,
+   "file": "by_class/Diamond.json"
+  },
+  {
+   "group": "주얼",
+   "name": "오래된 루비",
+   "slug": "Time-Lost_Ruby",
+   "prefix_families": 31,
+   "suffix_families": 22,
+   "mod_count": 53,
+   "file": "by_class/Time-Lost_Ruby.json"
+  },
+  {
+   "group": "주얼",
+   "name": "오래된 에메랄드",
+   "slug": "Time-Lost_Emerald",
+   "prefix_families": 32,
+   "suffix_families": 45,
+   "mod_count": 77,
+   "file": "by_class/Time-Lost_Emerald.json"
+  },
+  {
+   "group": "주얼",
+   "name": "오래된 사파이어",
+   "slug": "Time-Lost_Sapphire",
+   "prefix_families": 25,
+   "suffix_families": 35,
+   "mod_count": 60,
+   "file": "by_class/Time-Lost_Sapphire.json"
+  },
+  {
+   "group": "주얼",
+   "name": "오래된 다이아몬드",
+   "slug": "Time-Lost_Diamond",
+   "prefix_families": 72,
+   "suffix_families": 88,
+   "mod_count": 160,
+   "file": "by_class/Time-Lost_Diamond.json"
+  }
+ ]
+}

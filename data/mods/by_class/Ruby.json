@@ -1,0 +1,1612 @@
+{
+ "group": "주얼",
+ "name": "루비",
+ "slug": "Ruby",
+ "url": "https://poe2db.tw/kr/Ruby#ModifiersCalc",
+ "source": "https://poe2db.tw/kr/Modifiers",
+ "license": "CC BY-NC-SA 3.0 (poe2db.tw)",
+ "fetched_at": "2026-12-01T12:28:34.719Z",
+ "prefix": [
+  {
+   "family": [
+    "Thorns"
+   ],
+   "template": "가시 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelThorns",
+     "name": "보복하는",
+     "level": 1,
+     "family": [
+      "Thorns"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "가시 피해 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "ExertedAttackDamage"
+   ],
+   "template": "강화된 공격이 주는 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelEmpoweredAttackDamage",
+     "name": "강화하는",
+     "level": 1,
+     "family": [
+      "ExertedAttackDamage"
+     ],
+     "tags": [
+      "damage",
+      "attack"
+     ],
+     "text": [
+      "강화된 공격이 주는 피해 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MaximumRage"
+   ],
+   "template": "격노 최대치 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMaximumRage",
+     "name": "분노한",
+     "level": 1,
+     "family": [
+      "MaximumRage"
+     ],
+     "tags": [],
+     "text": [
+      "격노 최대치 +(1—2)"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncisionChance"
+   ],
+   "template": "공격 명중 시 #%의 확률로 절개 적용",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelIncisionChance",
+     "name": "절개",
+     "level": 1,
+     "family": [
+      "IncisionChance"
+     ],
+     "tags": [
+      "physical",
+      "ailment"
+     ],
+     "text": [
+      "공격 명중 시 (15—25)%의 확률로 절개 적용"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        25
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "AttackDamage"
+   ],
+   "template": "공격 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelAttackDamage",
+     "name": "전투",
+     "level": 1,
+     "family": [
+      "AttackDamage"
+     ],
+     "tags": [
+      "damage",
+      "attack"
+     ],
+     "text": [
+      "공격 피해 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MeleeDamage"
+   ],
+   "template": "근접 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMeleeDamage",
+     "name": "부딪히는",
+     "level": 1,
+     "family": [
+      "MeleeDamage"
+     ],
+     "tags": [
+      "damage",
+      "attack"
+     ],
+     "text": [
+      "근접 피해 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "BannerArea"
+   ],
+   "template": "깃발 스킬의 효과 범위 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelBannerArea",
+     "name": "재집결의",
+     "level": 1,
+     "family": [
+      "BannerArea"
+     ],
+     "tags": [],
+     "text": [
+      "깃발 스킬의 효과 범위 (6—16)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        16
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreasedBlockChance"
+   ],
+   "template": "막기 확률 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelBlock",
+     "name": "보호하는",
+     "level": 1,
+     "family": [
+      "IncreasedBlockChance"
+     ],
+     "tags": [],
+     "text": [
+      "막기 확률 (3—7)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        7
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "BleedChanceIncrease"
+   ],
+   "template": "명중 시 #%의 확률로 출혈 유발",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelBleedingChance",
+     "name": "출혈",
+     "level": 1,
+     "family": [
+      "BleedChanceIncrease"
+     ],
+     "tags": [
+      "physical",
+      "ailment"
+     ],
+     "text": [
+      "명중 시 (3—7)%의 확률로 출혈 유발"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        7
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreasedPhysicalDamageReductionRatingPercent"
+   ],
+   "template": "방어도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelArmour",
+     "name": "장갑을 두른",
+     "level": 1,
+     "family": [
+      "IncreasedPhysicalDamageReductionRatingPercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MinionLife"
+   ],
+   "template": "소환수 최대 생명력 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMinionLife",
+     "name": "천운이 따르는",
+     "level": 1,
+     "family": [
+      "MinionLife"
+     ],
+     "tags": [
+      "life",
+      "minion"
+     ],
+     "text": [
+      "소환수 최대 생명력 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MinionAreaOfEffect"
+   ],
+   "template": "소환수 효과 범위 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMinionArea",
+     "name": "동반",
+     "level": 1,
+     "family": [
+      "MinionAreaOfEffect"
+     ],
+     "tags": [
+      "minion"
+     ],
+     "text": [
+      "소환수 효과 범위 (5—8)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        8
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "DamageForm"
+   ],
+   "template": "식물 스킬의 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelPlantDamage",
+     "name": "웃자란",
+     "level": 1,
+     "family": [
+      "DamageForm"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "식물 스킬의 피해 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "DamagevsArmourBrokenEnemies"
+   ],
+   "template": "완전히 파괴된 방어구를 가진 적에게 주는 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelDamagevsArmourBrokenEnemies",
+     "name": "악용하는",
+     "level": 1,
+     "family": [
+      "DamagevsArmourBrokenEnemies"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "완전히 파괴된 방어구를 가진 적에게 주는 피해 (15—25)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        25
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "ElementalDamagePercent"
+   ],
+   "template": "원소 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelElementalDamage",
+     "name": "분광",
+     "level": 1,
+     "family": [
+      "ElementalDamagePercent"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "cold",
+      "lightning"
+     ],
+     "text": [
+      "원소 피해 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "PhysicalDamagePercent"
+   ],
+   "template": "일반 물리 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelPhysicalDamage",
+     "name": "날카로운",
+     "level": 1,
+     "family": [
+      "PhysicalDamagePercent"
+     ],
+     "tags": [
+      "damage",
+      "physical"
+     ],
+     "text": [
+      "일반 물리 피해 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "ShieldArmourIncrease"
+   ],
+   "template": "장착한 방패로 얻는 방어도, 회피, 에너지 보호막 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelShieldDefences",
+     "name": "방어하는",
+     "level": 1,
+     "family": [
+      "ShieldArmourIncrease"
+     ],
+     "tags": [],
+     "text": [
+      "장착한 방패로 얻는 방어도, 회피, 에너지 보호막 (18—32)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        18,
+        32
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IgniteEffect"
+   ],
+   "template": "점화 강도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelIgniteEffect",
+     "name": "화상",
+     "level": 1,
+     "family": [
+      "IgniteEffect"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "ailment"
+     ],
+     "text": [
+      "점화 강도 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "PresenceRadius"
+   ],
+   "template": "접근 효과 범위 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelPresenceRadius",
+     "name": "우상의",
+     "level": 1,
+     "family": [
+      "PresenceRadius"
+     ],
+     "tags": [
+      "aura"
+     ],
+     "text": [
+      "접근 효과 범위 (15—25)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        25
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "SpecificWeaponDamage"
+   ],
+   "template": "철퇴 사용 시 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMaceDamage",
+     "name": "두들기는",
+     "level": 1,
+     "family": [
+      "SpecificWeaponDamage"
+     ],
+     "tags": [
+      "damage",
+      "attack"
+     ],
+     "text": [
+      "철퇴 사용 시 피해 (6—16)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        16
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreasedTotemLife"
+   ],
+   "template": "토템 생명력 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelTotemLife",
+     "name": "조각된",
+     "level": 1,
+     "family": [
+      "IncreasedTotemLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "토템 생명력 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "TotemDamage"
+   ],
+   "template": "토템 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelTotemDamage",
+     "name": "주술사의",
+     "level": 1,
+     "family": [
+      "TotemDamage"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "토템 피해 (10—18)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        18
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "ArmourBreak"
+   ],
+   "template": "파괴되는 방어구 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelArmourBreak",
+     "name": "산산조각의",
+     "level": 1,
+     "family": [
+      "ArmourBreak"
+     ],
+     "tags": [],
+     "text": [
+      "파괴되는 방어구 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "BleedingDamage"
+   ],
+   "template": "플레이어가 유발하는 출혈의 강도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelBleedingEffect",
+     "name": "대량 출혈하는",
+     "level": 1,
+     "family": [
+      "BleedingDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack",
+      "ailment"
+     ],
+     "text": [
+      "플레이어가 유발하는 출혈의 강도 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "FireResistancePenetration"
+   ],
+   "template": "피해가 화염 저항 #% 관통",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelFirePenetration",
+     "name": "이글거리는",
+     "level": 1,
+     "family": [
+      "FireResistancePenetration"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire"
+     ],
+     "text": [
+      "피해가 화염 저항 (5—10)% 관통"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "WarcryDamage"
+   ],
+   "template": "함성 사용 시 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelWarcryDamage",
+     "name": "고함",
+     "level": 1,
+     "family": [
+      "WarcryDamage"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "함성 사용 시 피해 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "DamageForm"
+   ],
+   "template": "형태 변환 상태일 때 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelShapeshiftDamage",
+     "name": "야성적인",
+     "level": 1,
+     "family": [
+      "DamageForm"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "형태 변환 상태일 때 피해 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "FireDamagePercentage"
+   ],
+   "template": "화염 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelFireDamage",
+     "name": "불을 뿜는",
+     "level": 1,
+     "family": [
+      "FireDamagePercentage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire"
+     ],
+     "text": [
+      "화염 피해 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "AreaOfEffect"
+   ],
+   "template": "효과 범위 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelAreaofEffect",
+     "name": "폭발하는",
+     "level": 1,
+     "family": [
+      "AreaOfEffect"
+     ],
+     "tags": [],
+     "text": [
+      "효과 범위 (4—6)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        6
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  }
+ ],
+ "suffix": [
+  {
+   "family": [
+    "RageOnHit"
+   ],
+   "template": "근접 명중 시 격노 # 획득",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelRageonHit",
+     "name": "격노",
+     "level": 1,
+     "family": [
+      "RageOnHit"
+     ],
+     "tags": [
+      "attack"
+     ],
+     "text": [
+      "근접 명중 시 격노 1 획득"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "StunDamageIncrease"
+   ],
+   "template": "기절 축적 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelStunBuildup",
+     "name": "기절",
+     "level": 1,
+     "family": [
+      "StunDamageIncrease"
+     ],
+     "tags": [],
+     "text": [
+      "기절 축적 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreasedStunThreshold"
+   ],
+   "template": "기절 한계치 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelStunThreshold",
+     "name": "저항",
+     "level": 1,
+     "family": [
+      "IncreasedStunThreshold"
+     ],
+     "tags": [],
+     "text": [
+      "기절 한계치 (6—16)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        16
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "BannerValourGained"
+   ],
+   "template": "깃발 스킬의 영광 재생 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelBannerValourGained",
+     "name": "기백",
+     "level": 1,
+     "family": [
+      "BannerValourGained"
+     ],
+     "tags": [],
+     "text": [
+      "깃발 스킬의 영광 재생 (15—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "BannerDuration"
+   ],
+   "template": "깃발 스킬의 지속시간 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelBannerDuration",
+     "name": "의욕 고취",
+     "level": 1,
+     "family": [
+      "BannerDuration"
+     ],
+     "tags": [],
+     "text": [
+      "깃발 스킬의 지속시간 (15—25)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        25
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "Knockback"
+   ],
+   "template": "밀어내기 거리 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelKnockback",
+     "name": "밀치기",
+     "level": 1,
+     "family": [
+      "Knockback"
+     ],
+     "tags": [],
+     "text": [
+      "밀어내기 거리 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "ArmourBreakDuration"
+   ],
+   "template": "방어구 파괴 지속시간 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelArmourBreakDuration",
+     "name": "호응하는",
+     "level": 1,
+     "family": [
+      "ArmourBreakDuration"
+     ],
+     "tags": [],
+     "text": [
+      "방어구 파괴 지속시간 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "LifeRegenerationRate"
+   ],
+   "template": "생명력 재생 속도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelLifeRegeneration",
+     "name": "재생",
+     "level": 1,
+     "family": [
+      "LifeRegenerationRate"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 재생 속도 (5—10)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "LifeLeech"
+   ],
+   "template": "생명력 흡수량 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelLifeLeech",
+     "name": "격분",
+     "level": 1,
+     "family": [
+      "LifeLeech"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 흡수량 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MinionPhysicalDamageReduction"
+   ],
+   "template": "소환수가 받는 물리 피해 #% 추가 감소",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMinionPhysicalDamageReduction",
+     "name": "확신",
+     "level": 1,
+     "family": [
+      "MinionPhysicalDamageReduction"
+     ],
+     "tags": [
+      "physical",
+      "minion"
+     ],
+     "text": [
+      "소환수가 받는 물리 피해 (6—16)% 추가 감소"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        16
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "SkillEffectDuration"
+   ],
+   "template": "스킬 효과 지속시간 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelIncreasedDuration",
+     "name": "늘이기",
+     "level": 1,
+     "family": [
+      "SkillEffectDuration"
+     ],
+     "tags": [],
+     "text": [
+      "스킬 효과 지속시간 (5—10)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "LifeCost"
+   ],
+   "template": "스킬의 마나 소모의 #%가 생명력 소모로 전환",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelLifeCost",
+     "name": "희생",
+     "level": 1,
+     "family": [
+      "LifeCost"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "스킬의 마나 소모의 (4—6)%가 생명력 소모로 전환"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        6
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IgniteChanceIncrease"
+   ],
+   "template": "인화성 강도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelIgniteChance",
+     "name": "점화",
+     "level": 1,
+     "family": [
+      "IgniteChanceIncrease"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "ailment"
+     ],
+     "text": [
+      "인화성 강도 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "GainRage"
+   ],
+   "template": "적에게 명중당하면 격노 # 획득",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelRagewhenHit",
+     "name": "응보",
+     "level": 1,
+     "family": [
+      "GainRage"
+     ],
+     "tags": [],
+     "text": [
+      "적에게 명중당하면 격노 (1—3) 획득"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        3
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MaceStun"
+   ],
+   "template": "철퇴의 기절 축적 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMaceStun",
+     "name": "두드림",
+     "level": 1,
+     "family": [
+      "MaceStun"
+     ],
+     "tags": [
+      "attack"
+     ],
+     "text": [
+      "철퇴의 기절 축적 (15—25)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        25
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "BleedDuration"
+   ],
+   "template": "출혈 지속시간 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelBleedingDuration",
+     "name": "혈우병",
+     "level": 1,
+     "family": [
+      "BleedDuration"
+     ],
+     "tags": [
+      "physical",
+      "attack",
+      "ailment"
+     ],
+     "text": [
+      "출혈 지속시간 (5—10)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "SummonTotemCastSpeed"
+   ],
+   "template": "토템 설치 속도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelTotemPlacementSpeed",
+     "name": "선대",
+     "level": 1,
+     "family": [
+      "SummonTotemCastSpeed"
+     ],
+     "tags": [
+      "speed"
+     ],
+     "text": [
+      "토템 설치 속도 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "WarcrySpeed"
+   ],
+   "template": "함성 속도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelWarcrySpeed",
+     "name": "폐",
+     "level": 1,
+     "family": [
+      "WarcrySpeed"
+     ],
+     "tags": [
+      "speed"
+     ],
+     "text": [
+      "함성 속도 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "WarcryCooldownSpeed"
+   ],
+   "template": "함성 재사용 대기시간 회복 속도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelWarcryCooldown",
+     "name": "재집결",
+     "level": 1,
+     "family": [
+      "WarcryCooldownSpeed"
+     ],
+     "tags": [],
+     "text": [
+      "함성 재사용 대기시간 회복 속도 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "SpecificWeaponSpeed"
+   ],
+   "template": "형태 변환 상태일 때 스킬 속도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelShapeshiftSpeed",
+     "name": "황야",
+     "level": 1,
+     "family": [
+      "SpecificWeaponSpeed"
+     ],
+     "tags": [
+      "speed"
+     ],
+     "text": [
+      "형태 변환 상태일 때 스킬 속도 (2—4)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        4
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MaximumFireResist"
+   ],
+   "template": "화염 저항 최대치 +#%",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMaximumFireResistance",
+     "name": "불사조",
+     "level": 1,
+     "family": [
+      "MaximumFireResist"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "resistance"
+     ],
+     "text": [
+      "화염 저항 최대치 +1%"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

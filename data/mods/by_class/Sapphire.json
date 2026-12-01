@@ -1,0 +1,1924 @@
+{
+ "group": "주얼",
+ "name": "사파이어",
+ "slug": "Sapphire",
+ "url": "https://poe2db.tw/kr/Sapphire#ModifiersCalc",
+ "source": "https://poe2db.tw/kr/Modifiers",
+ "license": "CC BY-NC-SA 3.0 (poe2db.tw)",
+ "fetched_at": "2026-12-01T12:28:34.719Z",
+ "prefix": [
+  {
+   "family": [
+    "OfferingLife"
+   ],
+   "template": "공물의 최대 생명력 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelOfferingLife",
+     "name": "희생하는",
+     "level": 1,
+     "family": [
+      "OfferingLife"
+     ],
+     "tags": [
+      "life",
+      "minion"
+     ],
+     "text": [
+      "공물의 최대 생명력 (15—25)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        25
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "ColdDamagePercentage"
+   ],
+   "template": "냉기 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelColdDamage",
+     "name": "냉각시키는",
+     "level": 1,
+     "family": [
+      "ColdDamagePercentage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold"
+     ],
+     "text": [
+      "냉기 피해 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "DamageWithTriggeredSpells"
+   ],
+   "template": "발동형 주문으로 주는 주문 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelTriggeredSpellDamage",
+     "name": "발동한",
+     "level": 1,
+     "family": [
+      "DamageWithTriggeredSpells"
+     ],
+     "tags": [
+      "damage",
+      "caster"
+     ],
+     "text": [
+      "발동형 주문으로 주는 주문 피해 (10—18)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        18
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MinionDamage"
+   ],
+   "template": "소환수가 주는 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMinionDamage",
+     "name": "권위적인",
+     "level": 1,
+     "family": [
+      "MinionDamage"
+     ],
+     "tags": [
+      "damage",
+      "minion"
+     ],
+     "text": [
+      "소환수가 주는 피해 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "DamageForm"
+   ],
+   "template": "식물 스킬의 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelPlantDamage",
+     "name": "웃자란",
+     "level": 1,
+     "family": [
+      "DamageForm"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "식물 스킬의 피해 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "EnergyShieldDelay"
+   ],
+   "template": "에너지 보호막 재충전 시작 속도 #% 가속",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelEnergyShieldDelay",
+     "name": "고요한",
+     "level": 1,
+     "family": [
+      "EnergyShieldDelay"
+     ],
+     "tags": [
+      "energy_shield"
+     ],
+     "text": [
+      "에너지 보호막 재충전 시작 속도 (10—15)% 가속"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "EnergyShieldPercent"
+   ],
+   "template": "에너지 보호막 최대치 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelEnergyShield",
+     "name": "일렁이는",
+     "level": 1,
+     "family": [
+      "EnergyShieldPercent"
+     ],
+     "tags": [
+      "energy_shield"
+     ],
+     "text": [
+      "에너지 보호막 최대치 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "ElementalDamagePercent"
+   ],
+   "template": "원소 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelElementalDamage",
+     "name": "분광",
+     "level": 1,
+     "family": [
+      "ElementalDamagePercent"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "cold",
+      "lightning"
+     ],
+     "text": [
+      "원소 피해 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "WitheredEffect"
+   ],
+   "template": "위축 강도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelWitheredEffect",
+     "name": "고사시키는",
+     "level": 1,
+     "family": [
+      "WitheredEffect"
+     ],
+     "tags": [
+      "chaos"
+     ],
+     "text": [
+      "위축 강도 (5—10)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "FocusEnergyShield"
+   ],
+   "template": "장착한 집중구로 얻는 에너지 보호막 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelFocusEnergyShield",
+     "name": "집중하는",
+     "level": 1,
+     "family": [
+      "FocusEnergyShield"
+     ],
+     "tags": [
+      "energy_shield"
+     ],
+     "text": [
+      "장착한 집중구로 얻는 에너지 보호막 (30—50)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        30,
+        50
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "CurseEffectiveness"
+   ],
+   "template": "저주 강도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelCurseEffect",
+     "name": "사술의",
+     "level": 1,
+     "family": [
+      "CurseEffectiveness"
+     ],
+     "tags": [
+      "caster",
+      "curse"
+     ],
+     "text": [
+      "저주 강도 (2—4)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        4
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "CurseAreaOfEffect"
+   ],
+   "template": "저주의 효과 범위 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelCurseArea",
+     "name": "확장하는",
+     "level": 1,
+     "family": [
+      "CurseAreaOfEffect"
+     ],
+     "tags": [
+      "caster",
+      "curse"
+     ],
+     "text": [
+      "저주의 효과 범위 (8—12)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        8,
+        12
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IgniteEffect"
+   ],
+   "template": "점화 강도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelIgniteEffect",
+     "name": "화상",
+     "level": 1,
+     "family": [
+      "IgniteEffect"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "ailment"
+     ],
+     "text": [
+      "점화 강도 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "PresenceRadius"
+   ],
+   "template": "접근 효과 범위 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelPresenceRadius",
+     "name": "우상의",
+     "level": 1,
+     "family": [
+      "PresenceRadius"
+     ],
+     "tags": [
+      "aura"
+     ],
+     "text": [
+      "접근 효과 범위 (15—25)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        25
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "WeaponCasterDamagePrefix"
+   ],
+   "template": "주문 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelSpellDamage",
+     "name": "신비한",
+     "level": 1,
+     "family": [
+      "WeaponCasterDamagePrefix"
+     ],
+     "tags": [
+      "damage",
+      "caster"
+     ],
+     "text": [
+      "주문 피해 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "AllDamage"
+   ],
+   "template": "최근 #초 이내 시신을 소모한 경우 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelCorpses",
+     "name": "강령술",
+     "level": 1,
+     "family": [
+      "AllDamage"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "최근 4초 이내 시신을 소모한 경우 피해 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        4
+       ],
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreasedChaosDamage"
+   ],
+   "template": "카오스 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelChaosDamage",
+     "name": "혼돈의",
+     "level": 1,
+     "family": [
+      "IncreasedChaosDamage"
+     ],
+     "tags": [
+      "damage",
+      "chaos"
+     ],
+     "text": [
+      "카오스 피해 (7—13)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        7,
+        13
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "ShockEffect"
+   ],
+   "template": "플레이어가 유발하는 감전의 강도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelShockEffect",
+     "name": "각성시키는",
+     "level": 1,
+     "family": [
+      "ShockEffect"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "ailment"
+     ],
+     "text": [
+      "플레이어가 유발하는 감전의 강도 (10—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "AilmentEffect"
+   ],
+   "template": "플레이어가 유발하는 상태 이상의 강도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelAilmentEffect",
+     "name": "격론의",
+     "level": 1,
+     "family": [
+      "AilmentEffect"
+     ],
+     "tags": [
+      "damage",
+      "ailment"
+     ],
+     "text": [
+      "플레이어가 유발하는 상태 이상의 강도 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "CriticalAilmentEffect"
+   ],
+   "template": "플레이어가 치명타 명중으로 유발하는 피해를 주는 상태 이상의 강도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelCriticalAilmentEffect",
+     "name": "앙심을 품은",
+     "level": 1,
+     "family": [
+      "CriticalAilmentEffect"
+     ],
+     "tags": [
+      "damage",
+      "critical",
+      "ailment"
+     ],
+     "text": [
+      "플레이어가 치명타 명중으로 유발하는 피해를 주는 상태 이상의 강도 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "ColdResistancePenetration"
+   ],
+   "template": "피해가 냉기 저항 #% 관통",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelColdPenetration",
+     "name": "무감각",
+     "level": 1,
+     "family": [
+      "ColdResistancePenetration"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold"
+     ],
+     "text": [
+      "피해가 냉기 저항 (5—10)% 관통"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "DamageForm"
+   ],
+   "template": "형태 변환 상태일 때 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelShapeshiftDamage",
+     "name": "야성적인",
+     "level": 1,
+     "family": [
+      "DamageForm"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "형태 변환 상태일 때 피해 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "AreaOfEffect"
+   ],
+   "template": "효과 범위 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelAreaofEffect",
+     "name": "폭발하는",
+     "level": 1,
+     "family": [
+      "AreaOfEffect"
+     ],
+     "tags": [],
+     "text": [
+      "효과 범위 (4—6)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        6
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  }
+ ],
+ "suffix": [
+  {
+   "family": [
+    "ShockDuration"
+   ],
+   "template": "감전 지속시간 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelShockDuration",
+     "name": "마비",
+     "level": 1,
+     "family": [
+      "ShockDuration"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "ailment"
+     ],
+     "text": [
+      "감전 지속시간 (15—25)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        25
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "ShockChanceIncrease"
+   ],
+   "template": "감전 확률 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelShockChance",
+     "name": "감전",
+     "level": 1,
+     "family": [
+      "ShockChanceIncrease"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "ailment"
+     ],
+     "text": [
+      "감전 확률 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "OfferingDuration"
+   ],
+   "template": "공물 스킬의 지속시간 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelOfferingDuration",
+     "name": "공물",
+     "level": 1,
+     "family": [
+      "OfferingDuration"
+     ],
+     "tags": [
+      "minion"
+     ],
+     "text": [
+      "공물 스킬의 지속시간 (15—25)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        25
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MaximumColdResist"
+   ],
+   "template": "냉기 저항 최대치 +#%",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMaximumColdResistance",
+     "name": "크라켄",
+     "level": 1,
+     "family": [
+      "MaximumColdResist"
+     ],
+     "tags": [
+      "elemental",
+      "cold",
+      "resistance"
+     ],
+     "text": [
+      "냉기 저항 최대치 +1%"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "FreezeDamageIncrease"
+   ],
+   "template": "동결 축적 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelFreezeAmount",
+     "name": "동결",
+     "level": 1,
+     "family": [
+      "FreezeDamageIncrease"
+     ],
+     "tags": [
+      "elemental",
+      "cold",
+      "ailment"
+     ],
+     "text": [
+      "동결 축적 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "FreezeThreshold"
+   ],
+   "template": "동결 한계치 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelFreezeThreshold",
+     "name": "눈숨결",
+     "level": 1,
+     "family": [
+      "FreezeThreshold"
+     ],
+     "tags": [
+      "elemental",
+      "cold",
+      "ailment"
+     ],
+     "text": [
+      "동결 한계치 (18—32)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        18,
+        32
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "ManaRegeneration"
+   ],
+   "template": "마나 재생 속도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelManaRegeneration",
+     "name": "에너지",
+     "level": 1,
+     "family": [
+      "ManaRegeneration"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 재생 속도 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "Energy"
+   ],
+   "template": "메타 스킬의 에너지 획득 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelEnergy",
+     "name": "생성",
+     "level": 1,
+     "family": [
+      "Energy"
+     ],
+     "tags": [],
+     "text": [
+      "메타 스킬의 에너지 획득 (4—8)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        8
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "DamageRemovedFromManaBeforeLife"
+   ],
+   "template": "받는 피해의 #%를 생명력 대신 마나로 소모",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelDamagefromMana",
+     "name": "정신",
+     "level": 1,
+     "family": [
+      "DamageRemovedFromManaBeforeLife"
+     ],
+     "tags": [
+      "life",
+      "mana"
+     ],
+     "text": [
+      "받는 피해의 (2—4)%를 생명력 대신 마나로 소모"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        4
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "DamageTakenGainedAsLife"
+   ],
+   "template": "받은 피해의 #%를 생명력으로 회생",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelLifeRecoup",
+     "name": "주입",
+     "level": 1,
+     "family": [
+      "DamageTakenGainedAsLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "받은 피해의 (2—3)%를 생명력으로 회생"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        3
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "AilmentChance"
+   ],
+   "template": "상태 이상 유발 확률 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelAilmentChance",
+     "name": "병",
+     "level": 1,
+     "family": [
+      "AilmentChance"
+     ],
+     "tags": [
+      "ailment"
+     ],
+     "text": [
+      "상태 이상 유발 확률 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MinionElementalResistances"
+   ],
+   "template": "소환수 모든 원소 저항 +#%",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMinionResistances",
+     "name": "순응",
+     "level": 1,
+     "family": [
+      "MinionElementalResistances"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "cold",
+      "lightning",
+      "resistance",
+      "minion"
+     ],
+     "text": [
+      "소환수 모든 원소 저항 +(5—10)%"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MinionAttackSpeedAndCastSpeed"
+   ],
+   "template": "소환수의 공격 및 시전 속도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMinionAttackandCastSpeed",
+     "name": "조직화",
+     "level": 1,
+     "family": [
+      "MinionAttackSpeedAndCastSpeed"
+     ],
+     "tags": [
+      "attack",
+      "caster",
+      "speed",
+      "minion"
+     ],
+     "text": [
+      "소환수의 공격 및 시전 속도 (2—4)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        4
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MinionCriticalStrikeChance"
+   ],
+   "template": "소환수의 치명타 명중 확률 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMinionCriticalChance",
+     "name": "통제",
+     "level": 1,
+     "family": [
+      "MinionCriticalStrikeChance"
+     ],
+     "tags": [
+      "minion",
+      "critical"
+     ],
+     "text": [
+      "소환수의 치명타 명중 확률 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MinionCriticalStrikeMultiplier"
+   ],
+   "template": "소환수의 치명타 피해 보너스 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMinionCriticalMultiplier",
+     "name": "손아귀",
+     "level": 1,
+     "family": [
+      "MinionCriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "minion",
+      "critical"
+     ],
+     "text": [
+      "소환수의 치명타 피해 보너스 (15—25)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        25
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MinionChaosResistance"
+   ],
+   "template": "소환수의 카오스 저항 +#%",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelMinionChaosResistance",
+     "name": "정의",
+     "level": 1,
+     "family": [
+      "MinionChaosResistance"
+     ],
+     "tags": [
+      "chaos",
+      "resistance",
+      "minion"
+     ],
+     "text": [
+      "소환수의 카오스 저항 +(7—13)%"
+     ],
+     "ranges": [
+      [
+       [
+        7,
+        13
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "SkillEffectDuration"
+   ],
+   "template": "스킬 효과 지속시간 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelIncreasedDuration",
+     "name": "늘이기",
+     "level": 1,
+     "family": [
+      "SkillEffectDuration"
+     ],
+     "tags": [],
+     "text": [
+      "스킬 효과 지속시간 (5—10)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreasedCastSpeed"
+   ],
+   "template": "시전 속도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelCastSpeed",
+     "name": "인챈트",
+     "level": 1,
+     "family": [
+      "IncreasedCastSpeed"
+     ],
+     "tags": [
+      "caster",
+      "speed"
+     ],
+     "text": [
+      "시전 속도 (2—4)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        4
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "QuarterstaffFreezeBuildup"
+   ],
+   "template": "육척봉 사용 시 동결 축적 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelQuarterstaffFreezeBuildup",
+     "name": "빙하",
+     "level": 1,
+     "family": [
+      "QuarterstaffFreezeBuildup"
+     ],
+     "tags": [
+      "elemental",
+      "cold",
+      "ailment"
+     ],
+     "text": [
+      "육척봉 사용 시 동결 축적 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IgniteChanceIncrease"
+   ],
+   "template": "인화성 강도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelIgniteChance",
+     "name": "점화",
+     "level": 1,
+     "family": [
+      "IgniteChanceIncrease"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "ailment"
+     ],
+     "text": [
+      "인화성 강도 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "BaseCurseDuration"
+   ],
+   "template": "저주 지속시간 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelCurseDuration",
+     "name": "계속",
+     "level": 1,
+     "family": [
+      "BaseCurseDuration"
+     ],
+     "tags": [
+      "caster",
+      "curse"
+     ],
+     "text": [
+      "저주 지속시간 (15—25)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        25
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "CurseDelay"
+   ],
+   "template": "저주 활성화 속도 #% 가속",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelCurseDelay",
+     "name": "노래",
+     "level": 1,
+     "family": [
+      "CurseDelay"
+     ],
+     "tags": [
+      "caster",
+      "curse"
+     ],
+     "text": [
+      "저주 활성화 속도 (5—15)% 가속"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreasedChillDuration"
+   ],
+   "template": "적에게 적용되는 냉각 지속시간 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelChillDuration",
+     "name": "서리",
+     "level": 1,
+     "family": [
+      "IncreasedChillDuration"
+     ],
+     "tags": [
+      "elemental",
+      "cold",
+      "ailment"
+     ],
+     "text": [
+      "적에게 적용되는 냉각 지속시간 (15—25)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        25
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "DamagingAilmentDuration"
+   ],
+   "template": "적에게 적용되는 피해를 주는 상태 이상의 지속시간 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelDamagingAilmentDuration",
+     "name": "확산",
+     "level": 1,
+     "family": [
+      "DamagingAilmentDuration"
+     ],
+     "tags": [
+      "ailment"
+     ],
+     "text": [
+      "적에게 적용되는 피해를 주는 상태 이상의 지속시간 (5—10)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "SpellCriticalStrikeChanceIncrease"
+   ],
+   "template": "주문 치명타 명중 확률 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelSpellCriticalChance",
+     "name": "절멸",
+     "level": 1,
+     "family": [
+      "SpellCriticalStrikeChanceIncrease"
+     ],
+     "tags": [
+      "caster",
+      "critical"
+     ],
+     "text": [
+      "주문 치명타 명중 확률 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "FormCritMultiplier"
+   ],
+   "template": "주문 치명타 피해 보너스 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelSpellCriticalDamage",
+     "name": "멸망",
+     "level": 1,
+     "family": [
+      "FormCritMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "caster",
+      "critical"
+     ],
+     "text": [
+      "주문 치명타 피해 보너스 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "ManaGainedOnKillPercentage"
+   ],
+   "template": "처치 시 마나의 #% 회복",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelManaonKill",
+     "name": "삼투",
+     "level": 1,
+     "family": [
+      "ManaGainedOnKillPercentage"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "처치 시 마나의 (1—2)% 회복"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "MaximumLifeOnKillPercent"
+   ],
+   "template": "처치 시 생명력의 #% 회복",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelLifeonKill",
+     "name": "성공",
+     "level": 1,
+     "family": [
+      "MaximumLifeOnKillPercent"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "처치 시 생명력의 (1—2)% 회복"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "StunThresholdfromEnergyShield"
+   ],
+   "template": "최대 에너지 보호막의 #%와 동일한 추가 기절 한계치 획득",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelStunThresholdfromEnergyShield",
+     "name": "방벽",
+     "level": 1,
+     "family": [
+      "StunThresholdfromEnergyShield"
+     ],
+     "tags": [],
+     "text": [
+      "최대 에너지 보호막의 (5—15)%와 동일한 추가 기절 한계치 획득"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "AilmentThresholdfromEnergyShield"
+   ],
+   "template": "최대 에너지 보호막의 #%와 동일한 추가 상태 이상 한계치 획득",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelAilmentThresholdfromEnergyShield",
+     "name": "발효",
+     "level": 1,
+     "family": [
+      "AilmentThresholdfromEnergyShield"
+     ],
+     "tags": [
+      "ailment"
+     ],
+     "text": [
+      "최대 에너지 보호막의 (5—15)%와 동일한 추가 상태 이상 한계치 획득"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "CriticalStrikeMultiplier"
+   ],
+   "template": "치명타 피해 보너스 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelCriticalDamage",
+     "name": "잠재력",
+     "level": 1,
+     "family": [
+      "CriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "critical"
+     ],
+     "text": [
+      "치명타 피해 보너스 (10—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "CriticalStrikeChanceIncrease"
+   ],
+   "template": "치명타 확률 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelCriticalChance",
+     "name": "전멸",
+     "level": 1,
+     "family": [
+      "CriticalStrikeChanceIncrease"
+     ],
+     "tags": [
+      "critical"
+     ],
+     "text": [
+      "치명타 확률 (5—15)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        15
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "DebuffTime"
+   ],
+   "template": "플레이어에게 적용되는 디버프가 #% 더 빠르게 만료됨",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelDebuffExpiry",
+     "name": "체감",
+     "level": 1,
+     "family": [
+      "DebuffTime"
+     ],
+     "tags": [],
+     "text": [
+      "플레이어에게 적용되는 디버프가 (5—10)% 더 빠르게 만료됨"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "FasterAilmentDamage"
+   ],
+   "template": "피해를 주는 상태 이상의 피해 #%만큼 가속",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelFasterAilments",
+     "name": "노쇠",
+     "level": 1,
+     "family": [
+      "FasterAilmentDamage"
+     ],
+     "tags": [
+      "damage",
+      "ailment"
+     ],
+     "text": [
+      "피해를 주는 상태 이상의 피해 (3—7)%만큼 가속"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        7
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "SpecificWeaponSpeed"
+   ],
+   "template": "형태 변환 상태일 때 스킬 속도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/JewelShapeshiftSpeed",
+     "name": "황야",
+     "level": 1,
+     "family": [
+      "SpecificWeaponSpeed"
+     ],
+     "tags": [
+      "speed"
+     ],
+     "text": [
+      "형태 변환 상태일 때 스킬 속도 (2—4)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        4
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

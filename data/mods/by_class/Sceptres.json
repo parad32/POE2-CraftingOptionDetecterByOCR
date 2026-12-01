@@ -1,0 +1,4150 @@
+{
+ "group": "한손 무기",
+ "name": "셉터",
+ "slug": "Sceptres",
+ "url": "https://poe2db.tw/kr/Sceptres#ModifiersCalc",
+ "source": "https://poe2db.tw/kr/Modifiers",
+ "license": "CC BY-NC-SA 3.0 (poe2db.tw)",
+ "fetched_at": "2026-12-01T12:28:34.719Z",
+ "prefix": [
+  {
+   "family": [
+    "IncreasedMana"
+   ],
+   "template": "마나 최대치 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/IncreasedMana11",
+     "name": "파란색",
+     "level": 70,
+     "family": [
+      "IncreasedMana"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 최대치 +(150—164)"
+     ],
+     "ranges": [
+      [
+       [
+        150,
+        164
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/IncreasedMana10",
+     "name": "쪽빛",
+     "level": 65,
+     "family": [
+      "IncreasedMana"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 최대치 +(125—149)"
+     ],
+     "ranges": [
+      [
+       [
+        125,
+        149
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/IncreasedMana9",
+     "name": "연철청색",
+     "level": 60,
+     "family": [
+      "IncreasedMana"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 최대치 +(105—124)"
+     ],
+     "ranges": [
+      [
+       [
+        105,
+        124
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/IncreasedMana8",
+     "name": "용담색",
+     "level": 54,
+     "family": [
+      "IncreasedMana"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 최대치 +(90—104)"
+     ],
+     "ranges": [
+      [
+       [
+        90,
+        104
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/IncreasedMana7",
+     "name": "오팔색",
+     "level": 46,
+     "family": [
+      "IncreasedMana"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 최대치 +(80—89)"
+     ],
+     "ranges": [
+      [
+       [
+        80,
+        89
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/IncreasedMana6",
+     "name": "물색",
+     "level": 38,
+     "family": [
+      "IncreasedMana"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 최대치 +(65—79)"
+     ],
+     "ranges": [
+      [
+       [
+        65,
+        79
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/IncreasedMana5",
+     "name": "진청색",
+     "level": 33,
+     "family": [
+      "IncreasedMana"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 최대치 +(55—64)"
+     ],
+     "ranges": [
+      [
+       [
+        55,
+        64
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/IncreasedMana4",
+     "name": "청록빛",
+     "level": 25,
+     "family": [
+      "IncreasedMana"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 최대치 +(35—54)"
+     ],
+     "ranges": [
+      [
+       [
+        35,
+        54
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/IncreasedMana3",
+     "name": "담청색",
+     "level": 16,
+     "family": [
+      "IncreasedMana"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 최대치 +(25—34)"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        34
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 10,
+     "id": "Data\\Mods/IncreasedMana2",
+     "name": "코발트색",
+     "level": 6,
+     "family": [
+      "IncreasedMana"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 최대치 +(15—24)"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        24
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 11,
+     "id": "Data\\Mods/IncreasedMana1",
+     "name": "녹주색",
+     "level": 1,
+     "family": [
+      "IncreasedMana"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 최대치 +(10—14)"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        14
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "AllDamage"
+   ],
+   "template": "접근해 있는 동료가 주는 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/NearbyAlliesAllDamage8",
+     "name": "강화하는",
+     "level": 82,
+     "family": [
+      "AllDamage"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "접근해 있는 동료가 주는 피해 (105—119)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        105,
+        119
+       ]
+      ]
+     ],
+     "weight": 50
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/NearbyAlliesAllDamage7",
+     "name": "격려하는",
+     "level": 70,
+     "family": [
+      "AllDamage"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "접근해 있는 동료가 주는 피해 (90—104)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        90,
+        104
+       ]
+      ]
+     ],
+     "weight": 100
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/NearbyAlliesAllDamage6",
+     "name": "고취하는",
+     "level": 60,
+     "family": [
+      "AllDamage"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "접근해 있는 동료가 주는 피해 (75—89)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        75,
+        89
+       ]
+      ]
+     ],
+     "weight": 200
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/NearbyAlliesAllDamage5",
+     "name": "설득의",
+     "level": 46,
+     "family": [
+      "AllDamage"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "접근해 있는 동료가 주는 피해 (65—74)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        65,
+        74
+       ]
+      ]
+     ],
+     "weight": 400
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/NearbyAlliesAllDamage4",
+     "name": "촉발의",
+     "level": 33,
+     "family": [
+      "AllDamage"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "접근해 있는 동료가 주는 피해 (55—64)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        55,
+        64
+       ]
+      ]
+     ],
+     "weight": 600
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/NearbyAlliesAllDamage3",
+     "name": "교사의",
+     "level": 16,
+     "family": [
+      "AllDamage"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "접근해 있는 동료가 주는 피해 (45—54)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        45,
+        54
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/NearbyAlliesAllDamage2",
+     "name": "동요의",
+     "level": 8,
+     "family": [
+      "AllDamage"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "접근해 있는 동료가 주는 피해 (35—44)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        35,
+        44
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/NearbyAlliesAllDamage1",
+     "name": "강압적인",
+     "level": 1,
+     "family": [
+      "AllDamage"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "접근해 있는 동료가 주는 피해 (25—34)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        34
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "ColdDamage"
+   ],
+   "template": "접근해 있는 동료들이 주는 공격 냉기 피해 #~# 추가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/NearbyAlliesAddedColdDamage9",
+     "name": "얼음 무덤의",
+     "level": 75,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 냉기 피해 (21—24)~(32—37) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        24
+       ],
+       [
+        32,
+        37
+       ]
+      ]
+     ],
+     "weight": 200
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/NearbyAlliesAddedColdDamage8",
+     "name": "극지의",
+     "level": 65,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 냉기 피해 (16—20)~(25—31) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        16,
+        20
+       ],
+       [
+        25,
+        31
+       ]
+      ]
+     ],
+     "weight": 300
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/NearbyAlliesAddedColdDamage7",
+     "name": "빙하의",
+     "level": 60,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 냉기 피해 (14—15)~(22—24) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        14,
+        15
+       ],
+       [
+        22,
+        24
+       ]
+      ]
+     ],
+     "weight": 400
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/NearbyAlliesAddedColdDamage6",
+     "name": "얼어붙은",
+     "level": 54,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 냉기 피해 (11—13)~(18—21) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        11,
+        13
+       ],
+       [
+        18,
+        21
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/NearbyAlliesAddedColdDamage5",
+     "name": "동결의",
+     "level": 46,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 냉기 피해 (9—10)~(15—17) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        9,
+        10
+       ],
+       [
+        15,
+        17
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/NearbyAlliesAddedColdDamage4",
+     "name": "차디찬",
+     "level": 33,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 냉기 피해 (7—8)~(12—14) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        7,
+        8
+       ],
+       [
+        12,
+        14
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/NearbyAlliesAddedColdDamage3",
+     "name": "얼음 같은",
+     "level": 16,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 냉기 피해 (5—6)~(9—11) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        6
+       ],
+       [
+        9,
+        11
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/NearbyAlliesAddedColdDamage2",
+     "name": "냉각된",
+     "level": 8,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 냉기 피해 (3—4)~(5—8) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        4
+       ],
+       [
+        5,
+        8
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/NearbyAlliesAddedColdDamage1",
+     "name": "서리 내린",
+     "level": 1,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 냉기 피해 (1—2)~(3—4) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  },
+  {
+   "family": [
+    "PhysicalDamage"
+   ],
+   "template": "접근해 있는 동료들이 주는 공격 물리 피해 #~# 추가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/NearbyAlliesAddedPhysicalDamage9",
+     "name": "빛을 뿜는",
+     "level": 75,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 물리 피해 (12—19)~(22—32) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        12,
+        19
+       ],
+       [
+        22,
+        32
+       ]
+      ]
+     ],
+     "weight": 200
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/NearbyAlliesAddedPhysicalDamage8",
+     "name": "단조한",
+     "level": 65,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 물리 피해 (10—15)~(18—26) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        15
+       ],
+       [
+        18,
+        26
+       ]
+      ]
+     ],
+     "weight": 300
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/NearbyAlliesAddedPhysicalDamage7",
+     "name": "날이 선",
+     "level": 60,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 물리 피해 (7—11)~(14—20) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        7,
+        11
+       ],
+       [
+        14,
+        20
+       ]
+      ]
+     ],
+     "weight": 400
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/NearbyAlliesAddedPhysicalDamage6",
+     "name": "담금질한",
+     "level": 54,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 물리 피해 (6—10)~(12—17) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        10
+       ],
+       [
+        12,
+        17
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/NearbyAlliesAddedPhysicalDamage5",
+     "name": "번뜩이는",
+     "level": 46,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 물리 피해 (5—7)~(9—13) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        7
+       ],
+       [
+        9,
+        13
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/NearbyAlliesAddedPhysicalDamage4",
+     "name": "연마한",
+     "level": 33,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 물리 피해 (4—6)~(8—11) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        6
+       ],
+       [
+        8,
+        11
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/NearbyAlliesAddedPhysicalDamage3",
+     "name": "광택 나는",
+     "level": 16,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 물리 피해 (2—4)~(5—8) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        4
+       ],
+       [
+        5,
+        8
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/NearbyAlliesAddedPhysicalDamage2",
+     "name": "윤이 나는",
+     "level": 8,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 물리 피해 (2—3)~(4—6) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        3
+       ],
+       [
+        4,
+        6
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/NearbyAlliesAddedPhysicalDamage1",
+     "name": "미광의",
+     "level": 1,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 물리 피해 (1—2)~(3—4) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  },
+  {
+   "family": [
+    "LightningDamage"
+   ],
+   "template": "접근해 있는 동료들이 주는 공격 번개 피해 #~# 추가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/NearbyAlliesAddedLightningDamage9",
+     "name": "전기 처형의",
+     "level": 75,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 번개 피해 (1—4)~(60—71) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        4
+       ],
+       [
+        60,
+        71
+       ]
+      ]
+     ],
+     "weight": 200
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/NearbyAlliesAddedLightningDamage8",
+     "name": "방전의",
+     "level": 65,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 번개 피해 (1—3)~(48—59) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        3
+       ],
+       [
+        48,
+        59
+       ]
+      ]
+     ],
+     "weight": 300
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/NearbyAlliesAddedLightningDamage7",
+     "name": "감전의",
+     "level": 60,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 번개 피해 (1—2)~(41—47) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        41,
+        47
+       ]
+      ]
+     ],
+     "weight": 400
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/NearbyAlliesAddedLightningDamage6",
+     "name": "전호의",
+     "level": 54,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 번개 피해 (1—2)~(33—40) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        33,
+        40
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/NearbyAlliesAddedLightningDamage5",
+     "name": "전기불꽃의",
+     "level": 46,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 번개 피해 1~(28—32) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        28,
+        32
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/NearbyAlliesAddedLightningDamage4",
+     "name": "치직대는",
+     "level": 33,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 번개 피해 1~(23—27) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        23,
+        27
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/NearbyAlliesAddedLightningDamage3",
+     "name": "타닥대는",
+     "level": 16,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 번개 피해 1~(16—22) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        16,
+        22
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/NearbyAlliesAddedLightningDamage2",
+     "name": "웅웅대는",
+     "level": 8,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 번개 피해 1~(10—15) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        10,
+        15
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/NearbyAlliesAddedLightningDamage1",
+     "name": "윙윙대는",
+     "level": 1,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 번개 피해 1~(5—7) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        5,
+        7
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  },
+  {
+   "family": [
+    "FireDamage"
+   ],
+   "template": "접근해 있는 동료들이 주는 공격 화염 피해 #~# 추가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/NearbyAlliesAddedFireDamage9",
+     "name": "화장하는",
+     "level": 75,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 화염 피해 (25—29)~(39—45) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        29
+       ],
+       [
+        39,
+        45
+       ]
+      ]
+     ],
+     "weight": 200
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/NearbyAlliesAddedFireDamage8",
+     "name": "폭발하는",
+     "level": 65,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 화염 피해 (20—24)~(31—38) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        20,
+        24
+       ],
+       [
+        31,
+        38
+       ]
+      ]
+     ],
+     "weight": 300
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/NearbyAlliesAddedFireDamage7",
+     "name": "소각하는",
+     "level": 60,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 화염 피해 (17—19)~(27—30) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        17,
+        19
+       ],
+       [
+        27,
+        30
+       ]
+      ]
+     ],
+     "weight": 400
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/NearbyAlliesAddedFireDamage6",
+     "name": "작열하는",
+     "level": 54,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 화염 피해 (14—16)~(21—26) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        14,
+        16
+       ],
+       [
+        21,
+        26
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/NearbyAlliesAddedFireDamage5",
+     "name": "불을 뿜는",
+     "level": 46,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 화염 피해 (12—13)~(18—20) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        12,
+        13
+       ],
+       [
+        18,
+        20
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/NearbyAlliesAddedFireDamage4",
+     "name": "불타는",
+     "level": 33,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 화염 피해 (9—11)~(14—17) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        9,
+        11
+       ],
+       [
+        14,
+        17
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/NearbyAlliesAddedFireDamage3",
+     "name": "연기 나는",
+     "level": 16,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 화염 피해 (6—8)~(10—13) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        8
+       ],
+       [
+        10,
+        13
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/NearbyAlliesAddedFireDamage2",
+     "name": "그을린",
+     "level": 8,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 화염 피해 (3—5)~(6—9) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        5
+       ],
+       [
+        6,
+        9
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/NearbyAlliesAddedFireDamage1",
+     "name": "달궈진",
+     "level": 1,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "접근해 있는 동료들이 주는 공격 화염 피해 (1—2)~(3—4) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  },
+  {
+   "family": [
+    "LocalIncreasedSpiritPercent"
+   ],
+   "template": "정신력 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/LocalIncreasedSpiritPercent8",
+     "name": "왕의",
+     "level": 82,
+     "family": [
+      "LocalIncreasedSpiritPercent"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (61—65)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        61,
+        65
+       ]
+      ]
+     ],
+     "weight": 50
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/LocalIncreasedSpiritPercent7",
+     "name": "왕자의",
+     "level": 75,
+     "family": [
+      "LocalIncreasedSpiritPercent"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (56—60)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        56,
+        60
+       ]
+      ]
+     ],
+     "weight": 100
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/LocalIncreasedSpiritPercent6",
+     "name": "공작의",
+     "level": 60,
+     "family": [
+      "LocalIncreasedSpiritPercent"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (51—55)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        51,
+        55
+       ]
+      ]
+     ],
+     "weight": 200
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/LocalIncreasedSpiritPercent5",
+     "name": "백작의",
+     "level": 46,
+     "family": [
+      "LocalIncreasedSpiritPercent"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (45—50)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        45,
+        50
+       ]
+      ]
+     ],
+     "weight": 400
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/LocalIncreasedSpiritPercent4",
+     "name": "후작의",
+     "level": 33,
+     "family": [
+      "LocalIncreasedSpiritPercent"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (39—44)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        39,
+        44
+       ]
+      ]
+     ],
+     "weight": 600
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/LocalIncreasedSpiritPercent3",
+     "name": "자작의",
+     "level": 16,
+     "family": [
+      "LocalIncreasedSpiritPercent"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (33—38)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        33,
+        38
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/LocalIncreasedSpiritPercent2",
+     "name": "남작의",
+     "level": 8,
+     "family": [
+      "LocalIncreasedSpiritPercent"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (27—32)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        27,
+        32
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/LocalIncreasedSpiritPercent1",
+     "name": "군주의",
+     "level": 1,
+     "family": [
+      "LocalIncreasedSpiritPercent"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (20—26)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        20,
+        26
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "LocalIncreasedSpiritAndMana"
+   ],
+   "template": "정신력 #% 증가|마나 최대치 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/LocalIncreasedSpiritAndMana7",
+     "name": "수상의",
+     "level": 70,
+     "family": [
+      "LocalIncreasedSpiritAndMana"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (35—38)% 증가",
+      "마나 최대치 +(42—45)"
+     ],
+     "ranges": [
+      [
+       [
+        35,
+        38
+       ]
+      ],
+      [
+       [
+        42,
+        45
+       ]
+      ]
+     ],
+     "weight": 100
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/LocalIncreasedSpiritAndMana6",
+     "name": "외교관의",
+     "level": 58,
+     "family": [
+      "LocalIncreasedSpiritAndMana"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (31—34)% 증가",
+      "마나 최대치 +(38—41)"
+     ],
+     "ranges": [
+      [
+       [
+        31,
+        34
+       ]
+      ],
+      [
+       [
+        38,
+        41
+       ]
+      ]
+     ],
+     "weight": 200
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/LocalIncreasedSpiritAndMana5",
+     "name": "사절의",
+     "level": 48,
+     "family": [
+      "LocalIncreasedSpiritAndMana"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (27—30)% 증가",
+      "마나 최대치 +(34—37)"
+     ],
+     "ranges": [
+      [
+       [
+        27,
+        30
+       ]
+      ],
+      [
+       [
+        34,
+        37
+       ]
+      ]
+     ],
+     "weight": 400
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/LocalIncreasedSpiritAndMana4",
+     "name": "대신의",
+     "level": 36,
+     "family": [
+      "LocalIncreasedSpiritAndMana"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (23—26)% 증가",
+      "마나 최대치 +(29—33)"
+     ],
+     "ranges": [
+      [
+       [
+        23,
+        26
+       ]
+      ],
+      [
+       [
+        29,
+        33
+       ]
+      ]
+     ],
+     "weight": 600
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/LocalIncreasedSpiritAndMana3",
+     "name": "특사의",
+     "level": 26,
+     "family": [
+      "LocalIncreasedSpiritAndMana"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (19—22)% 증가",
+      "마나 최대치 +(25—28)"
+     ],
+     "ranges": [
+      [
+       [
+        19,
+        22
+       ]
+      ],
+      [
+       [
+        25,
+        28
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/LocalIncreasedSpiritAndMana2",
+     "name": "고문의",
+     "level": 11,
+     "family": [
+      "LocalIncreasedSpiritAndMana"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (15—18)% 증가",
+      "마나 최대치 +(21—24)"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        18
+       ]
+      ],
+      [
+       [
+        21,
+        24
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/LocalIncreasedSpiritAndMana1",
+     "name": "자문관의",
+     "level": 2,
+     "family": [
+      "LocalIncreasedSpiritAndMana"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 (10—14)% 증가",
+      "마나 최대치 +(17—20)"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        14
+       ]
+      ],
+      [
+       [
+        17,
+        20
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  }
+ ],
+ "suffix": [
+  {
+   "family": [
+    "LocalAttributeRequirements"
+   ],
+   "template": "능력치 요구사항 #% 감소",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/ReducedLocalAttributeRequirements5",
+     "name": "능숙",
+     "level": 60,
+     "family": [
+      "LocalAttributeRequirements"
+     ],
+     "tags": [],
+     "text": [
+      "능력치 요구사항 35% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        35,
+        35
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/ReducedLocalAttributeRequirements4",
+     "name": "실력",
+     "level": 52,
+     "family": [
+      "LocalAttributeRequirements"
+     ],
+     "tags": [],
+     "text": [
+      "능력치 요구사항 30% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        30,
+        30
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/ReducedLocalAttributeRequirements3",
+     "name": "재능",
+     "level": 40,
+     "family": [
+      "LocalAttributeRequirements"
+     ],
+     "tags": [],
+     "text": [
+      "능력치 요구사항 25% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        25
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/ReducedLocalAttributeRequirements2",
+     "name": "적격자",
+     "level": 32,
+     "family": [
+      "LocalAttributeRequirements"
+     ],
+     "tags": [],
+     "text": [
+      "능력치 요구사항 20% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        20,
+        20
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/ReducedLocalAttributeRequirements1",
+     "name": "자격자",
+     "level": 24,
+     "family": [
+      "LocalAttributeRequirements"
+     ],
+     "tags": [],
+     "text": [
+      "능력치 요구사항 15% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        15
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "ManaRegeneration"
+   ],
+   "template": "마나 재생 속도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/ManaRegeneration6",
+     "name": "열반",
+     "level": 79,
+     "family": [
+      "ManaRegeneration"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 재생 속도 (60—69)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        60,
+        69
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/ManaRegeneration5",
+     "name": "환희",
+     "level": 55,
+     "family": [
+      "ManaRegeneration"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 재생 속도 (50—59)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        50,
+        59
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/ManaRegeneration4",
+     "name": "지복",
+     "level": 42,
+     "family": [
+      "ManaRegeneration"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 재생 속도 (40—49)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        40,
+        49
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/ManaRegeneration3",
+     "name": "원기왕성",
+     "level": 29,
+     "family": [
+      "ManaRegeneration"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 재생 속도 (30—39)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        30,
+        39
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/ManaRegeneration2",
+     "name": "기쁨",
+     "level": 18,
+     "family": [
+      "ManaRegeneration"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 재생 속도 (20—29)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        20,
+        29
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/ManaRegeneration1",
+     "name": "흥분",
+     "level": 1,
+     "family": [
+      "ManaRegeneration"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 재생 속도 (10—19)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        19
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "LightRadiusAndManaRegeneration"
+   ],
+   "template": "마나 재생 속도 #% 증가|시야 반경 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/LightRadiusAndManaRegeneration3",
+     "name": "난로",
+     "level": 30,
+     "family": [
+      "LightRadiusAndManaRegeneration"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 재생 속도 (18—22)% 증가",
+      "시야 반경 15% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        18,
+        22
+       ]
+      ],
+      [
+       [
+        15,
+        15
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/LightRadiusAndManaRegeneration2",
+     "name": "불쏘시개",
+     "level": 15,
+     "family": [
+      "LightRadiusAndManaRegeneration"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 재생 속도 (13—17)% 증가",
+      "시야 반경 10% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        13,
+        17
+       ]
+      ],
+      [
+       [
+        10,
+        10
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/LightRadiusAndManaRegeneration1",
+     "name": "온난",
+     "level": 8,
+     "family": [
+      "LightRadiusAndManaRegeneration"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "마나 재생 속도 (8—12)% 증가",
+      "시야 반경 5% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        8,
+        12
+       ]
+      ],
+      [
+       [
+        5,
+        5
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreaseSocketedGemLevel"
+   ],
+   "template": "모든 소환수 스킬 레벨 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/GlobalMinionSpellSkillGemLevelWeapon4",
+     "name": "노예 관리자",
+     "level": 78,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "minion",
+      "gem"
+     ],
+     "text": [
+      "모든 소환수 스킬 레벨 +4"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        4
+       ]
+      ]
+     ],
+     "weight": 100
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/GlobalMinionSpellSkillGemLevelWeapon3",
+     "name": "감독 관리자",
+     "level": 55,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "minion",
+      "gem"
+     ],
+     "text": [
+      "모든 소환수 스킬 레벨 +3"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        3
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/GlobalMinionSpellSkillGemLevelWeapon2",
+     "name": "절대군주",
+     "level": 25,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "minion",
+      "gem"
+     ],
+     "text": [
+      "모든 소환수 스킬 레벨 +2"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/GlobalMinionSpellSkillGemLevelWeapon1",
+     "name": "업무 관리자",
+     "level": 2,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "minion",
+      "gem"
+     ],
+     "text": [
+      "모든 소환수 스킬 레벨 +1"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "weight": 750
+    }
+   ]
+  },
+  {
+   "family": [
+    "MinionLife"
+   ],
+   "template": "소환수 최대 생명력 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/MinionLife6",
+     "name": "교구",
+     "level": 80,
+     "family": [
+      "MinionLife"
+     ],
+     "tags": [
+      "life",
+      "minion"
+     ],
+     "text": [
+      "소환수 최대 생명력 (46—50)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        46,
+        50
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/MinionLife5",
+     "name": "행정",
+     "level": 64,
+     "family": [
+      "MinionLife"
+     ],
+     "tags": [
+      "life",
+      "minion"
+     ],
+     "text": [
+      "소환수 최대 생명력 (41—45)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        41,
+        45
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/MinionLife4",
+     "name": "교장",
+     "level": 48,
+     "family": [
+      "MinionLife"
+     ],
+     "tags": [
+      "life",
+      "minion"
+     ],
+     "text": [
+      "소환수 최대 생명력 (36—40)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        36,
+        40
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/MinionLife3",
+     "name": "국장",
+     "level": 32,
+     "family": [
+      "MinionLife"
+     ],
+     "tags": [
+      "life",
+      "minion"
+     ],
+     "text": [
+      "소환수 최대 생명력 (31—35)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        31,
+        35
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/MinionLife2",
+     "name": "스승",
+     "level": 16,
+     "family": [
+      "MinionLife"
+     ],
+     "tags": [
+      "life",
+      "minion"
+     ],
+     "text": [
+      "소환수 최대 생명력 (26—30)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        26,
+        30
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/MinionLife1",
+     "name": "모범",
+     "level": 2,
+     "family": [
+      "MinionLife"
+     ],
+     "tags": [
+      "life",
+      "minion"
+     ],
+     "text": [
+      "소환수 최대 생명력 (21—25)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        25
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "PresenceRadius"
+   ],
+   "template": "접근 효과 범위 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/PresenceRadius4",
+     "name": "영향력",
+     "level": 72,
+     "family": [
+      "PresenceRadius"
+     ],
+     "tags": [
+      "aura"
+     ],
+     "text": [
+      "접근 효과 범위 (66—80)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        66,
+        80
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/PresenceRadius3",
+     "name": "선도",
+     "level": 56,
+     "family": [
+      "PresenceRadius"
+     ],
+     "tags": [
+      "aura"
+     ],
+     "text": [
+      "접근 효과 범위 (56—65)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        56,
+        65
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/PresenceRadius2",
+     "name": "지원",
+     "level": 40,
+     "family": [
+      "PresenceRadius"
+     ],
+     "tags": [
+      "aura"
+     ],
+     "text": [
+      "접근 효과 범위 (46—55)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        46,
+        55
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/PresenceRadius1",
+     "name": "방향",
+     "level": 23,
+     "family": [
+      "PresenceRadius"
+     ],
+     "tags": [
+      "aura"
+     ],
+     "text": [
+      "접근 효과 범위 (36—45)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        36,
+        45
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreasedAttackSpeed"
+   ],
+   "template": "접근해 있는 동료들의 공격 속도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/NearbyAlliesIncreasedAttackSpeed4",
+     "name": "명성",
+     "level": 55,
+     "family": [
+      "IncreasedAttackSpeed"
+     ],
+     "tags": [
+      "attack",
+      "speed"
+     ],
+     "text": [
+      "접근해 있는 동료들의 공격 속도 (14—16)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        14,
+        16
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/NearbyAlliesIncreasedAttackSpeed3",
+     "name": "숙련",
+     "level": 35,
+     "family": [
+      "IncreasedAttackSpeed"
+     ],
+     "tags": [
+      "attack",
+      "speed"
+     ],
+     "text": [
+      "접근해 있는 동료들의 공격 속도 (11—13)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        11,
+        13
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/NearbyAlliesIncreasedAttackSpeed2",
+     "name": "쉬움",
+     "level": 20,
+     "family": [
+      "IncreasedAttackSpeed"
+     ],
+     "tags": [
+      "attack",
+      "speed"
+     ],
+     "text": [
+      "접근해 있는 동료들의 공격 속도 (8—10)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        8,
+        10
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/NearbyAlliesIncreasedAttackSpeed1",
+     "name": "스킬",
+     "level": 5,
+     "family": [
+      "IncreasedAttackSpeed"
+     ],
+     "tags": [
+      "attack",
+      "speed"
+     ],
+     "text": [
+      "접근해 있는 동료들의 공격 속도 (5—7)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        7
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "AllResistances"
+   ],
+   "template": "접근해 있는 동료들의 모든 원소 저항 +#%",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/NearbyAlliesAllResistances6",
+     "name": "변형",
+     "level": 80,
+     "family": [
+      "AllResistances"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "cold",
+      "lightning",
+      "resistance"
+     ],
+     "text": [
+      "접근해 있는 동료들의 모든 원소 저항 +(17—18)%"
+     ],
+     "ranges": [
+      [
+       [
+        17,
+        18
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/NearbyAlliesAllResistances5",
+     "name": "진전",
+     "level": 68,
+     "family": [
+      "AllResistances"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "cold",
+      "lightning",
+      "resistance"
+     ],
+     "text": [
+      "접근해 있는 동료들의 모든 원소 저항 +(15—16)%"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        16
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/NearbyAlliesAllResistances4",
+     "name": "진전",
+     "level": 54,
+     "family": [
+      "AllResistances"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "cold",
+      "lightning",
+      "resistance"
+     ],
+     "text": [
+      "접근해 있는 동료들의 모든 원소 저항 +(12—14)%"
+     ],
+     "ranges": [
+      [
+       [
+        12,
+        14
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/NearbyAlliesAllResistances3",
+     "name": "적응",
+     "level": 40,
+     "family": [
+      "AllResistances"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "cold",
+      "lightning",
+      "resistance"
+     ],
+     "text": [
+      "접근해 있는 동료들의 모든 원소 저항 +(9—11)%"
+     ],
+     "ranges": [
+      [
+       [
+        9,
+        11
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/NearbyAlliesAllResistances2",
+     "name": "순응",
+     "level": 26,
+     "family": [
+      "AllResistances"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "cold",
+      "lightning",
+      "resistance"
+     ],
+     "text": [
+      "접근해 있는 동료들의 모든 원소 저항 +(6—8)%"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        8
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/NearbyAlliesAllResistances1",
+     "name": "조정",
+     "level": 12,
+     "family": [
+      "AllResistances"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "cold",
+      "lightning",
+      "resistance"
+     ],
+     "text": [
+      "접근해 있는 동료들의 모든 원소 저항 +(3—5)%"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        5
+       ]
+      ]
+     ],
+     "weight": 800
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreasedCastSpeed"
+   ],
+   "template": "접근해 있는 동료들의 시전 속도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/NearbyAlliesIncreasedCastSpeed4",
+     "name": "마술",
+     "level": 56,
+     "family": [
+      "IncreasedCastSpeed"
+     ],
+     "tags": [
+      "caster",
+      "speed"
+     ],
+     "text": [
+      "접근해 있는 동료들의 시전 속도 (17—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        17,
+        20
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/NearbyAlliesIncreasedCastSpeed3",
+     "name": "전문 지식",
+     "level": 36,
+     "family": [
+      "IncreasedCastSpeed"
+     ],
+     "tags": [
+      "caster",
+      "speed"
+     ],
+     "text": [
+      "접근해 있는 동료들의 시전 속도 (13—16)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        13,
+        16
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/NearbyAlliesIncreasedCastSpeed2",
+     "name": "기민함",
+     "level": 21,
+     "family": [
+      "IncreasedCastSpeed"
+     ],
+     "tags": [
+      "caster",
+      "speed"
+     ],
+     "text": [
+      "접근해 있는 동료들의 시전 속도 (9—12)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        9,
+        12
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/NearbyAlliesIncreasedCastSpeed1",
+     "name": "재능",
+     "level": 6,
+     "family": [
+      "IncreasedCastSpeed"
+     ],
+     "tags": [
+      "caster",
+      "speed"
+     ],
+     "text": [
+      "접근해 있는 동료들의 시전 속도 (5—8)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        8
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "CriticalStrikeMultiplier"
+   ],
+   "template": "접근해 있는 동료들의 치명타 피해 보너스 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/NearbyAlliesCriticalMultiplier6",
+     "name": "파괴",
+     "level": 73,
+     "family": [
+      "CriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "critical"
+     ],
+     "text": [
+      "접근해 있는 동료들의 치명타 피해 보너스 (35—39)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        35,
+        39
+       ]
+      ]
+     ],
+     "weight": 125
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/NearbyAlliesCriticalMultiplier5",
+     "name": "흉포함",
+     "level": 59,
+     "family": [
+      "CriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "critical"
+     ],
+     "text": [
+      "접근해 있는 동료들의 치명타 피해 보너스 (30—34)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        30,
+        34
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/NearbyAlliesCriticalMultiplier4",
+     "name": "광분",
+     "level": 44,
+     "family": [
+      "CriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "critical"
+     ],
+     "text": [
+      "접근해 있는 동료들의 치명타 피해 보너스 (25—29)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        29
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/NearbyAlliesCriticalMultiplier3",
+     "name": "격노",
+     "level": 30,
+     "family": [
+      "CriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "critical"
+     ],
+     "text": [
+      "접근해 있는 동료들의 치명타 피해 보너스 (20—24)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        20,
+        24
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/NearbyAlliesCriticalMultiplier2",
+     "name": "분노",
+     "level": 21,
+     "family": [
+      "CriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "critical"
+     ],
+     "text": [
+      "접근해 있는 동료들의 치명타 피해 보너스 (15—19)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        19
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/NearbyAlliesCriticalMultiplier1",
+     "name": "노여움",
+     "level": 8,
+     "family": [
+      "CriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "critical"
+     ],
+     "text": [
+      "접근해 있는 동료들의 치명타 피해 보너스 (10—14)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        14
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "CriticalStrikeChanceIncrease"
+   ],
+   "template": "접근해 있는 동료들의 치명타 확률 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/NearbyAlliesCriticalStrikeChance6",
+     "name": "멸망",
+     "level": 76,
+     "family": [
+      "CriticalStrikeChanceIncrease"
+     ],
+     "tags": [
+      "critical"
+     ],
+     "text": [
+      "접근해 있는 동료들의 치명타 확률 (35—38)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        35,
+        38
+       ]
+      ]
+     ],
+     "weight": 125
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/NearbyAlliesCriticalStrikeChance5",
+     "name": "폐허",
+     "level": 59,
+     "family": [
+      "CriticalStrikeChanceIncrease"
+     ],
+     "tags": [
+      "critical"
+     ],
+     "text": [
+      "접근해 있는 동료들의 치명타 확률 (30—34)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        30,
+        34
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/NearbyAlliesCriticalStrikeChance4",
+     "name": "대재난",
+     "level": 41,
+     "family": [
+      "CriticalStrikeChanceIncrease"
+     ],
+     "tags": [
+      "critical"
+     ],
+     "text": [
+      "접근해 있는 동료들의 치명타 확률 (25—29)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        29
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/NearbyAlliesCriticalStrikeChance3",
+     "name": "재난",
+     "level": 28,
+     "family": [
+      "CriticalStrikeChanceIncrease"
+     ],
+     "tags": [
+      "critical"
+     ],
+     "text": [
+      "접근해 있는 동료들의 치명타 확률 (20—24)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        20,
+        24
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/NearbyAlliesCriticalStrikeChance2",
+     "name": "혼란",
+     "level": 21,
+     "family": [
+      "CriticalStrikeChanceIncrease"
+     ],
+     "tags": [
+      "critical"
+     ],
+     "text": [
+      "접근해 있는 동료들의 치명타 확률 (15—19)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        19
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/NearbyAlliesCriticalStrikeChance1",
+     "name": "위험",
+     "level": 11,
+     "family": [
+      "CriticalStrikeChanceIncrease"
+     ],
+     "tags": [
+      "critical"
+     ],
+     "text": [
+      "접근해 있는 동료들의 치명타 확률 (10—14)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        14
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "LifeRegeneration"
+   ],
+   "template": "접근해 있는 동료들이 #초마다 생명력 # 재생",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/NearbyAlliesLifeRegeneration10",
+     "name": "불멸",
+     "level": 75,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "접근해 있는 동료들이 1초마다 생명력 (29.1—33) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        29.1,
+        33
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/NearbyAlliesLifeRegeneration9",
+     "name": "재기",
+     "level": 68,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "접근해 있는 동료들이 1초마다 생명력 (23.1—29) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        23.1,
+        29
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/NearbyAlliesLifeRegeneration8",
+     "name": "회생",
+     "level": 58,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "접근해 있는 동료들이 1초마다 생명력 (18.1—23) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        18.1,
+        23
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/NearbyAlliesLifeRegeneration7",
+     "name": "요양",
+     "level": 47,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "접근해 있는 동료들이 1초마다 생명력 (13.1—18) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        13.1,
+        18
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/NearbyAlliesLifeRegeneration6",
+     "name": "트롤",
+     "level": 35,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "접근해 있는 동료들이 1초마다 생명력 (9.1—13) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        9.1,
+        13
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/NearbyAlliesLifeRegeneration5",
+     "name": "히드라",
+     "level": 26,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "접근해 있는 동료들이 1초마다 생명력 (6.1—9) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        6.1,
+        9
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/NearbyAlliesLifeRegeneration4",
+     "name": "불가사리",
+     "level": 17,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "접근해 있는 동료들이 1초마다 생명력 (4.1—6) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        4.1,
+        6
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/NearbyAlliesLifeRegeneration3",
+     "name": "편형동물",
+     "level": 11,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "접근해 있는 동료들이 1초마다 생명력 (3.1—4) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3.1,
+        4
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/NearbyAlliesLifeRegeneration2",
+     "name": "도마뱀",
+     "level": 5,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "접근해 있는 동료들이 1초마다 생명력 (2.1—3) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2.1,
+        3
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 10,
+     "id": "Data\\Mods/NearbyAlliesLifeRegeneration1",
+     "name": "도롱뇽",
+     "level": 1,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "접근해 있는 동료들이 1초마다 생명력 (1—2) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "Intelligence"
+   ],
+   "template": "지능 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/Intelligence8",
+     "name": "거장",
+     "level": 74,
+     "family": [
+      "Intelligence"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "지능 +(31—33)"
+     ],
+     "ranges": [
+      [
+       [
+        31,
+        33
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/Intelligence7",
+     "name": "학자",
+     "level": 66,
+     "family": [
+      "Intelligence"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "지능 +(28—30)"
+     ],
+     "ranges": [
+      [
+       [
+        28,
+        30
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/Intelligence6",
+     "name": "현자",
+     "level": 55,
+     "family": [
+      "Intelligence"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "지능 +(25—27)"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        27
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/Intelligence5",
+     "name": "철학자",
+     "level": 44,
+     "family": [
+      "Intelligence"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "지능 +(21—24)"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        24
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/Intelligence4",
+     "name": "점술가",
+     "level": 33,
+     "family": [
+      "Intelligence"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "지능 +(17—20)"
+     ],
+     "ranges": [
+      [
+       [
+        17,
+        20
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/Intelligence3",
+     "name": "영재",
+     "level": 22,
+     "family": [
+      "Intelligence"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "지능 +(13—16)"
+     ],
+     "ranges": [
+      [
+       [
+        13,
+        16
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/Intelligence2",
+     "name": "학생",
+     "level": 11,
+     "family": [
+      "Intelligence"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "지능 +(9—12)"
+     ],
+     "ranges": [
+      [
+       [
+        9,
+        12
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/Intelligence1",
+     "name": "제자",
+     "level": 1,
+     "family": [
+      "Intelligence"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "지능 +(5—8)"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        8
+       ]
+      ]
+     ],
+     "weight": 750
+    }
+   ]
+  },
+  {
+   "family": [
+    "Strength"
+   ],
+   "template": "힘 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/Strength8",
+     "name": "거신",
+     "level": 74,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(31—33)"
+     ],
+     "ranges": [
+      [
+       [
+        31,
+        33
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/Strength7",
+     "name": "레비아탄",
+     "level": 66,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(28—30)"
+     ],
+     "ranges": [
+      [
+       [
+        28,
+        30
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/Strength6",
+     "name": "골리앗",
+     "level": 55,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(25—27)"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        27
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/Strength5",
+     "name": "고릴라",
+     "level": 44,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(21—24)"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        24
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/Strength4",
+     "name": "사자",
+     "level": 33,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(17—20)"
+     ],
+     "ranges": [
+      [
+       [
+        17,
+        20
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/Strength3",
+     "name": "곰",
+     "level": 22,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(13—16)"
+     ],
+     "ranges": [
+      [
+       [
+        13,
+        16
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/Strength2",
+     "name": "씨름꾼",
+     "level": 11,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(9—12)"
+     ],
+     "ranges": [
+      [
+       [
+        9,
+        12
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/Strength1",
+     "name": "짐승",
+     "level": 1,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(5—8)"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        8
+       ]
+      ]
+     ],
+     "weight": 250
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2794 @@
+{
+ "group": "보조 장비",
+ "name": "화살통",
+ "slug": "Quivers",
+ "url": "https://poe2db.tw/kr/Quivers#ModifiersCalc",
+ "source": "https://poe2db.tw/kr/Modifiers",
+ "license": "CC BY-NC-SA 3.0 (poe2db.tw)",
+ "fetched_at": "2026-12-01T12:28:34.719Z",
+ "prefix": [
+  {
+   "family": [
+    "ColdDamage"
+   ],
+   "template": "공격 시 냉기 피해 #~# 추가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/AddedColdDamage9",
+     "name": "얼음 무덤의",
+     "level": 75,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "공격 시 냉기 피해 (21—24)~(32—37) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        24
+       ],
+       [
+        32,
+        37
+       ]
+      ]
+     ],
+     "weight": 200
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/AddedColdDamage8",
+     "name": "극지의",
+     "level": 65,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "공격 시 냉기 피해 (16—20)~(25—31) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        16,
+        20
+       ],
+       [
+        25,
+        31
+       ]
+      ]
+     ],
+     "weight": 300
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/AddedColdDamage7",
+     "name": "빙하의",
+     "level": 60,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "공격 시 냉기 피해 (14—15)~(22—24) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        14,
+        15
+       ],
+       [
+        22,
+        24
+       ]
+      ]
+     ],
+     "weight": 400
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/AddedColdDamage6",
+     "name": "얼어붙은",
+     "level": 54,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "공격 시 냉기 피해 (11—13)~(18—21) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        11,
+        13
+       ],
+       [
+        18,
+        21
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/AddedColdDamage5",
+     "name": "동결의",
+     "level": 46,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "공격 시 냉기 피해 (9—10)~(15—17) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        9,
+        10
+       ],
+       [
+        15,
+        17
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/AddedColdDamage4",
+     "name": "차디찬",
+     "level": 33,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "공격 시 냉기 피해 (7—8)~(12—14) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        7,
+        8
+       ],
+       [
+        12,
+        14
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/AddedColdDamage3",
+     "name": "얼음 같은",
+     "level": 16,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "공격 시 냉기 피해 (5—6)~(9—11) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        6
+       ],
+       [
+        9,
+        11
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/AddedColdDamage2",
+     "name": "냉각된",
+     "level": 8,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "공격 시 냉기 피해 (3—4)~(5—8) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        4
+       ],
+       [
+        5,
+        8
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/AddedColdDamage1",
+     "name": "서리 내린",
+     "level": 1,
+     "family": [
+      "ColdDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "cold",
+      "attack"
+     ],
+     "text": [
+      "공격 시 냉기 피해 1~(2—3) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  },
+  {
+   "family": [
+    "PhysicalDamage"
+   ],
+   "template": "공격 시 물리 피해 #~# 추가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/AddedPhysicalDamage9",
+     "name": "빛을 뿜는",
+     "level": 75,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "공격 시 물리 피해 (12—19)~(22—32) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        12,
+        19
+       ],
+       [
+        22,
+        32
+       ]
+      ]
+     ],
+     "weight": 400
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/AddedPhysicalDamage8",
+     "name": "단조한",
+     "level": 65,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "공격 시 물리 피해 (10—15)~(18—26) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        15
+       ],
+       [
+        18,
+        26
+       ]
+      ]
+     ],
+     "weight": 600
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/AddedPhysicalDamage7",
+     "name": "날이 선",
+     "level": 60,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "공격 시 물리 피해 (7—11)~(14—20) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        7,
+        11
+       ],
+       [
+        14,
+        20
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/AddedPhysicalDamage6",
+     "name": "담금질한",
+     "level": 54,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "공격 시 물리 피해 (6—10)~(12—17) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        10
+       ],
+       [
+        12,
+        17
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/AddedPhysicalDamage5",
+     "name": "번뜩이는",
+     "level": 46,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "공격 시 물리 피해 (5—7)~(9—13) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        7
+       ],
+       [
+        9,
+        13
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/AddedPhysicalDamage4",
+     "name": "연마한",
+     "level": 33,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "공격 시 물리 피해 (4—6)~(8—11) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        6
+       ],
+       [
+        8,
+        11
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/AddedPhysicalDamage3",
+     "name": "광택 나는",
+     "level": 16,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "공격 시 물리 피해 (2—4)~(5—8) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        4
+       ],
+       [
+        5,
+        8
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/AddedPhysicalDamage2",
+     "name": "윤이 나는",
+     "level": 8,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "공격 시 물리 피해 (2—3)~(4—6) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        3
+       ],
+       [
+        4,
+        6
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/AddedPhysicalDamage1",
+     "name": "미광의",
+     "level": 1,
+     "family": [
+      "PhysicalDamage"
+     ],
+     "tags": [
+      "damage",
+      "physical",
+      "attack"
+     ],
+     "text": [
+      "공격 시 물리 피해 (1—2)~3 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "LightningDamage"
+   ],
+   "template": "공격 시 번개 피해 #~# 추가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/AddedLightningDamage9",
+     "name": "전기 처형의",
+     "level": 75,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "공격 시 번개 피해 (1—4)~(60—71) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        4
+       ],
+       [
+        60,
+        71
+       ]
+      ]
+     ],
+     "weight": 200
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/AddedLightningDamage8",
+     "name": "방전의",
+     "level": 65,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "공격 시 번개 피해 (1—3)~(48—59) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        3
+       ],
+       [
+        48,
+        59
+       ]
+      ]
+     ],
+     "weight": 300
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/AddedLightningDamage7",
+     "name": "감전의",
+     "level": 60,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "공격 시 번개 피해 (1—2)~(41—47) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        41,
+        47
+       ]
+      ]
+     ],
+     "weight": 400
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/AddedLightningDamage6",
+     "name": "전호의",
+     "level": 54,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "공격 시 번개 피해 (1—2)~(33—40) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        33,
+        40
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/AddedLightningDamage5",
+     "name": "전기불꽃의",
+     "level": 46,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "공격 시 번개 피해 1~(28—32) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        28,
+        32
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/AddedLightningDamage4",
+     "name": "치직대는",
+     "level": 33,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "공격 시 번개 피해 1~(23—27) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        23,
+        27
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/AddedLightningDamage3",
+     "name": "타닥대는",
+     "level": 16,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "공격 시 번개 피해 1~(16—22) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        16,
+        22
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/AddedLightningDamage2",
+     "name": "웅웅대는",
+     "level": 8,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "공격 시 번개 피해 1~(10—15) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        10,
+        15
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/AddedLightningDamage1",
+     "name": "윙윙대는",
+     "level": 1,
+     "family": [
+      "LightningDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "lightning",
+      "attack"
+     ],
+     "text": [
+      "공격 시 번개 피해 1~(4—6) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        4,
+        6
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  },
+  {
+   "family": [
+    "FireDamage"
+   ],
+   "template": "공격 시 화염 피해 #~# 추가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/AddedFireDamage9",
+     "name": "화장하는",
+     "level": 75,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "공격 시 화염 피해 (25—29)~(37—45) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        29
+       ],
+       [
+        37,
+        45
+       ]
+      ]
+     ],
+     "weight": 200
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/AddedFireDamage8",
+     "name": "폭발하는",
+     "level": 65,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "공격 시 화염 피해 (20—24)~(33—36) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        20,
+        24
+       ],
+       [
+        33,
+        36
+       ]
+      ]
+     ],
+     "weight": 300
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/AddedFireDamage7",
+     "name": "소각하는",
+     "level": 60,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "공격 시 화염 피해 (13—19)~(27—32) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        13,
+        19
+       ],
+       [
+        27,
+        32
+       ]
+      ]
+     ],
+     "weight": 400
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/AddedFireDamage6",
+     "name": "작열하는",
+     "level": 54,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "공격 시 화염 피해 (11—16)~(21—26) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        11,
+        16
+       ],
+       [
+        21,
+        26
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/AddedFireDamage5",
+     "name": "불을 뿜는",
+     "level": 46,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "공격 시 화염 피해 (12—13)~(18—20) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        12,
+        13
+       ],
+       [
+        18,
+        20
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/AddedFireDamage4",
+     "name": "불타는",
+     "level": 33,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "공격 시 화염 피해 (9—11)~(14—17) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        9,
+        11
+       ],
+       [
+        14,
+        17
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/AddedFireDamage3",
+     "name": "연기 나는",
+     "level": 16,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "공격 시 화염 피해 (6—8)~(10—13) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        8
+       ],
+       [
+        10,
+        13
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/AddedFireDamage2",
+     "name": "그을린",
+     "level": 8,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "공격 시 화염 피해 (3—5)~(6—9) 추가"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        5
+       ],
+       [
+        6,
+        9
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/AddedFireDamage1",
+     "name": "달궈진",
+     "level": 1,
+     "family": [
+      "FireDamage"
+     ],
+     "tags": [
+      "damage",
+      "elemental",
+      "fire",
+      "attack"
+     ],
+     "text": [
+      "공격 시 화염 피해 (1—2)~3 추가"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreasedAccuracy"
+   ],
+   "template": "정확도 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/IncreasedAccuracy9",
+     "name": "아마존의",
+     "level": 76,
+     "family": [
+      "IncreasedAccuracy"
+     ],
+     "tags": [
+      "attack"
+     ],
+     "text": [
+      "정확도 +(451—550)"
+     ],
+     "ranges": [
+      [
+       [
+        451,
+        550
+       ]
+      ]
+     ],
+     "weight": 200
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/IncreasedAccuracy8",
+     "name": "레인저의",
+     "level": 67,
+     "family": [
+      "IncreasedAccuracy"
+     ],
+     "tags": [
+      "attack"
+     ],
+     "text": [
+      "정확도 +(347—450)"
+     ],
+     "ranges": [
+      [
+       [
+        347,
+        450
+       ]
+      ]
+     ],
+     "weight": 400
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/IncreasedAccuracy7",
+     "name": "사냥꾼의",
+     "level": 58,
+     "family": [
+      "IncreasedAccuracy"
+     ],
+     "tags": [
+      "attack"
+     ],
+     "text": [
+      "정확도 +(237—346)"
+     ],
+     "ranges": [
+      [
+       [
+        237,
+        346
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/IncreasedAccuracy6",
+     "name": "안정적인",
+     "level": 48,
+     "family": [
+      "IncreasedAccuracy"
+     ],
+     "tags": [
+      "attack"
+     ],
+     "text": [
+      "정확도 +(168—236)"
+     ],
+     "ranges": [
+      [
+       [
+        168,
+        236
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/IncreasedAccuracy5",
+     "name": "일관된",
+     "level": 36,
+     "family": [
+      "IncreasedAccuracy"
+     ],
+     "tags": [
+      "attack"
+     ],
+     "text": [
+      "정확도 +(124—167)"
+     ],
+     "ranges": [
+      [
+       [
+        124,
+        167
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/IncreasedAccuracy4",
+     "name": "치밀한",
+     "level": 26,
+     "family": [
+      "IncreasedAccuracy"
+     ],
+     "tags": [
+      "attack"
+     ],
+     "text": [
+      "정확도 +(85—123)"
+     ],
+     "ranges": [
+      [
+       [
+        85,
+        123
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/IncreasedAccuracy3",
+     "name": "집중",
+     "level": 18,
+     "family": [
+      "IncreasedAccuracy"
+     ],
+     "tags": [
+      "attack"
+     ],
+     "text": [
+      "정확도 +(61—84)"
+     ],
+     "ranges": [
+      [
+       [
+        61,
+        84
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/IncreasedAccuracy2",
+     "name": "믿음직한",
+     "level": 11,
+     "family": [
+      "IncreasedAccuracy"
+     ],
+     "tags": [
+      "attack"
+     ],
+     "text": [
+      "정확도 +(33—60)"
+     ],
+     "ranges": [
+      [
+       [
+        33,
+        60
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/IncreasedAccuracy1",
+     "name": "정확한",
+     "level": 1,
+     "family": [
+      "IncreasedAccuracy"
+     ],
+     "tags": [
+      "attack"
+     ],
+     "text": [
+      "정확도 +(11—32)"
+     ],
+     "ranges": [
+      [
+       [
+        11,
+        32
+       ]
+      ]
+     ],
+     "weight": 800
+    }
+   ]
+  },
+  {
+   "family": [
+    "ProjectileSpeed"
+   ],
+   "template": "투사체 속도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/ProjectileSpeed5",
+     "name": "가뿐한",
+     "level": 82,
+     "family": [
+      "ProjectileSpeed"
+     ],
+     "tags": [
+      "speed"
+     ],
+     "text": [
+      "투사체 속도 (42—46)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        42,
+        46
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/ProjectileSpeed4",
+     "name": "날쌘",
+     "level": 55,
+     "family": [
+      "ProjectileSpeed"
+     ],
+     "tags": [
+      "speed"
+     ],
+     "text": [
+      "투사체 속도 (34—41)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        34,
+        41
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/ProjectileSpeed3",
+     "name": "신속한",
+     "level": 41,
+     "family": [
+      "ProjectileSpeed"
+     ],
+     "tags": [
+      "speed"
+     ],
+     "text": [
+      "투사체 속도 (26—33)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        26,
+        33
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/ProjectileSpeed2",
+     "name": "빠른",
+     "level": 27,
+     "family": [
+      "ProjectileSpeed"
+     ],
+     "tags": [
+      "speed"
+     ],
+     "text": [
+      "투사체 속도 (18—25)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        18,
+        25
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/ProjectileSpeed1",
+     "name": "쏜살같은",
+     "level": 14,
+     "family": [
+      "ProjectileSpeed"
+     ],
+     "tags": [
+      "speed"
+     ],
+     "text": [
+      "투사체 속도 (10—17)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        17
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "DamageWithWeaponTypeSkill"
+   ],
+   "template": "활 스킬로 주는 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/DamageWithBows6",
+     "name": "꿰뚫는",
+     "level": 81,
+     "family": [
+      "DamageWithWeaponTypeSkill"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "활 스킬로 주는 피해 (51—59)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        51,
+        59
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/DamageWithBows5",
+     "name": "짓찢는",
+     "level": 60,
+     "family": [
+      "DamageWithWeaponTypeSkill"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "활 스킬로 주는 피해 (43—50)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        43,
+        50
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/DamageWithBows4",
+     "name": "날선",
+     "level": 46,
+     "family": [
+      "DamageWithWeaponTypeSkill"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "활 스킬로 주는 피해 (37—42)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        37,
+        42
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/DamageWithBows3",
+     "name": "천공하는",
+     "level": 33,
+     "family": [
+      "DamageWithWeaponTypeSkill"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "활 스킬로 주는 피해 (31—36)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        31,
+        36
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/DamageWithBows2",
+     "name": "신랄한",
+     "level": 16,
+     "family": [
+      "DamageWithWeaponTypeSkill"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "활 스킬로 주는 피해 (21—30)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        30
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/DamageWithBows1",
+     "name": "격심한",
+     "level": 1,
+     "family": [
+      "DamageWithWeaponTypeSkill"
+     ],
+     "tags": [
+      "damage"
+     ],
+     "text": [
+      "활 스킬로 주는 피해 (11—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        11,
+        20
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  }
+ ],
+ "suffix": [
+  {
+   "family": [
+    "ChanceToPierce"
+   ],
+   "template": "#%의 확률로 적 관통",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/ArrowPierceChance5",
+     "name": "침투",
+     "level": 77,
+     "family": [
+      "ChanceToPierce"
+     ],
+     "tags": [],
+     "text": [
+      "(24—26)%의 확률로 적 관통"
+     ],
+     "ranges": [
+      [
+       [
+        24,
+        26
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/ArrowPierceChance4",
+     "name": "꿰기",
+     "level": 61,
+     "family": [
+      "ChanceToPierce"
+     ],
+     "tags": [],
+     "text": [
+      "(21—23)%의 확률로 적 관통"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        23
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/ArrowPierceChance3",
+     "name": "구멍",
+     "level": 44,
+     "family": [
+      "ChanceToPierce"
+     ],
+     "tags": [],
+     "text": [
+      "(18—20)%의 확률로 적 관통"
+     ],
+     "ranges": [
+      [
+       [
+        18,
+        20
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/ArrowPierceChance2",
+     "name": "굴착",
+     "level": 26,
+     "family": [
+      "ChanceToPierce"
+     ],
+     "tags": [],
+     "text": [
+      "(15—17)%의 확률로 적 관통"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        17
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/ArrowPierceChance1",
+     "name": "관통",
+     "level": 11,
+     "family": [
+      "ChanceToPierce"
+     ],
+     "tags": [],
+     "text": [
+      "(12—14)%의 확률로 적 관통"
+     ],
+     "ranges": [
+      [
+       [
+        12,
+        14
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreasedAttackSpeed"
+   ],
+   "template": "공격 속도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/IncreasedAttackSpeed4",
+     "name": "명성",
+     "level": 60,
+     "family": [
+      "IncreasedAttackSpeed"
+     ],
+     "tags": [
+      "attack",
+      "speed"
+     ],
+     "text": [
+      "공격 속도 (14—16)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        14,
+        16
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/IncreasedAttackSpeed3",
+     "name": "숙련",
+     "level": 37,
+     "family": [
+      "IncreasedAttackSpeed"
+     ],
+     "tags": [
+      "attack",
+      "speed"
+     ],
+     "text": [
+      "공격 속도 (11—13)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        11,
+        13
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/IncreasedAttackSpeed2",
+     "name": "쉬움",
+     "level": 22,
+     "family": [
+      "IncreasedAttackSpeed"
+     ],
+     "tags": [
+      "attack",
+      "speed"
+     ],
+     "text": [
+      "공격 속도 (8—10)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        8,
+        10
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/IncreasedAttackSpeed1",
+     "name": "스킬",
+     "level": 1,
+     "family": [
+      "IncreasedAttackSpeed"
+     ],
+     "tags": [
+      "attack",
+      "speed"
+     ],
+     "text": [
+      "공격 속도 (5—7)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        7
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  },
+  {
+   "family": [
+    "CriticalStrikeChanceIncrease"
+   ],
+   "template": "공격 치명타 명중 확률 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/AttackCriticalStrikeChance6",
+     "name": "멸망",
+     "level": 72,
+     "family": [
+      "CriticalStrikeChanceIncrease"
+     ],
+     "tags": [
+      "attack",
+      "critical"
+     ],
+     "text": [
+      "공격 치명타 명중 확률 (35—38)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        35,
+        38
+       ]
+      ]
+     ],
+     "weight": 125
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/AttackCriticalStrikeChance5",
+     "name": "폐허",
+     "level": 58,
+     "family": [
+      "CriticalStrikeChanceIncrease"
+     ],
+     "tags": [
+      "attack",
+      "critical"
+     ],
+     "text": [
+      "공격 치명타 명중 확률 (30—34)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        30,
+        34
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/AttackCriticalStrikeChance4",
+     "name": "대재난",
+     "level": 44,
+     "family": [
+      "CriticalStrikeChanceIncrease"
+     ],
+     "tags": [
+      "attack",
+      "critical"
+     ],
+     "text": [
+      "공격 치명타 명중 확률 (25—29)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        29
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/AttackCriticalStrikeChance3",
+     "name": "재난",
+     "level": 30,
+     "family": [
+      "CriticalStrikeChanceIncrease"
+     ],
+     "tags": [
+      "attack",
+      "critical"
+     ],
+     "text": [
+      "공격 치명타 명중 확률 (20—24)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        20,
+        24
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/AttackCriticalStrikeChance2",
+     "name": "혼란",
+     "level": 20,
+     "family": [
+      "CriticalStrikeChanceIncrease"
+     ],
+     "tags": [
+      "attack",
+      "critical"
+     ],
+     "text": [
+      "공격 치명타 명중 확률 (15—19)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        19
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/AttackCriticalStrikeChance1",
+     "name": "위험",
+     "level": 5,
+     "family": [
+      "CriticalStrikeChanceIncrease"
+     ],
+     "tags": [
+      "attack",
+      "critical"
+     ],
+     "text": [
+      "공격 치명타 명중 확률 (10—14)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        14
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "CriticalStrikeMultiplier"
+   ],
+   "template": "공격 피해의 치명타 피해 보너스 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/AttackCriticalStrikeMultiplier6",
+     "name": "파괴",
+     "level": 74,
+     "family": [
+      "CriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "attack",
+      "critical"
+     ],
+     "text": [
+      "공격 피해의 치명타 피해 보너스 (35—39)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        35,
+        39
+       ]
+      ]
+     ],
+     "weight": 125
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/AttackCriticalStrikeMultiplier5",
+     "name": "흉포함",
+     "level": 59,
+     "family": [
+      "CriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "attack",
+      "critical"
+     ],
+     "text": [
+      "공격 피해의 치명타 피해 보너스 (30—34)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        30,
+        34
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/AttackCriticalStrikeMultiplier4",
+     "name": "광분",
+     "level": 45,
+     "family": [
+      "CriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "attack",
+      "critical"
+     ],
+     "text": [
+      "공격 피해의 치명타 피해 보너스 (25—29)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        29
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/AttackCriticalStrikeMultiplier3",
+     "name": "격노",
+     "level": 31,
+     "family": [
+      "CriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "attack",
+      "critical"
+     ],
+     "text": [
+      "공격 피해의 치명타 피해 보너스 (20—24)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        20,
+        24
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/AttackCriticalStrikeMultiplier2",
+     "name": "분노",
+     "level": 21,
+     "family": [
+      "CriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "attack",
+      "critical"
+     ],
+     "text": [
+      "공격 피해의 치명타 피해 보너스 (15—19)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        19
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/AttackCriticalStrikeMultiplier1",
+     "name": "노여움",
+     "level": 8,
+     "family": [
+      "CriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "attack",
+      "critical"
+     ],
+     "text": [
+      "공격 피해의 치명타 피해 보너스 (10—14)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        14
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreaseSocketedGemLevel"
+   ],
+   "template": "모든 투사체 스킬 레벨 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/GlobalProjectileSkillGemLevel1",
+     "name": "궁수",
+     "level": 5,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [],
+     "text": [
+      "모든 투사체 스킬 레벨 +1"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  },
+  {
+   "family": [
+    "Dexterity"
+   ],
+   "template": "민첩 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/Dexterity8",
+     "name": "유령",
+     "level": 74,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(31—33)"
+     ],
+     "ranges": [
+      [
+       [
+        31,
+        33
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/Dexterity7",
+     "name": "재규어",
+     "level": 66,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(28—30)"
+     ],
+     "ranges": [
+      [
+       [
+        28,
+        30
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/Dexterity6",
+     "name": "표범",
+     "level": 55,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(25—27)"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        27
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/Dexterity5",
+     "name": "흑표",
+     "level": 44,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(21—24)"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        24
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/Dexterity4",
+     "name": "매",
+     "level": 33,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(17—20)"
+     ],
+     "ranges": [
+      [
+       [
+        17,
+        20
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/Dexterity3",
+     "name": "여우",
+     "level": 22,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(13—16)"
+     ],
+     "ranges": [
+      [
+       [
+        13,
+        16
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/Dexterity2",
+     "name": "스라소니",
+     "level": 11,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(9—12)"
+     ],
+     "ranges": [
+      [
+       [
+        9,
+        12
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/Dexterity1",
+     "name": "몽구스",
+     "level": 1,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(5—8)"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        8
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "ManaGainedFromEnemyDeath"
+   ],
+   "template": "처치한 적 하나당 마나 # 획득",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/ManaGainedFromEnemyDeath6",
+     "name": "착취",
+     "level": 56,
+     "family": [
+      "ManaGainedFromEnemyDeath"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "처치한 적 하나당 마나 (21—27) 획득"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        27
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/ManaGainedFromEnemyDeath5",
+     "name": "소모",
+     "level": 45,
+     "family": [
+      "ManaGainedFromEnemyDeath"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "처치한 적 하나당 마나 (15—20) 획득"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        20
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/ManaGainedFromEnemyDeath4",
+     "name": "에움",
+     "level": 34,
+     "family": [
+      "ManaGainedFromEnemyDeath"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "처치한 적 하나당 마나 (10—14) 획득"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        14
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/ManaGainedFromEnemyDeath3",
+     "name": "주입",
+     "level": 23,
+     "family": [
+      "ManaGainedFromEnemyDeath"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "처치한 적 하나당 마나 (6—9) 획득"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        9
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/ManaGainedFromEnemyDeath2",
+     "name": "삼투",
+     "level": 12,
+     "family": [
+      "ManaGainedFromEnemyDeath"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "처치한 적 하나당 마나 (4—5) 획득"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        5
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/ManaGainedFromEnemyDeath1",
+     "name": "흡수",
+     "level": 1,
+     "family": [
+      "ManaGainedFromEnemyDeath"
+     ],
+     "tags": [
+      "mana"
+     ],
+     "text": [
+      "처치한 적 하나당 마나 (2—3) 획득"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        3
+       ]
+      ]
+     ],
+     "weight": 750
+    }
+   ]
+  },
+  {
+   "family": [
+    "LifeGainedFromEnemyDeath"
+   ],
+   "template": "처치한 적 하나당 생명력 # 획득",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/LifeGainedFromEnemyDeath6",
+     "name": "기백",
+     "level": 55,
+     "family": [
+      "LifeGainedFromEnemyDeath"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "처치한 적 하나당 생명력 (41—53) 획득"
+     ],
+     "ranges": [
+      [
+       [
+        41,
+        53
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/LifeGainedFromEnemyDeath5",
+     "name": "격파",
+     "level": 44,
+     "family": [
+      "LifeGainedFromEnemyDeath"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "처치한 적 하나당 생명력 (29—40) 획득"
+     ],
+     "ranges": [
+      [
+       [
+        29,
+        40
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/LifeGainedFromEnemyDeath4",
+     "name": "정복",
+     "level": 33,
+     "family": [
+      "LifeGainedFromEnemyDeath"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "처치한 적 하나당 생명력 (19—28) 획득"
+     ],
+     "ranges": [
+      [
+       [
+        19,
+        28
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/LifeGainedFromEnemyDeath3",
+     "name": "대성공",
+     "level": 22,
+     "family": [
+      "LifeGainedFromEnemyDeath"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "처치한 적 하나당 생명력 (10—18) 획득"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        18
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/LifeGainedFromEnemyDeath2",
+     "name": "승리",
+     "level": 11,
+     "family": [
+      "LifeGainedFromEnemyDeath"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "처치한 적 하나당 생명력 (7—9) 획득"
+     ],
+     "ranges": [
+      [
+       [
+        7,
+        9
+       ]
+      ]
+     ],
+     "weight": 750
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/LifeGainedFromEnemyDeath1",
+     "name": "성공",
+     "level": 1,
+     "family": [
+      "LifeGainedFromEnemyDeath"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "처치한 적 하나당 생명력 (4—6) 획득"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        6
+       ]
+      ]
+     ],
+     "weight": 750
+    }
+   ]
+  },
+  {
+   "family": [
+    "AdditionalArrows"
+   ],
+   "template": "추가 화살을 발사할 초과 확률 +#%",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/AdditionalArrowChanceQuiver2",
+     "name": "파편화",
+     "level": 80,
+     "family": [
+      "AdditionalArrows"
+     ],
+     "tags": [
+      "attack"
+     ],
+     "text": [
+      "추가 화살을 발사할 초과 확률 +(41—60)%"
+     ],
+     "ranges": [
+      [
+       [
+        41,
+        60
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/AdditionalArrowChanceQuiver1",
+     "name": "잉여",
+     "level": 46,
+     "family": [
+      "AdditionalArrows"
+     ],
+     "tags": [
+      "attack"
+     ],
+     "text": [
+      "추가 화살을 발사할 초과 확률 +(25—40)%"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        40
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3824 @@
+{
+ "group": "갑옷",
+ "name": "갑옷(str)",
+ "slug": "Body_Armours_str",
+ "url": "https://poe2db.tw/kr/Body_Armours_str#ModifiersCalc",
+ "source": "https://poe2db.tw/kr/Modifiers",
+ "license": "CC BY-NC-SA 3.0 (poe2db.tw)",
+ "fetched_at": "2026-12-01T12:28:34.719Z",
+ "prefix": [
+  {
+   "family": [
+    "Thorns"
+   ],
+   "template": "#~# 물리 가시 피해",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/AttackerTakesDamage7",
+     "name": "삐죽삐죽한",
+     "level": 74,
+     "family": [
+      "Thorns"
+     ],
+     "tags": [
+      "damage",
+      "physical"
+     ],
+     "text": [
+      "(101—151)~(152—220) 물리 가시 피해"
+     ],
+     "ranges": [
+      [
+       [
+        101,
+        151
+       ],
+       [
+        152,
+        220
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/AttackerTakesDamage6",
+     "name": "칼날의",
+     "level": 63,
+     "family": [
+      "Thorns"
+     ],
+     "tags": [
+      "damage",
+      "physical"
+     ],
+     "text": [
+      "(64—97)~(98—145) 물리 가시 피해"
+     ],
+     "ranges": [
+      [
+       [
+        64,
+        97
+       ],
+       [
+        98,
+        145
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/AttackerTakesDamage5",
+     "name": "가시 난",
+     "level": 48,
+     "family": [
+      "Thorns"
+     ],
+     "tags": [
+      "damage",
+      "physical"
+     ],
+     "text": [
+      "(40—60)~(61—92) 물리 가시 피해"
+     ],
+     "ranges": [
+      [
+       [
+        40,
+        60
+       ],
+       [
+        61,
+        92
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/AttackerTakesDamage4",
+     "name": "뾰족한",
+     "level": 38,
+     "family": [
+      "Thorns"
+     ],
+     "tags": [
+      "damage",
+      "physical"
+     ],
+     "text": [
+      "(24—35)~(36—53) 물리 가시 피해"
+     ],
+     "ranges": [
+      [
+       [
+        24,
+        35
+       ],
+       [
+        36,
+        53
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/AttackerTakesDamage3",
+     "name": "가시 돋친",
+     "level": 19,
+     "family": [
+      "Thorns"
+     ],
+     "tags": [
+      "damage",
+      "physical"
+     ],
+     "text": [
+      "(11—16)~(17—23) 물리 가시 피해"
+     ],
+     "ranges": [
+      [
+       [
+        11,
+        16
+       ],
+       [
+        17,
+        23
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/AttackerTakesDamage2",
+     "name": "가시투성이",
+     "level": 10,
+     "family": [
+      "Thorns"
+     ],
+     "tags": [
+      "damage",
+      "physical"
+     ],
+     "text": [
+      "(5—7)~(7—10) 물리 가시 피해"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        7
+       ],
+       [
+        7,
+        10
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/AttackerTakesDamage1",
+     "name": "가시 있는",
+     "level": 1,
+     "family": [
+      "Thorns"
+     ],
+     "tags": [
+      "damage",
+      "physical"
+     ],
+     "text": [
+      "(1—2)~(3—4) 물리 가시 피해"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "DefencesPercent"
+   ],
+   "template": "방어도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRatingPercent8_",
+     "name": "중갑의",
+     "level": 75,
+     "family": [
+      "DefencesPercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 (101—110)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        101,
+        110
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRatingPercent7",
+     "name": "철벽의",
+     "level": 65,
+     "family": [
+      "DefencesPercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 (92—100)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        92,
+        100
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRatingPercent6",
+     "name": "둘러싼",
+     "level": 60,
+     "family": [
+      "DefencesPercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 (80—91)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        80,
+        91
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRatingPercent5",
+     "name": "두터움의",
+     "level": 54,
+     "family": [
+      "DefencesPercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 (68—79)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        68,
+        79
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRatingPercent4",
+     "name": "지탱의",
+     "level": 46,
+     "family": [
+      "DefencesPercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 (56—67)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        56,
+        67
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRatingPercent3",
+     "name": "갑각의",
+     "level": 35,
+     "family": [
+      "DefencesPercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 (43—55)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        43,
+        55
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRatingPercent2",
+     "name": "겹겹의",
+     "level": 16,
+     "family": [
+      "DefencesPercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 (27—42)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        27,
+        42
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRatingPercent1",
+     "name": "보강된",
+     "level": 2,
+     "family": [
+      "DefencesPercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 (15—26)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        26
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "BaseLocalDefencesAndLife"
+   ],
+   "template": "방어도 #% 증가|생명력 최대치 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/LocalIncreasedArmourAndLife6",
+     "name": "악어의",
+     "level": 78,
+     "family": [
+      "BaseLocalDefencesAndLife"
+     ],
+     "tags": [
+      "life",
+      "armour"
+     ],
+     "text": [
+      "방어도 (39—42)% 증가",
+      "생명력 최대치 +(42—49)"
+     ],
+     "ranges": [
+      [
+       [
+        39,
+        42
+       ]
+      ],
+      [
+       [
+        42,
+        49
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/LocalIncreasedArmourAndLife5",
+     "name": "문어의",
+     "level": 60,
+     "family": [
+      "BaseLocalDefencesAndLife"
+     ],
+     "tags": [
+      "life",
+      "armour"
+     ],
+     "text": [
+      "방어도 (33—38)% 증가",
+      "생명력 최대치 +(33—41)"
+     ],
+     "ranges": [
+      [
+       [
+        33,
+        38
+       ]
+      ],
+      [
+       [
+        33,
+        41
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/LocalIncreasedArmourAndLife4",
+     "name": "앵무조개의",
+     "level": 46,
+     "family": [
+      "BaseLocalDefencesAndLife"
+     ],
+     "tags": [
+      "life",
+      "armour"
+     ],
+     "text": [
+      "방어도 (27—32)% 증가",
+      "생명력 최대치 +(26—32)"
+     ],
+     "ranges": [
+      [
+       [
+        27,
+        32
+       ]
+      ],
+      [
+       [
+        26,
+        32
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/LocalIncreasedArmourAndLife3",
+     "name": "성게의",
+     "level": 33,
+     "family": [
+      "BaseLocalDefencesAndLife"
+     ],
+     "tags": [
+      "life",
+      "armour"
+     ],
+     "text": [
+      "방어도 (21—26)% 증가",
+      "생명력 최대치 +(20—25)"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        26
+       ]
+      ],
+      [
+       [
+        20,
+        25
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/LocalIncreasedArmourAndLife2",
+     "name": "바닷가재의",
+     "level": 16,
+     "family": [
+      "BaseLocalDefencesAndLife"
+     ],
+     "tags": [
+      "life",
+      "armour"
+     ],
+     "text": [
+      "방어도 (14—20)% 증가",
+      "생명력 최대치 +(11—19)"
+     ],
+     "ranges": [
+      [
+       [
+        14,
+        20
+       ]
+      ],
+      [
+       [
+        11,
+        19
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/LocalIncreasedArmourAndLife1",
+     "name": "굴의",
+     "level": 8,
+     "family": [
+      "BaseLocalDefencesAndLife"
+     ],
+     "tags": [
+      "life",
+      "armour"
+     ],
+     "text": [
+      "방어도 (6—13)% 증가",
+      "생명력 최대치 +(7—10)"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        13
+       ]
+      ],
+      [
+       [
+        7,
+        10
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "BaseLocalDefences"
+   ],
+   "template": "방어도 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRating11",
+     "name": "뚫리지 않는",
+     "level": 79,
+     "family": [
+      "BaseLocalDefences"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(278—310)"
+     ],
+     "ranges": [
+      [
+       [
+        278,
+        310
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRating10",
+     "name": "부동의",
+     "level": 75,
+     "family": [
+      "BaseLocalDefences"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(249—277)"
+     ],
+     "ranges": [
+      [
+       [
+        249,
+        277
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRating9_",
+     "name": "경감하는",
+     "level": 65,
+     "family": [
+      "BaseLocalDefences"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(222—248)"
+     ],
+     "ranges": [
+      [
+       [
+        222,
+        248
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRating8",
+     "name": "봉해진",
+     "level": 60,
+     "family": [
+      "BaseLocalDefences"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(191—221)"
+     ],
+     "ranges": [
+      [
+       [
+        191,
+        221
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRating7__",
+     "name": "뒤덮인",
+     "level": 54,
+     "family": [
+      "BaseLocalDefences"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(160—190)"
+     ],
+     "ranges": [
+      [
+       [
+        160,
+        190
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRating6",
+     "name": "등딱지의",
+     "level": 46,
+     "family": [
+      "BaseLocalDefences"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(128—159)"
+     ],
+     "ranges": [
+      [
+       [
+        128,
+        159
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRating5",
+     "name": "판금의",
+     "level": 33,
+     "family": [
+      "BaseLocalDefences"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(99—127)"
+     ],
+     "ranges": [
+      [
+       [
+        99,
+        127
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRating4",
+     "name": "강화된",
+     "level": 25,
+     "family": [
+      "BaseLocalDefences"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(78—98)"
+     ],
+     "ranges": [
+      [
+       [
+        78,
+        98
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRating3",
+     "name": "가로 덧댄",
+     "level": 16,
+     "family": [
+      "BaseLocalDefences"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(57—77)"
+     ],
+     "ranges": [
+      [
+       [
+        57,
+        77
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 10,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRating2",
+     "name": "징 박힌",
+     "level": 8,
+     "family": [
+      "BaseLocalDefences"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(28—56)"
+     ],
+     "ranges": [
+      [
+       [
+        28,
+        56
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 11,
+     "id": "Data\\Mods/LocalIncreasedPhysicalDamageReductionRating1",
+     "name": "옻칠한",
+     "level": 1,
+     "family": [
+      "BaseLocalDefences"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(16—27)"
+     ],
+     "ranges": [
+      [
+       [
+        16,
+        27
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "BaseLocalDefencesAndDefencePercent"
+   ],
+   "template": "방어도 +#|방어도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/LocalIncreasedArmourAndBase6",
+     "name": "굳어진",
+     "level": 78,
+     "family": [
+      "BaseLocalDefencesAndDefencePercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(76—95)",
+      "방어도 (39—42)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        76,
+        95
+       ]
+      ],
+      [
+       [
+        39,
+        42
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/LocalIncreasedArmourAndBase5",
+     "name": "껍질의",
+     "level": 60,
+     "family": [
+      "BaseLocalDefencesAndDefencePercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(58—75)",
+      "방어도 (33—38)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        58,
+        75
+       ]
+      ],
+      [
+       [
+        33,
+        38
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/LocalIncreasedArmourAndBase4",
+     "name": "천산갑의",
+     "level": 46,
+     "family": [
+      "BaseLocalDefencesAndDefencePercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(42—57)",
+      "방어도 (27—32)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        42,
+        57
+       ]
+      ],
+      [
+       [
+        27,
+        32
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/LocalIncreasedArmourAndBase3",
+     "name": "거북이의",
+     "level": 33,
+     "family": [
+      "BaseLocalDefencesAndDefencePercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(30—41)",
+      "방어도 (21—26)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        30,
+        41
+       ]
+      ],
+      [
+       [
+        21,
+        26
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/LocalIncreasedArmourAndBase2",
+     "name": "달팽이의",
+     "level": 16,
+     "family": [
+      "BaseLocalDefencesAndDefencePercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(10—29)",
+      "방어도 (14—20)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        29
+       ]
+      ],
+      [
+       [
+        14,
+        20
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/LocalIncreasedArmourAndBase1",
+     "name": "전복의",
+     "level": 8,
+     "family": [
+      "BaseLocalDefencesAndDefencePercent"
+     ],
+     "tags": [
+      "armour"
+     ],
+     "text": [
+      "방어도 +(5—9)",
+      "방어도 (6—13)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        9
+       ]
+      ],
+      [
+       [
+        6,
+        13
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreasedLife"
+   ],
+   "template": "생명력 최대치 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/IncreasedLife13",
+     "name": "최종형",
+     "level": 80,
+     "family": [
+      "IncreasedLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 최대치 +(200—214)"
+     ],
+     "ranges": [
+      [
+       [
+        200,
+        214
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/IncreasedLife12",
+     "name": "열광적인",
+     "level": 75,
+     "family": [
+      "IncreasedLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 최대치 +(190—199)"
+     ],
+     "ranges": [
+      [
+       [
+        190,
+        199
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/IncreasedLife11",
+     "name": "정력적인",
+     "level": 70,
+     "family": [
+      "IncreasedLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 최대치 +(175—189)"
+     ],
+     "ranges": [
+      [
+       [
+        175,
+        189
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/IncreasedLife10",
+     "name": "다산의",
+     "level": 65,
+     "family": [
+      "IncreasedLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 최대치 +(150—174)"
+     ],
+     "ranges": [
+      [
+       [
+        150,
+        174
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/IncreasedLife9",
+     "name": "늠름한",
+     "level": 60,
+     "family": [
+      "IncreasedLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 최대치 +(120—149)"
+     ],
+     "ranges": [
+      [
+       [
+        120,
+        149
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/IncreasedLife8",
+     "name": "강건한",
+     "level": 54,
+     "family": [
+      "IncreasedLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 최대치 +(100—119)"
+     ],
+     "ranges": [
+      [
+       [
+        100,
+        119
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/IncreasedLife7",
+     "name": "퉁퉁한",
+     "level": 46,
+     "family": [
+      "IncreasedLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 최대치 +(85—99)"
+     ],
+     "ranges": [
+      [
+       [
+        85,
+        99
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/IncreasedLife6",
+     "name": "왕성함",
+     "level": 38,
+     "family": [
+      "IncreasedLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 최대치 +(70—84)"
+     ],
+     "ranges": [
+      [
+       [
+        70,
+        84
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/IncreasedLife5",
+     "name": "완강한",
+     "level": 33,
+     "family": [
+      "IncreasedLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 최대치 +(60—69)"
+     ],
+     "ranges": [
+      [
+       [
+        60,
+        69
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 10,
+     "id": "Data\\Mods/IncreasedLife4",
+     "name": "건장한",
+     "level": 24,
+     "family": [
+      "IncreasedLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 최대치 +(40—59)"
+     ],
+     "ranges": [
+      [
+       [
+        40,
+        59
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 11,
+     "id": "Data\\Mods/IncreasedLife3",
+     "name": "혈액 과다의",
+     "level": 16,
+     "family": [
+      "IncreasedLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 최대치 +(30—39)"
+     ],
+     "ranges": [
+      [
+       [
+        30,
+        39
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 12,
+     "id": "Data\\Mods/IncreasedLife2",
+     "name": "건강한",
+     "level": 6,
+     "family": [
+      "IncreasedLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 최대치 +(20—29)"
+     ],
+     "ranges": [
+      [
+       [
+        20,
+        29
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 13,
+     "id": "Data\\Mods/IncreasedLife1",
+     "name": "정정한",
+     "level": 1,
+     "family": [
+      "IncreasedLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 최대치 +(10—19)"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        19
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "BaseSpirit"
+   ],
+   "template": "정신력 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/IncreasedSpirit8",
+     "name": "여왕의",
+     "level": 78,
+     "family": [
+      "BaseSpirit"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 +(57—61)"
+     ],
+     "ranges": [
+      [
+       [
+        57,
+        61
+       ]
+      ]
+     ],
+     "weight": 100
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/IncreasedSpirit7",
+     "name": "공주의",
+     "level": 65,
+     "family": [
+      "BaseSpirit"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 +(54—56)"
+     ],
+     "ranges": [
+      [
+       [
+        54,
+        56
+       ]
+      ]
+     ],
+     "weight": 200
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/IncreasedSpirit6",
+     "name": "여공작의",
+     "level": 60,
+     "family": [
+      "BaseSpirit"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 +(51—53)"
+     ],
+     "ranges": [
+      [
+       [
+        51,
+        53
+       ]
+      ]
+     ],
+     "weight": 300
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/IncreasedSpirit5",
+     "name": "여백작의",
+     "level": 54,
+     "family": [
+      "BaseSpirit"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 +(47—50)"
+     ],
+     "ranges": [
+      [
+       [
+        47,
+        50
+       ]
+      ]
+     ],
+     "weight": 400
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/IncreasedSpirit4",
+     "name": "여후작의",
+     "level": 46,
+     "family": [
+      "BaseSpirit"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 +(43—46)"
+     ],
+     "ranges": [
+      [
+       [
+        43,
+        46
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/IncreasedSpirit3",
+     "name": "여자작의",
+     "level": 33,
+     "family": [
+      "BaseSpirit"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 +(38—42)"
+     ],
+     "ranges": [
+      [
+       [
+        38,
+        42
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/IncreasedSpirit2",
+     "name": "여남작의",
+     "level": 25,
+     "family": [
+      "BaseSpirit"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 +(34—37)"
+     ],
+     "ranges": [
+      [
+       [
+        34,
+        37
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/IncreasedSpirit1",
+     "name": "여성의",
+     "level": 16,
+     "family": [
+      "BaseSpirit"
+     ],
+     "tags": [],
+     "text": [
+      "정신력 +(30—33)"
+     ],
+     "ranges": [
+      [
+       [
+        30,
+        33
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  }
+ ],
+ "suffix": [
+  {
+   "family": [
+    "LifeRegeneration"
+   ],
+   "template": "#초마다 생명력 # 재생",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/LifeRegeneration11____",
+     "name": "불사조",
+     "level": 81,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "1초마다 생명력 (33.1—36) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        33.1,
+        36
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/LifeRegeneration10__",
+     "name": "불멸",
+     "level": 75,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "1초마다 생명력 (29.1—33) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        29.1,
+        33
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/LifeRegeneration9",
+     "name": "재기",
+     "level": 68,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "1초마다 생명력 (23.1—29) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        23.1,
+        29
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/LifeRegeneration8_",
+     "name": "회생",
+     "level": 58,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "1초마다 생명력 (18.1—23) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        18.1,
+        23
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/LifeRegeneration7",
+     "name": "요양",
+     "level": 47,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "1초마다 생명력 (13.1—18) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        13.1,
+        18
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/LifeRegeneration6",
+     "name": "트롤",
+     "level": 35,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "1초마다 생명력 (9.1—13) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        9.1,
+        13
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/LifeRegeneration5",
+     "name": "히드라",
+     "level": 26,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "1초마다 생명력 (6.1—9) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        6.1,
+        9
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/LifeRegeneration4",
+     "name": "불가사리",
+     "level": 17,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "1초마다 생명력 (4.1—6) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        4.1,
+        6
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/LifeRegeneration3",
+     "name": "편형동물",
+     "level": 11,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "1초마다 생명력 (3.1—4) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3.1,
+        4
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 10,
+     "id": "Data\\Mods/LifeRegeneration2",
+     "name": "도마뱀",
+     "level": 5,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "1초마다 생명력 (2.1—3) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2.1,
+        3
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 11,
+     "id": "Data\\Mods/LifeRegeneration1",
+     "name": "도롱뇽",
+     "level": 1,
+     "family": [
+      "LifeRegeneration"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "1초마다 생명력 (1—2) 재생"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "StunThreshold"
+   ],
+   "template": "기절 한계치 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/StunThreshold10",
+     "name": "흑요석 피부",
+     "level": 72,
+     "family": [
+      "StunThreshold"
+     ],
+     "tags": [],
+     "text": [
+      "기절 한계치 +(254—304)"
+     ],
+     "ranges": [
+      [
+       [
+        254,
+        304
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/StunThreshold9",
+     "name": "강옥 가죽",
+     "level": 63,
+     "family": [
+      "StunThreshold"
+     ],
+     "tags": [],
+     "text": [
+      "기절 한계치 +(207—253)"
+     ],
+     "ranges": [
+      [
+       [
+        207,
+        253
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/StunThreshold8",
+     "name": "아다만타이트 가죽",
+     "level": 54,
+     "family": [
+      "StunThreshold"
+     ],
+     "tags": [],
+     "text": [
+      "기절 한계치 +(164—206)"
+     ],
+     "ranges": [
+      [
+       [
+        164,
+        206
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/StunThreshold7",
+     "name": "백금 피부",
+     "level": 45,
+     "family": [
+      "StunThreshold"
+     ],
+     "tags": [],
+     "text": [
+      "기절 한계치 +(125—163)"
+     ],
+     "ranges": [
+      [
+       [
+        125,
+        163
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/StunThreshold6",
+     "name": "화강암 피부",
+     "level": 36,
+     "family": [
+      "StunThreshold"
+     ],
+     "tags": [],
+     "text": [
+      "기절 한계치 +(98—124)"
+     ],
+     "ranges": [
+      [
+       [
+        98,
+        124
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/StunThreshold5",
+     "name": "강철 가죽",
+     "level": 29,
+     "family": [
+      "StunThreshold"
+     ],
+     "tags": [],
+     "text": [
+      "기절 한계치 +(73—97)"
+     ],
+     "ranges": [
+      [
+       [
+        73,
+        97
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/StunThreshold4",
+     "name": "쇠 가죽",
+     "level": 22,
+     "family": [
+      "StunThreshold"
+     ],
+     "tags": [],
+     "text": [
+      "기절 한계치 +(50—72)"
+     ],
+     "ranges": [
+      [
+       [
+        50,
+        72
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/StunThreshold3",
+     "name": "돌 가죽",
+     "level": 15,
+     "family": [
+      "StunThreshold"
+     ],
+     "tags": [],
+     "text": [
+      "기절 한계치 +(30—49)"
+     ],
+     "ranges": [
+      [
+       [
+        30,
+        49
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 9,
+     "id": "Data\\Mods/StunThreshold2",
+     "name": "보강 피부",
+     "level": 8,
+     "family": [
+      "StunThreshold"
+     ],
+     "tags": [],
+     "text": [
+      "기절 한계치 +(12—29)"
+     ],
+     "ranges": [
+      [
+       [
+        12,
+        29
+       ]
+      ]
+     ],
+     "weight": 800
+    },
+    {
+     "tier": 10,
+     "id": "Data\\Mods/StunThreshold1",
+     "name": "두꺼운 가죽",
+     "level": 1,
+     "family": [
+      "StunThreshold"
+     ],
+     "tags": [],
+     "text": [
+      "기절 한계치 +(6—11)"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        11
+       ]
+      ]
+     ],
+     "weight": 800
+    }
+   ]
+  },
+  {
+   "family": [
+    "ColdResistance"
+   ],
+   "template": "냉기 저항 +#%",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/ColdResist8",
+     "name": "하스트",
+     "level": 82,
+     "family": [
+      "ColdResistance"
+     ],
+     "tags": [
+      "elemental",
+      "cold",
+      "resistance"
+     ],
+     "text": [
+      "냉기 저항 +(41—45)%"
+     ],
+     "ranges": [
+      [
+       [
+        41,
+        45
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/ColdResist7",
+     "name": "얼음판",
+     "level": 71,
+     "family": [
+      "ColdResistance"
+     ],
+     "tags": [
+      "elemental",
+      "cold",
+      "resistance"
+     ],
+     "text": [
+      "냉기 저항 +(36—40)%"
+     ],
+     "ranges": [
+      [
+       [
+        36,
+        40
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/ColdResist6",
+     "name": "북극곰",
+     "level": 60,
+     "family": [
+      "ColdResistance"
+     ],
+     "tags": [
+      "elemental",
+      "cold",
+      "resistance"
+     ],
+     "text": [
+      "냉기 저항 +(31—35)%"
+     ],
+     "ranges": [
+      [
+       [
+        31,
+        35
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/ColdResist5",
+     "name": "바다코끼리",
+     "level": 50,
+     "family": [
+      "ColdResistance"
+     ],
+     "tags": [
+      "elemental",
+      "cold",
+      "resistance"
+     ],
+     "text": [
+      "냉기 저항 +(26—30)%"
+     ],
+     "ranges": [
+      [
+       [
+        26,
+        30
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "https://cdn.poe2db.tw/cache2/kr/Poe_Data_Mods_hover/f7c6545c5f8e265fbdac01542d460401e13d6a7338bdfc56588448de1c0ff115",
+     "name": "설인",
+     "level": 38,
+     "family": [
+      "ColdResistance"
+     ],
+     "tags": [
+      "elemental",
+      "cold",
+      "resistance"
+     ],
+     "text": [
+      "냉기 저항 +(21—25)%"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        25
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/ColdResist3",
+     "name": "일각고래",
+     "level": 26,
+     "family": [
+      "ColdResistance"
+     ],
+     "tags": [
+      "elemental",
+      "cold",
+      "resistance"
+     ],
+     "text": [
+      "냉기 저항 +(16—20)%"
+     ],
+     "ranges": [
+      [
+       [
+        16,
+        20
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/ColdResist2",
+     "name": "펭귄",
+     "level": 14,
+     "family": [
+      "ColdResistance"
+     ],
+     "tags": [
+      "elemental",
+      "cold",
+      "resistance"
+     ],
+     "text": [
+      "냉기 저항 +(11—15)%"
+     ],
+     "ranges": [
+      [
+       [
+        11,
+        15
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/ColdResist1",
+     "name": "봉인",
+     "level": 1,
+     "family": [
+      "ColdResistance"
+     ],
+     "tags": [
+      "elemental",
+      "cold",
+      "resistance"
+     ],
+     "text": [
+      "냉기 저항 +(6—10)%"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        10
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "LocalAttributeRequirements"
+   ],
+   "template": "능력치 요구사항 #% 감소",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/ReducedLocalAttributeRequirements5",
+     "name": "능숙",
+     "level": 60,
+     "family": [
+      "LocalAttributeRequirements"
+     ],
+     "tags": [],
+     "text": [
+      "능력치 요구사항 35% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        35,
+        35
+       ]
+      ]
+     ],
+     "weight": 900
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/ReducedLocalAttributeRequirements4",
+     "name": "실력",
+     "level": 52,
+     "family": [
+      "LocalAttributeRequirements"
+     ],
+     "tags": [],
+     "text": [
+      "능력치 요구사항 30% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        30,
+        30
+       ]
+      ]
+     ],
+     "weight": 900
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/ReducedLocalAttributeRequirements3",
+     "name": "재능",
+     "level": 40,
+     "family": [
+      "LocalAttributeRequirements"
+     ],
+     "tags": [],
+     "text": [
+      "능력치 요구사항 25% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        25
+       ]
+      ]
+     ],
+     "weight": 900
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/ReducedLocalAttributeRequirements2",
+     "name": "적격자",
+     "level": 32,
+     "family": [
+      "LocalAttributeRequirements"
+     ],
+     "tags": [],
+     "text": [
+      "능력치 요구사항 20% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        20,
+        20
+       ]
+      ]
+     ],
+     "weight": 900
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/ReducedLocalAttributeRequirements1",
+     "name": "자격자",
+     "level": 24,
+     "family": [
+      "LocalAttributeRequirements"
+     ],
+     "tags": [],
+     "text": [
+      "능력치 요구사항 15% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        15
+       ]
+      ]
+     ],
+     "weight": 900
+    }
+   ]
+  },
+  {
+   "family": [
+    "ArmourAppliesToElementalDamage"
+   ],
+   "template": "방어도의 +#%가 원소 피해에도 적용",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/ArmourAppliesToElementalDamage6",
+     "name": "열 차단",
+     "level": 81,
+     "family": [
+      "ArmourAppliesToElementalDamage"
+     ],
+     "tags": [
+      "armour",
+      "elemental"
+     ],
+     "text": [
+      "방어도의 +(44—50)%가 원소 피해에도 적용"
+     ],
+     "ranges": [
+      [
+       [
+        44,
+        50
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/ArmourAppliesToElementalDamage5",
+     "name": "모피",
+     "level": 66,
+     "family": [
+      "ArmourAppliesToElementalDamage"
+     ],
+     "tags": [
+      "armour",
+      "elemental"
+     ],
+     "text": [
+      "방어도의 +(38—43)%가 원소 피해에도 적용"
+     ],
+     "ranges": [
+      [
+       [
+        38,
+        43
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/ArmourAppliesToElementalDamage4",
+     "name": "속",
+     "level": 48,
+     "family": [
+      "ArmourAppliesToElementalDamage"
+     ],
+     "tags": [
+      "armour",
+      "elemental"
+     ],
+     "text": [
+      "방어도의 +(32—37)%가 원소 피해에도 적용"
+     ],
+     "ranges": [
+      [
+       [
+        32,
+        37
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/ArmourAppliesToElementalDamage3",
+     "name": "안감",
+     "level": 36,
+     "family": [
+      "ArmourAppliesToElementalDamage"
+     ],
+     "tags": [
+      "armour",
+      "elemental"
+     ],
+     "text": [
+      "방어도의 +(26—31)%가 원소 피해에도 적용"
+     ],
+     "ranges": [
+      [
+       [
+        26,
+        31
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/ArmourAppliesToElementalDamage2",
+     "name": "칼집",
+     "level": 16,
+     "family": [
+      "ArmourAppliesToElementalDamage"
+     ],
+     "tags": [
+      "armour",
+      "elemental"
+     ],
+     "text": [
+      "방어도의 +(20—25)%가 원소 피해에도 적용"
+     ],
+     "ranges": [
+      [
+       [
+        20,
+        25
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/ArmourAppliesToElementalDamage1",
+     "name": "덮개",
+     "level": 1,
+     "family": [
+      "ArmourAppliesToElementalDamage"
+     ],
+     "tags": [
+      "armour",
+      "elemental"
+     ],
+     "text": [
+      "방어도의 +(14—19)%가 원소 피해에도 적용"
+     ],
+     "ranges": [
+      [
+       [
+        14,
+        19
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "LightningResistance"
+   ],
+   "template": "번개 저항 +#%",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/LightningResist8",
+     "name": "에피즈",
+     "level": 82,
+     "family": [
+      "LightningResistance"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "resistance"
+     ],
+     "text": [
+      "번개 저항 +(41—45)%"
+     ],
+     "ranges": [
+      [
+       [
+        41,
+        45
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/LightningResist7",
+     "name": "번개",
+     "level": 71,
+     "family": [
+      "LightningResistance"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "resistance"
+     ],
+     "text": [
+      "번개 저항 +(36—40)%"
+     ],
+     "ranges": [
+      [
+       [
+        36,
+        40
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/LightningResist6",
+     "name": "큰 소용돌이",
+     "level": 60,
+     "family": [
+      "LightningResistance"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "resistance"
+     ],
+     "text": [
+      "번개 저항 +(31—35)%"
+     ],
+     "ranges": [
+      [
+       [
+        31,
+        35
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/LightningResist5",
+     "name": "폭풍",
+     "level": 49,
+     "family": [
+      "LightningResistance"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "resistance"
+     ],
+     "text": [
+      "번개 저항 +(26—30)%"
+     ],
+     "ranges": [
+      [
+       [
+        26,
+        30
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/LightningResist4",
+     "name": "뇌운",
+     "level": 37,
+     "family": [
+      "LightningResistance"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "resistance"
+     ],
+     "text": [
+      "번개 저항 +(21—25)%"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        25
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/LightningResist3",
+     "name": "태풍",
+     "level": 25,
+     "family": [
+      "LightningResistance"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "resistance"
+     ],
+     "text": [
+      "번개 저항 +(16—20)%"
+     ],
+     "ranges": [
+      [
+       [
+        16,
+        20
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/LightningResist2",
+     "name": "돌풍",
+     "level": 13,
+     "family": [
+      "LightningResistance"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "resistance"
+     ],
+     "text": [
+      "번개 저항 +(11—15)%"
+     ],
+     "ranges": [
+      [
+       [
+        11,
+        15
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/LightningResist1",
+     "name": "구름",
+     "level": 1,
+     "family": [
+      "LightningResistance"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "resistance"
+     ],
+     "text": [
+      "번개 저항 +(6—10)%"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        10
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "ChaosResistance"
+   ],
+   "template": "카오스 저항 +#%",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/ChaosResist6",
+     "name": "바메스",
+     "level": 81,
+     "family": [
+      "ChaosResistance"
+     ],
+     "tags": [
+      "chaos",
+      "resistance"
+     ],
+     "text": [
+      "카오스 저항 +(24—27)%"
+     ],
+     "ranges": [
+      [
+       [
+        24,
+        27
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/ChaosResist5",
+     "name": "유배자",
+     "level": 68,
+     "family": [
+      "ChaosResistance"
+     ],
+     "tags": [
+      "chaos",
+      "resistance"
+     ],
+     "text": [
+      "카오스 저항 +(20—23)%"
+     ],
+     "ranges": [
+      [
+       [
+        20,
+        23
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/ChaosResist4",
+     "name": "축출",
+     "level": 56,
+     "family": [
+      "ChaosResistance"
+     ],
+     "tags": [
+      "chaos",
+      "resistance"
+     ],
+     "text": [
+      "카오스 저항 +(16—19)%"
+     ],
+     "ranges": [
+      [
+       [
+        16,
+        19
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/ChaosResist3",
+     "name": "퇴거",
+     "level": 44,
+     "family": [
+      "ChaosResistance"
+     ],
+     "tags": [
+      "chaos",
+      "resistance"
+     ],
+     "text": [
+      "카오스 저항 +(12—15)%"
+     ],
+     "ranges": [
+      [
+       [
+        12,
+        15
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/ChaosResist2",
+     "name": "추방",
+     "level": 30,
+     "family": [
+      "ChaosResistance"
+     ],
+     "tags": [
+      "chaos",
+      "resistance"
+     ],
+     "text": [
+      "카오스 저항 +(8—11)%"
+     ],
+     "ranges": [
+      [
+       [
+        8,
+        11
+       ]
+      ]
+     ],
+     "weight": 250
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/ChaosResist1",
+     "name": "상실",
+     "level": 16,
+     "family": [
+      "ChaosResistance"
+     ],
+     "tags": [
+      "chaos",
+      "resistance"
+     ],
+     "text": [
+      "카오스 저항 +(4—7)%"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        7
+       ]
+      ]
+     ],
+     "weight": 250
+    }
+   ]
+  },
+  {
+   "family": [
+    "ReducedAilmentDuration"
+   ],
+   "template": "플레이어에게 적용되는 점화 지속시간 #% 감소",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/ReducedBurnDuration5",
+     "name": "소화",
+     "level": 76,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 점화 지속시간 (56—60)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        56,
+        60
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/ReducedBurnDuration4",
+     "name": "불 끄기",
+     "level": 64,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 점화 지속시간 (51—55)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        51,
+        55
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/ReducedBurnDuration3",
+     "name": "진압",
+     "level": 50,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 점화 지속시간 (46—50)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        46,
+        50
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/ReducedBurnDuration2",
+     "name": "짓누르기",
+     "level": 37,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 점화 지속시간 (41—45)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        41,
+        45
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/ReducedBurnDuration1",
+     "name": "적시기",
+     "level": 21,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 점화 지속시간 (36—40)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        36,
+        40
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  },
+  {
+   "family": [
+    "ReducedAilmentDuration"
+   ],
+   "template": "플레이어에게 적용되는 중독 지속시간 #% 감소",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/ReducedPoisonDuration5",
+     "name": "해독제",
+     "level": 76,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "chaos",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 중독 지속시간 (56—60)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        56,
+        60
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/ReducedPoisonDuration4",
+     "name": "만병통치약",
+     "level": 64,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "chaos",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 중독 지속시간 (51—55)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        51,
+        55
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/ReducedPoisonDuration3",
+     "name": "치료제",
+     "level": 50,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "chaos",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 중독 지속시간 (46—50)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        46,
+        50
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/ReducedPoisonDuration2",
+     "name": "요법",
+     "level": 37,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "chaos",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 중독 지속시간 (41—45)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        41,
+        45
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/ReducedPoisonDuration1",
+     "name": "항독소",
+     "level": 21,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "chaos",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 중독 지속시간 (36—40)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        36,
+        40
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  },
+  {
+   "family": [
+    "ReducedAilmentDuration"
+   ],
+   "template": "플레이어에게 적용되는 출혈 지속시간 #% 감소",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/ReducedBleedDuration5",
+     "name": "출혈 면역",
+     "level": 76,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "physical",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 출혈 지속시간 (56—60)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        56,
+        60
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/ReducedBleedDuration4",
+     "name": "속풀이",
+     "level": 64,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "physical",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 출혈 지속시간 (51—55)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        51,
+        55
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/ReducedBleedDuration3",
+     "name": "누그러뜨림",
+     "level": 50,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "physical",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 출혈 지속시간 (46—50)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        46,
+        50
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/ReducedBleedDuration2",
+     "name": "완화",
+     "level": 37,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "physical",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 출혈 지속시간 (41—45)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        41,
+        45
+       ]
+      ]
+     ],
+     "weight": 500
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/ReducedBleedDuration1",
+     "name": "봉인",
+     "level": 21,
+     "family": [
+      "ReducedAilmentDuration"
+     ],
+     "tags": [
+      "physical",
+      "ailment"
+     ],
+     "text": [
+      "플레이어에게 적용되는 출혈 지속시간 (36—40)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        36,
+        40
+       ]
+      ]
+     ],
+     "weight": 500
+    }
+   ]
+  },
+  {
+   "family": [
+    "FireResistance"
+   ],
+   "template": "화염 저항 +#%",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/FireResist8",
+     "name": "체오쉬",
+     "level": 82,
+     "family": [
+      "FireResistance"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "resistance"
+     ],
+     "text": [
+      "화염 저항 +(41—45)%"
+     ],
+     "ranges": [
+      [
+       [
+        41,
+        45
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/FireResist7",
+     "name": "마그마",
+     "level": 71,
+     "family": [
+      "FireResistance"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "resistance"
+     ],
+     "text": [
+      "화염 저항 +(36—40)%"
+     ],
+     "ranges": [
+      [
+       [
+        36,
+        40
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/FireResist6",
+     "name": "화산",
+     "level": 60,
+     "family": [
+      "FireResistance"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "resistance"
+     ],
+     "text": [
+      "화염 저항 +(31—35)%"
+     ],
+     "ranges": [
+      [
+       [
+        31,
+        35
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/FireResist5",
+     "name": "용광로",
+     "level": 48,
+     "family": [
+      "FireResistance"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "resistance"
+     ],
+     "text": [
+      "화염 저항 +(26—30)%"
+     ],
+     "ranges": [
+      [
+       [
+        26,
+        30
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/FireResist4",
+     "name": "가마",
+     "level": 36,
+     "family": [
+      "FireResistance"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "resistance"
+     ],
+     "text": [
+      "화염 저항 +(21—25)%"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        25
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/FireResist3",
+     "name": "비룡",
+     "level": 24,
+     "family": [
+      "FireResistance"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "resistance"
+     ],
+     "text": [
+      "화염 저항 +(16—20)%"
+     ],
+     "ranges": [
+      [
+       [
+        16,
+        20
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/FireResist2",
+     "name": "불도마뱀",
+     "level": 12,
+     "family": [
+      "FireResistance"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "resistance"
+     ],
+     "text": [
+      "화염 저항 +(11—15)%"
+     ],
+     "ranges": [
+      [
+       [
+        11,
+        15
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/FireResist1",
+     "name": "새끼용",
+     "level": 1,
+     "family": [
+      "FireResistance"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "resistance"
+     ],
+     "text": [
+      "화염 저항 +(6—10)%"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        10
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "Strength"
+   ],
+   "template": "힘 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Data\\Mods/Strength8",
+     "name": "거신",
+     "level": 74,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(31—33)"
+     ],
+     "ranges": [
+      [
+       [
+        31,
+        33
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 2,
+     "id": "Data\\Mods/Strength7",
+     "name": "레비아탄",
+     "level": 66,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(28—30)"
+     ],
+     "ranges": [
+      [
+       [
+        28,
+        30
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 3,
+     "id": "Data\\Mods/Strength6",
+     "name": "골리앗",
+     "level": 55,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(25—27)"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        27
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 4,
+     "id": "Data\\Mods/Strength5",
+     "name": "고릴라",
+     "level": 44,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(21—24)"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        24
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 5,
+     "id": "Data\\Mods/Strength4",
+     "name": "사자",
+     "level": 33,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(17—20)"
+     ],
+     "ranges": [
+      [
+       [
+        17,
+        20
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 6,
+     "id": "Data\\Mods/Strength3",
+     "name": "곰",
+     "level": 22,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(13—16)"
+     ],
+     "ranges": [
+      [
+       [
+        13,
+        16
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 7,
+     "id": "Data\\Mods/Strength2",
+     "name": "씨름꾼",
+     "level": 11,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(9—12)"
+     ],
+     "ranges": [
+      [
+       [
+        9,
+        12
+       ]
+      ]
+     ],
+     "weight": 1000
+    },
+    {
+     "tier": 8,
+     "id": "Data\\Mods/Strength1",
+     "name": "짐승",
+     "level": 1,
+     "family": [
+      "Strength"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "힘 +(5—8)"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        8
+       ]
+      ]
+     ],
+     "weight": 1000
+    }
+   ]
+  }
+ ]
+}
