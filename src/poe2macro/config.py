@@ -1,0 +1,135 @@
+"""설정 로드/저장. %APPDATA%\\POE2CraftMacro\\config.json 에 JSON으로 보관한다."""
+from __future__ import annotations
+
+import json
+import logging
+import os
+from dataclasses import asdict, dataclass, field, fields
+from pathlib import Path
+
+from poe2macro import APP_DIR_NAME
+
+log = logging.getLogger(__name__)
+
+SEARCH_MAX_LEN = 250  # 게임 검색창 최대 글자 수 (경고 표시용)
+
+
+def app_dir() -> Path:
+    base = os.environ.get("APPDATA") or str(Path.home())
+    path = Path(base) / APP_DIR_NAME
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def config_path() -> Path:
+    return app_dir() / "config.json"
+
+
+@dataclass
+class Region:
+    x: int
+    y: int
+    w: int
+    h: int
+
+    def as_mss(self) -> dict:
+        return {"left": self.x, "top": self.y, "width": self.w, "height": self.h}
+
+    def is_valid(self) -> bool:
+        return self.w >= 8 and self.h >= 8
+
+
+@dataclass
+class RegexFavorite:
+    name: str
+    pattern: str
+
+
+@dataclass
+class Calibration:
+    """감지 임계값 정보. 비율 = 테두리(액자) 영역에서 '금색 발광 픽셀'이 차지하는 비율."""
+
+    unlit_ratio: float | None = None  # 미점등 상태 측정값
+    lit_ratio: float | None = None  # 점등 상태 측정값 (선택)
+    margin: float = 0.01  # 미점등 기준값에 더하는 여유분 (민감도, 작을수록 민감)
+
+    def threshold(self) -> float:
+        base = self.unlit_ratio if self.unlit_ratio is not None else 0.0
+        if self.lit_ratio is not None and self.lit_ratio > base:
+            # 두 값을 모두 알면 중간값 사용 (단, 미점등 + 최소 여유분 보장)
+            return max((base + self.lit_ratio) / 2, base + 0.002)
+        return base + self.margin
+
+
+DETECT_VERSION = 2  # 감지 방식이 바뀌면 증가 → 이전 기준값(캘리브레이션) 초기화
+
+
+@dataclass
+class Config:
+    region: Region | None = None  # 바깥 사각형 (캡처 영역)
+    inner: Region | None = None  # 안쪽 사각형 (측정 제외). 바깥과 안쪽 사이 '액자' 띠만 측정
+    detect_version: int = DETECT_VERSION
+    click_interval_ms: int = 150
+    max_wait_ms: int = 1000
+    max_clicks: int = 500
+    max_clicks_unlimited: bool = False  # True면 최대 클릭 수 제한 없음
+    stop_on_mouse_move: bool = True
+    mouse_tolerance_px: int = 40
+    sound_on_detect: bool = True
+    show_overlay: bool = True
+    always_on_top: bool = True
+    region_section_expanded: bool = True  # 매크로 탭 '감지 영역' 펼침 상태
+    detect_section_expanded: bool = True  # 매크로 탭 '감지 상태' 펼침 상태
+    hotkey_toggle: str = "f1"
+    hotkey_region: str = "f2"
+    hotkey_stop: str = "esc"
+    calibration: Calibration = field(default_factory=Calibration)
+    favorites: list[RegexFavorite] = field(default_factory=list)
+    composed_regex: str = ""
+    search_max_len: int = SEARCH_MAX_LEN
+    disclaimer_accepted: bool = False
+
+    # ---- 직렬화 ----
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Config":
+        cfg = cls()
+        known = {f.name for f in fields(cls)}
+        for key, value in data.items():
+            if key not in known:
+                continue
+            if key in ("region", "inner"):
+                setattr(cfg, key, Region(**value) if value else None)
+            elif key == "calibration":
+                cfg.calibration = Calibration(**{k: v for k, v in (value or {}).items()
+                                                 if k in Calibration.__dataclass_fields__})
+            elif key == "favorites":
+                cfg.favorites = [RegexFavorite(**f) for f in value or []]
+            else:
+                setattr(cfg, key, value)
+        if data.get("detect_version", 1) < DETECT_VERSION:
+            # 이전 감지 방식의 기준값/영역은 의미가 다르므로 초기화
+            cfg.calibration = Calibration()
+            cfg.inner = None
+            cfg.detect_version = DETECT_VERSION
+        return cfg
+
+    @classmethod
+    def load(cls, path: Path | None = None) -> "Config":
+        path = path or config_path()
+        if not path.exists():
+            return cls()
+        try:
+            return cls.from_dict(json.loads(path.read_text(encoding="utf-8")))
+        except Exception:  # 손상된 설정 파일은 백업 후 기본값 사용
+            log.exception("설정 파일을 읽지 못해 기본값을 사용합니다: %s", path)
+            path.replace(path.with_suffix(".broken.json"))
+            return cls()
+
+    def save(self, path: Path | None = None) -> None:
+        path = path or config_path()
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(self.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(path)

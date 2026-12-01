@@ -1,0 +1,590 @@
+"""메인 창: [매크로] [정규식] [설정] 탭."""
+from __future__ import annotations
+
+import logging
+import os
+
+from PySide6.QtCore import Qt, QTimer
+from PySide6.QtGui import QCloseEvent
+from PySide6.QtWidgets import (
+    QApplication, QCheckBox, QComboBox, QDoubleSpinBox, QFormLayout, QGridLayout,
+    QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QSizePolicy, QSlider, QSpinBox, QTabWidget,
+    QVBoxLayout, QWidget,
+)
+
+from poe2macro import APP_NAME, __version__
+from poe2macro.capture import ScreenGrabber
+from poe2macro.config import Config, Region, app_dir
+from poe2macro.controller import MacroController
+from poe2macro.detector import Metrics, analyze, is_lit, ring_mask
+from poe2macro.hotkeys import AVAILABLE_KEYS, HotkeyListener, key_label
+from poe2macro.macro_engine import RunResult, StopReason
+from poe2macro.ui.collapsible import Section
+from poe2macro.ui.region_overlay import RegionOverlay
+from poe2macro.ui.region_selector import RegionSelector
+from poe2macro.ui.regex_tab import RegexTab
+
+log = logging.getLogger(__name__)
+
+CALIB_COUNTDOWN_S = 3
+MIN_RING_PIXELS = 50  # 액자 띠가 이보다 작으면 측정 불가
+
+
+class MainWindow(QMainWindow):
+    def __init__(self, config: Config):
+        super().__init__()
+        self.config = config
+        self.controller = MacroController(config, self)
+        self.overlay = RegionOverlay()
+        self.hotkeys = HotkeyListener(self)
+        self._selector: RegionSelector | None = None
+        self._preview_grabber: ScreenGrabber | None = None
+        self._preview_mask = None
+        self._pending_inner: Region | None = None
+        self._calib_target: str | None = None
+        self._calib_left = 0
+
+        self._save_timer = QTimer(self, singleShot=True, interval=400)
+        self._save_timer.timeout.connect(self._save_now)
+        self._preview_timer = QTimer(self, interval=250)
+        self._preview_timer.timeout.connect(self._preview_tick)
+        self._calib_timer = QTimer(self, interval=1000)
+        self._calib_timer.timeout.connect(self._calib_tick)
+
+        self.setWindowTitle(f"{APP_NAME} v{__version__}")
+        self.setMinimumWidth(460)
+
+        title = QLabel("POE2 CRAFT MACRO")
+        title.setObjectName("Title")
+        self.on_top = QCheckBox("항상 위")
+        self.on_top.setChecked(config.always_on_top)
+        self.on_top.toggled.connect(self._set_on_top)
+        header = QHBoxLayout()
+        header.addWidget(title)
+        header.addStretch()
+        header.addWidget(self.on_top)
+
+        tabs = QTabWidget()
+        tabs.addTab(self._build_macro_tab(), "매크로")
+        self.regex_tab = RegexTab(config)
+        self.regex_tab.changed.connect(self.schedule_save)
+        tabs.addTab(self.regex_tab, "정규식")
+        tabs.addTab(self._build_settings_tab(), "설정")
+        self.tabs = tabs
+        tabs.currentChanged.connect(self._on_tab_changed)
+        self._on_tab_changed(tabs.currentIndex())
+
+        central = QWidget()
+        layout = QVBoxLayout(central)
+        layout.setContentsMargins(10, 4, 10, 10)
+        layout.addLayout(header)
+        layout.addWidget(tabs)
+        self.setCentralWidget(central)
+
+        # 시그널 연결
+        self.controller.started.connect(self._on_started)
+        self.controller.progress.connect(self._on_progress)
+        self.controller.finished.connect(self._on_finished)
+        self.hotkeys.triggered.connect(self._on_hotkey)
+        self._apply_hotkeys()
+        self.hotkeys.start()
+
+        self._set_on_top(config.always_on_top)
+        self._apply_region(config.region, config.inner, save=False)
+        self._update_calib_label()
+        self._set_status("idle", "● 대기")
+        self._preview_timer.start()
+
+    # ================================================================ UI 구성
+    def _build_macro_tab(self) -> QWidget:
+        cfg = self.config
+        self.status = QLabel()
+        self.status.setObjectName("Status")
+        self.status.setAlignment(Qt.AlignCenter)
+
+        # 클릭 속도 (M-2)
+        self.interval_slider = QSlider(Qt.Horizontal)
+        self.interval_slider.setRange(50, 1000)
+        self.interval_slider.setSingleStep(10)
+        self.interval_spin = QSpinBox()
+        self.interval_spin.setRange(50, 1000)
+        self.interval_spin.setSingleStep(10)
+        self.interval_spin.setSuffix(" ms")
+        self.interval_slider.setValue(cfg.click_interval_ms)
+        self.interval_spin.setValue(cfg.click_interval_ms)
+        self.interval_slider.valueChanged.connect(self.interval_spin.setValue)
+        self.interval_spin.valueChanged.connect(self.interval_slider.setValue)
+        self.interval_spin.valueChanged.connect(lambda v: self._set_cfg("click_interval_ms", v))
+        speed = QHBoxLayout()
+        speed.addWidget(self.interval_slider, 1)
+        speed.addWidget(self.interval_spin)
+
+        self.max_clicks = QSpinBox()
+        self.max_clicks.setRange(1, 100000)
+        self.max_clicks.setValue(cfg.max_clicks)
+        self.max_clicks.setSuffix(" 회")
+        self.max_clicks.setMinimumWidth(110)
+        self.max_clicks.valueChanged.connect(lambda v: self._set_cfg("max_clicks", v))
+        self.max_clicks.valueChanged.connect(lambda _v: self._refresh_clicks_label())
+        self.unlimited = QCheckBox("제한 없음")
+        self.unlimited.setChecked(cfg.max_clicks_unlimited)
+        self.unlimited.setToolTip("체크하면 옵션이 나오거나 직접 정지할 때까지 무제한으로 클릭합니다.")
+        self.unlimited.toggled.connect(self._on_unlimited_toggled)
+        self.max_clicks.setEnabled(not cfg.max_clicks_unlimited)
+        max_row = QHBoxLayout()
+        max_row.addWidget(self.max_clicks, 1)
+        max_row.addWidget(self.unlimited)
+
+        speed_box = Section("클릭")
+        form = QFormLayout(speed_box.body)
+        form.setContentsMargins(0, 0, 0, 0)
+        form.addRow("클릭 간격", speed)
+        form.addRow("최대 클릭 수", max_row)
+
+        # 영역 (O-1, O-3, O-4)
+        self.region_label = QLabel()
+        self.region_label.setObjectName("Metric")
+        self.region_btn = QPushButton()
+        self.region_btn.clicked.connect(self.open_region_selector)
+        self.show_overlay = QCheckBox("빨간 테두리 표시")
+        self.show_overlay.setChecked(cfg.show_overlay)
+        self.show_overlay.toggled.connect(self._on_overlay_toggled)
+        self.region_box = Section("감지 영역", collapsible=True, expanded=cfg.region_section_expanded)
+        self.region_box.toggled.connect(lambda v: self._on_section_toggled("region_section_expanded", v))
+        rg = QGridLayout(self.region_box.body)
+        rg.setContentsMargins(0, 0, 0, 0)
+        rg.addWidget(self.region_label, 0, 0, 1, 2)
+        rg.addWidget(self.region_btn, 1, 0)
+        rg.addWidget(self.show_overlay, 1, 1)
+
+        # 감지 (O-2)
+        self.metric_label = QLabel("-")
+        self.metric_label.setObjectName("Metric")
+        self.calib_label = QLabel()
+        self.calib_label.setObjectName("Hint")
+        self.calib_unlit_btn = QPushButton("미점등 기준 측정")
+        self.calib_unlit_btn.setToolTip("옵션이 없는(테두리가 빛나지 않는) 상태에서 측정합니다.\n"
+                                        "누른 뒤 3초 안에 화폐를 든 채 마우스를 아이템 위에 올리세요.")
+        self.calib_unlit_btn.clicked.connect(lambda: self._start_calibration("unlit"))
+        self.calib_lit_btn = QPushButton("점등 기준 측정")
+        self.calib_lit_btn.setToolTip("(선택) 옵션이 감지된(컬러) 상태에서 측정하면 임계값이 더 정확해집니다.")
+        self.calib_lit_btn.clicked.connect(lambda: self._start_calibration("lit"))
+        calib_reset = QPushButton("초기화")
+        calib_reset.clicked.connect(self._reset_calibration)
+        self.detect_box = Section("감지 상태", collapsible=True, expanded=cfg.detect_section_expanded)
+        self.detect_box.toggled.connect(lambda v: self._on_section_toggled("detect_section_expanded", v))
+        dg = QGridLayout(self.detect_box.body)
+        dg.setContentsMargins(0, 0, 0, 0)
+        dg.addWidget(self.metric_label, 0, 0, 1, 3)
+        dg.addWidget(self.calib_label, 1, 0, 1, 3)
+        dg.addWidget(self.calib_unlit_btn, 2, 0)
+        dg.addWidget(self.calib_lit_btn, 2, 1)
+        dg.addWidget(calib_reset, 2, 2)
+
+        self.clicks_label = QLabel(self._clicks_text(0))
+        self.clicks_label.setObjectName("Metric")
+        self.clicks_label.setAlignment(Qt.AlignCenter)
+
+        self.start_btn = QPushButton()
+        self.start_btn.setObjectName("Primary")
+        self.start_btn.clicked.connect(self.toggle_macro)
+        self.stop_btn = QPushButton()
+        self.stop_btn.setObjectName("Danger")
+        self.stop_btn.clicked.connect(self.stop_macro)
+        run_row = QHBoxLayout()
+        run_row.addWidget(self.start_btn, 1)
+        run_row.addWidget(self.stop_btn, 1)
+
+        usage = QLabel("① 게임 검색창에 정규식 입력\n"
+                       "② 영역 설정: 안쪽 → 바깥 2회 드래그로 테두리만 감싸기\n"
+                       "③ 화폐를 들고 아이템 위에 마우스 → 시작 키\n"
+                       "④ 테두리가 빛나면 자동으로 멈춤")
+        usage.setObjectName("Hint")
+
+        w = QWidget()
+        layout = QVBoxLayout(w)
+        layout.addWidget(self.status)
+        layout.addWidget(speed_box)
+        layout.addWidget(self.region_box)
+        layout.addWidget(self.detect_box)
+        layout.addWidget(self.clicks_label)
+        layout.addLayout(run_row)
+        layout.addWidget(usage)
+        layout.addStretch()
+        return w
+
+    def _build_settings_tab(self) -> QWidget:
+        cfg = self.config
+
+        def key_combo(attr: str) -> QComboBox:
+            combo = QComboBox()
+            for name, label in AVAILABLE_KEYS.items():
+                combo.addItem(label, name)
+            combo.setCurrentIndex(max(0, combo.findData(getattr(cfg, attr))))
+            combo.currentIndexChanged.connect(lambda _i, c=combo, a=attr: self._on_hotkey_changed(a, c.currentData()))
+            return combo
+
+        keys_box = Section("단축키 (게임 중에도 동작)")
+        kf = QFormLayout(keys_box.body)
+        kf.setContentsMargins(0, 0, 0, 0)
+        kf.addRow("시작 / 정지 (토글)", key_combo("hotkey_toggle"))
+        kf.addRow("영역 설정", key_combo("hotkey_region"))
+        kf.addRow("긴급 정지", key_combo("hotkey_stop"))
+
+        wait = QSpinBox()
+        wait.setRange(50, 5000)
+        wait.setSingleStep(50)
+        wait.setSuffix(" ms")
+        wait.setValue(cfg.max_wait_ms)
+        wait.setToolTip("클릭 후 화면이 바뀔 때까지 기다리는 최대 시간.\n"
+                        "화면이 바뀌면 즉시 다음 판정으로 넘어갑니다.")
+        wait.valueChanged.connect(lambda v: self._set_cfg("max_wait_ms", v))
+
+        margin = QDoubleSpinBox()
+        margin.setDecimals(3)
+        margin.setRange(0.001, 0.200)
+        margin.setSingleStep(0.005)
+        margin.setValue(cfg.calibration.margin)
+        margin.setToolTip("미점등 기준값에 더하는 여유분. 작을수록 민감(오감지 증가), 클수록 둔감.")
+        margin.valueChanged.connect(self._on_margin_changed)
+
+        engine_box = Section("감지 / 대기")
+        ef = QFormLayout(engine_box.body)
+        ef.setContentsMargins(0, 0, 0, 0)
+        ef.addRow("화면 갱신 최대 대기", wait)
+        ef.addRow("감지 여유분(민감도)", margin)
+
+        mouse_stop = QCheckBox("마우스가 움직이면 정지")
+        mouse_stop.setChecked(cfg.stop_on_mouse_move)
+        mouse_stop.toggled.connect(lambda v: self._set_cfg("stop_on_mouse_move", v))
+        tol = QSpinBox()
+        tol.setRange(5, 500)
+        tol.setSuffix(" px")
+        tol.setValue(cfg.mouse_tolerance_px)
+        tol.valueChanged.connect(lambda v: self._set_cfg("mouse_tolerance_px", v))
+        sound = QCheckBox("옵션 감지 시 알림음")
+        sound.setChecked(cfg.sound_on_detect)
+        sound.toggled.connect(lambda v: self._set_cfg("sound_on_detect", v))
+        limit = QSpinBox()
+        limit.setRange(10, 1000)
+        limit.setSuffix(" 자")
+        limit.setValue(cfg.search_max_len)
+        limit.setToolTip("게임 검색창 글자 수 제한 (초과 시 정규식 탭에서 경고)")
+        limit.valueChanged.connect(self._on_limit_changed)
+
+        safety_box = Section("안전 / 기타")
+        sf = QFormLayout(safety_box.body)
+        sf.setContentsMargins(0, 0, 0, 0)
+        sf.addRow(mouse_stop)
+        sf.addRow("허용 이동 거리", tol)
+        sf.addRow(sound)
+        sf.addRow("검색창 글자 제한", limit)
+
+        open_dir = QPushButton("설정 폴더 열기")
+        open_dir.clicked.connect(lambda: os.startfile(app_dir()))
+
+        w = QWidget()
+        layout = QVBoxLayout(w)
+        layout.addWidget(keys_box)
+        layout.addWidget(engine_box)
+        layout.addWidget(safety_box)
+        layout.addWidget(open_dir, 0, Qt.AlignLeft)
+        layout.addStretch()
+        return w
+
+    # ================================================================ 설정
+    def _set_cfg(self, attr: str, value) -> None:
+        setattr(self.config, attr, value)
+        self.schedule_save()
+
+    def schedule_save(self) -> None:
+        self._save_timer.start()
+
+    def _save_now(self) -> None:
+        try:
+            self.config.save()
+        except Exception:
+            log.exception("설정 저장 실패")
+
+    def _set_on_top(self, on: bool) -> None:
+        self.config.always_on_top = on
+        self.setWindowFlag(Qt.WindowStaysOnTopHint, on)
+        self.show()
+        self.schedule_save()
+
+    def _on_unlimited_toggled(self, on: bool) -> None:
+        self.max_clicks.setEnabled(not on)
+        self._set_cfg("max_clicks_unlimited", on)
+        self._refresh_clicks_label()
+
+    def _refresh_clicks_label(self) -> None:
+        if not self.controller.running:
+            self.clicks_label.setText(self._clicks_text(0))
+
+    def _on_section_toggled(self, attr: str, expanded: bool) -> None:
+        self._set_cfg(attr, expanded)
+        QTimer.singleShot(0, self._shrink_to_content)
+
+    def _on_tab_changed(self, index: int) -> None:
+        """현재 탭만 창 최소 크기 계산에 포함 (작은 탭에서는 창을 더 줄일 수 있음)."""
+        for i in range(self.tabs.count()):
+            policy = QSizePolicy.Preferred if i == index else QSizePolicy.Ignored
+            self.tabs.widget(i).setSizePolicy(policy, policy)
+        self.tabs.updateGeometry()
+
+    def _shrink_to_content(self) -> None:
+        """섹션을 접으면 남는 빈 공간만큼 창 높이를 줄임."""
+        for widget in (self.tabs.currentWidget(), self.centralWidget(), self):
+            if widget.layout() is not None:
+                widget.layout().invalidate()
+                widget.layout().activate()
+        self.resize(self.width(), self.minimumSizeHint().height())
+
+    def _fit_buttons(self) -> None:
+        """버튼 글자가 잘리지 않도록 글자 폭에 맞춰 최소 너비 지정 (창 최소 크기에 반영됨)."""
+        for btn in self.findChildren(QPushButton):
+            btn.ensurePolished()
+            text_w = btn.fontMetrics().horizontalAdvance(btn.text())
+            icon_w = btn.iconSize().width() + 6 if not btn.icon().isNull() else 0
+            btn.setMinimumWidth(text_w + icon_w + 34)
+            btn.setMinimumHeight(btn.fontMetrics().height() + 16)
+        for box in self.findChildren(QCheckBox):  # 체크 표시 + 간격 포함
+            box.ensurePolished()
+            box.setMinimumWidth(box.fontMetrics().horizontalAdvance(box.text()) + 30)
+
+    def _on_margin_changed(self, value: float) -> None:
+        self.config.calibration.margin = value
+        self._update_calib_label()
+        self.schedule_save()
+
+    def _on_limit_changed(self, value: int) -> None:
+        self.config.search_max_len = value
+        self.regex_tab.refresh_limit()
+        self.schedule_save()
+
+    # ================================================================ 단축키
+    def _apply_hotkeys(self) -> None:
+        c = self.config
+        self.hotkeys.set_bindings({c.hotkey_toggle: "toggle", c.hotkey_region: "region", c.hotkey_stop: "stop"})
+        self.start_btn.setText(f"▶  시작  ({key_label(c.hotkey_toggle)})")
+        self.stop_btn.setText(f"■  정지  ({key_label(c.hotkey_stop)})")
+        self.region_btn.setText(f"영역 설정  ({key_label(c.hotkey_region)})")
+        self._fit_buttons()
+
+    def _on_hotkey_changed(self, attr: str, name: str) -> None:
+        others = {a: getattr(self.config, a) for a in ("hotkey_toggle", "hotkey_region", "hotkey_stop") if a != attr}
+        if name in others.values():
+            QMessageBox.warning(self, "단축키 중복", f"{key_label(name)} 키는 이미 다른 기능에 쓰이고 있습니다.")
+        self._set_cfg(attr, name)
+        self._apply_hotkeys()
+
+    def _on_hotkey(self, action: str) -> None:
+        if action == "stop":
+            self.stop_macro()
+        elif action == "toggle":
+            self.toggle_macro()
+        elif action == "region" and not self.controller.running:
+            self.open_region_selector()
+
+    # ================================================================ 영역
+    def open_region_selector(self) -> None:
+        """1단계: 안쪽 사각형(아이템 그림) 선택 → 2단계: 바깥 사각형(테두리 바깥쪽) 선택."""
+        if self._selector is not None or self.controller.running:
+            return
+        self.overlay.hide()
+        self._open_selector(
+            "1/2  아이템 그림 부분(테두리 안쪽)을 드래그하세요\n이 부분은 측정에서 제외됩니다  (Esc: 취소)",
+            None, self.config.inner, self._on_inner_selected,
+        )
+
+    def _open_selector(self, hint: str, must_contain: Region | None, previous: Region | None, on_selected) -> None:
+        self._selector = RegionSelector(hint, must_contain, previous)
+        self._selector.selected.connect(on_selected)
+        self._selector.cancelled.connect(self._on_region_cancelled)
+        self._selector.show_selector()
+
+    def _on_inner_selected(self, inner: Region) -> None:
+        self._pending_inner = inner
+        self._open_selector(
+            "2/2  테두리의 바깥쪽을 드래그하세요 (노란 점선을 감싸도록)\n"
+            "두 사각형 사이의 테두리 띠만 측정합니다  (Esc: 취소)",
+            inner, self.config.region, self._on_outer_selected,
+        )
+
+    def _on_outer_selected(self, outer: Region) -> None:
+        inner = self._pending_inner
+        self._selector = None
+        if int(ring_mask(outer, inner).sum()) < MIN_RING_PIXELS:
+            self._apply_region(self.config.region, self.config.inner, save=False)
+            QMessageBox.warning(self, "영역 오류",
+                                "바깥 사각형이 안쪽 사각형과 거의 같아 측정할 테두리가 없습니다.\n"
+                                "바깥 사각형을 테두리 바깥쪽까지 더 크게 지정하세요.")
+            return
+        self._apply_region(outer, inner, save=True)
+        # 영역이 바뀌면 이전 기준값은 의미가 없으므로 초기화
+        self._reset_calibration()
+
+    def _on_region_cancelled(self) -> None:
+        self._selector = None
+        self._apply_region(self.config.region, self.config.inner, save=False)
+
+    def _apply_region(self, outer: Region | None, inner: Region | None, save: bool) -> None:
+        self.config.region = outer
+        self.config.inner = inner if outer else None
+        if self._preview_grabber is not None:
+            self._preview_grabber.close()
+        self._preview_grabber = ScreenGrabber(outer) if outer else None
+        self._preview_mask = ring_mask(outer, self.config.inner) if outer else None
+        if outer:
+            text = f"바깥  X {outer.x}, Y {outer.y}   {outer.w} × {outer.h}"
+            if self.config.inner:
+                i = self.config.inner
+                text += f"\n안쪽  X {i.x}, Y {i.y}   {i.w} × {i.h}"
+            else:
+                text += "\n안쪽  미설정 (가장자리 자동)"
+            self.region_label.setText(text)
+            inner_text = f"{self.config.inner.w}×{self.config.inner.h}" if self.config.inner else "자동"
+            self.region_box.set_summary(f"바깥 {outer.w}×{outer.h} / 안쪽 {inner_text}")
+        else:
+            self.region_label.setText("영역이 설정되지 않았습니다")
+            self.region_box.set_summary("미설정")
+        self.overlay.set_region(outer, self.config.inner)
+        self._on_overlay_toggled(self.show_overlay.isChecked())
+        if save:
+            self.schedule_save()
+
+    def _on_overlay_toggled(self, on: bool) -> None:
+        if self.config.show_overlay != on:
+            self._set_cfg("show_overlay", on)
+        if on and self.config.region is not None:
+            self.overlay.show()
+        else:
+            self.overlay.hide()
+
+    # ================================================================ 감지 미리보기 / 캘리브레이션
+    def _grab_metrics(self) -> Metrics | None:
+        if self._preview_grabber is None:
+            return None
+        try:
+            return analyze(self._preview_grabber.grab(), self._preview_mask)
+        except Exception:
+            log.exception("미리보기 캡처 실패")
+            return None
+
+    def _preview_tick(self) -> None:
+        if self.controller.running:
+            return
+        m = self._grab_metrics()
+        if m is None:
+            self.metric_label.setText("-")
+            self.detect_box.set_summary("영역 미설정")
+            return
+        lit = is_lit(m, self.config.calibration)
+        state = "점등 ✔" if lit else "미점등"
+        self.metric_label.setText(f"발광 {m.glow_ratio:.4f}  밝기 {m.brightness:.2f}  →  {state}")
+        self.detect_box.set_summary(f"{m.glow_ratio:.4f} / 임계 {self.config.calibration.threshold():.4f} → {state}")
+
+    def _start_calibration(self, target: str) -> None:
+        if self.config.region is None:
+            QMessageBox.information(self, "영역 필요", "먼저 감지 영역을 설정하세요.")
+            return
+        self._calib_target = target
+        self._calib_left = CALIB_COUNTDOWN_S
+        self.calib_unlit_btn.setEnabled(False)
+        self.calib_lit_btn.setEnabled(False)
+        self._calib_tick()
+        self._calib_timer.start()
+
+    def _calib_tick(self) -> None:
+        name = "미점등" if self._calib_target == "unlit" else "점등"
+        if self._calib_left > 0:
+            self.calib_label.setText(f"{self._calib_left}초 후 {name} 상태를 측정합니다.\n게임 화면을 그대로 두세요…")
+            self._calib_left -= 1
+            return
+        self._calib_timer.stop()
+        self.calib_unlit_btn.setEnabled(True)
+        self.calib_lit_btn.setEnabled(True)
+        m = self._grab_metrics()
+        if m is not None:
+            if self._calib_target == "unlit":
+                self.config.calibration.unlit_ratio = m.glow_ratio
+            else:
+                self.config.calibration.lit_ratio = m.glow_ratio
+            self.schedule_save()
+        self._update_calib_label()
+
+    def _reset_calibration(self) -> None:
+        self.config.calibration.unlit_ratio = None
+        self.config.calibration.lit_ratio = None
+        self._update_calib_label()
+        self.schedule_save()
+
+    def _update_calib_label(self) -> None:
+        c = self.config.calibration
+        unlit = "미측정(0 사용)" if c.unlit_ratio is None else f"{c.unlit_ratio:.4f}"
+        lit = "미측정" if c.lit_ratio is None else f"{c.lit_ratio:.4f}"
+        second = f"임계값 {c.threshold():.4f}"
+        if c.lit_ratio is not None and c.unlit_ratio is not None and c.lit_ratio <= c.unlit_ratio:
+            second += "   ⚠ 점등값이 미점등값보다 작음 — 다시 측정"
+        self.calib_label.setText(f"기준  미점등 {unlit} / 점등 {lit}\n{second}")
+
+    # ================================================================ 매크로
+    def toggle_macro(self) -> None:
+        if self.controller.running:
+            self.stop_macro()
+        else:
+            self.start_macro()
+
+    def start_macro(self) -> None:
+        if self._selector is not None or self._calib_timer.isActive():
+            return
+        err = self.controller.start()
+        if err:
+            self._set_status("stopped", "⚠ " + err)
+
+    def stop_macro(self) -> None:
+        self.controller.stop()
+
+    def _on_started(self) -> None:
+        self._set_status("running", "▶ 실행 중…")
+        self.overlay.set_state("running")
+        self.clicks_label.setText(self._clicks_text(0))
+
+    def _on_progress(self, clicks: int, m: Metrics) -> None:
+        self.clicks_label.setText(self._clicks_text(clicks))
+        self.metric_label.setText(f"발광 {m.glow_ratio:.4f}  밝기 {m.brightness:.2f}")
+        self.detect_box.set_summary(f"{m.glow_ratio:.4f} / 임계 {self.config.calibration.threshold():.4f}")
+
+    def _clicks_text(self, clicks: int) -> str:
+        limit = "무제한" if self.config.max_clicks_unlimited else f"{self.config.max_clicks}"
+        return f"클릭 {clicks} / {limit}"
+
+    def _on_finished(self, result: RunResult) -> None:
+        self.clicks_label.setText(self._clicks_text(result.clicks))
+        if result.reason is StopReason.DETECTED:
+            self._set_status("detected", "✔ 옵션 감지! 클릭을 멈췄습니다")
+            self.overlay.set_state("detected")
+            QApplication.alert(self, 0)
+        else:
+            text = result.reason.value
+            if result.error:
+                text += f": {result.error}"
+            self._set_status("idle" if result.reason is StopReason.USER else "stopped", "■ " + text)
+            self.overlay.set_state("idle")
+
+    def _set_status(self, state: str, text: str) -> None:
+        self.status.setText(text)
+        self.status.setProperty("state", state)
+        self.status.style().unpolish(self.status)
+        self.status.style().polish(self.status)
+
+    # ================================================================ 종료
+    def closeEvent(self, event: QCloseEvent) -> None:
+        self.controller.shutdown()
+        self.hotkeys.stop()
+        self._save_timer.stop()
+        self._save_now()
+        if self._preview_grabber is not None:
+            self._preview_grabber.close()
+        self.overlay.close()
+        super().closeEvent(event)
