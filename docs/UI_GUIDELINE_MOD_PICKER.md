@@ -3,7 +3,7 @@
 `data/mods/`의 장비 옵션 데이터를 프로그램 안에서 고르고, 게임 검색창용 정규식으로 바꿔 **정규식 탭 조합창**에 보내는 화면의 설계 기준입니다.
 레이아웃과 동작은 [PoE2DB 옵션 계산기](https://poe2db.tw/kr/Body_Armours_str#ModifiersCalc)를 참고하고, 색과 컴포넌트는 기존 `ui/theme.qss`를 따릅니다.
 
-관련 문서: `samples/UIRefernence/STYLE_GUIDE.md` (게임 색상), `data/README.md` (데이터 구조)
+관련 문서: `docs/STYLE_GUIDE.md` (게임 색상), `data/README.md` (데이터 구조)
 
 ---
 

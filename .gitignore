@@ -6,3 +6,6 @@ build/
 dist/
 installer/Output/
 .pytest_cache/
+
+# 게임 스크린샷 등 로컬 참고 자료 (GGG 저작물 — 저장소에 올리지 않음)
+samples/

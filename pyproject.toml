@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "poe2macro"
-version = "1.0.0"
+dynamic = ["version"]
 description = "POE2 제작 옵션 감지 자동 클릭 매크로"
 requires-python = ">=3.11"
 dependencies = [
@@ -20,6 +20,9 @@ dev = ["pytest>=8", "pyinstaller>=6", "opencv-python-headless>=4.8"]
 
 [project.gui-scripts]
 poe2macro = "poe2macro.main:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "poe2macro.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]

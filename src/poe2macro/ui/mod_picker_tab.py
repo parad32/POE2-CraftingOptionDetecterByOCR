@@ -39,6 +39,12 @@ def variant_label(item_class: ItemClass) -> str:
     return "·".join(STAT_NAMES.get(s, s) for s in m.group(1).split("_"))
 
 
+def display_name(item_class: ItemClass) -> str:
+    """'갑옷(str_dex)' → '갑옷(힘·민첩)', 그 외는 이름 그대로."""
+    label = variant_label(item_class)
+    return item_class.name if label == item_class.name else f"{item_class.group}({label})"
+
+
 def _norm(text: str) -> str:
     return re.sub(r"\s+", "", text).lower()
 
@@ -480,8 +486,8 @@ class ModPickerTab(QWidget):
         if not picked:
             self._flash("추가할 옵션이 없습니다")
             return
-        item = self._mods.item_class.name
-        favs = [RegexFavorite(name=f"{item} · {f.template.replace('|', ' / ')} · T{tier} 이상", pattern=r.pattern)
+        item = display_name(self._mods.item_class)
+        favs =[RegexFavorite(name=f"{item} · {f.template.replace('|', ' / ')} · T{tier} 이상", pattern=r.pattern)
                 for f, tier, r in picked if r.pattern]
         self.addFavorites.emit(favs)
 

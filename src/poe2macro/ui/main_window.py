@@ -3,17 +3,19 @@ from __future__ import annotations
 
 import logging
 import os
+import sys
 import threading
+from pathlib import Path
 
-from PySide6.QtCore import QSize, Qt, QTimer
-from PySide6.QtGui import QCloseEvent, QGuiApplication
+from PySide6.QtCore import QSize, Qt, QTimer, QUrl
+from PySide6.QtGui import QCloseEvent, QDesktopServices, QGuiApplication
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QDoubleSpinBox, QFormLayout, QGridLayout,
     QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QSizePolicy, QSlider, QSpinBox, QTabWidget,
     QVBoxLayout, QWidget,
 )
 
-from poe2macro import APP_NAME, __version__
+from poe2macro import APP_NAME, GITHUB_REPO, __version__
 from poe2macro.capture import ScreenGrabber
 from poe2macro.config import Config, Region, app_dir
 from poe2macro.controller import MacroController
@@ -26,12 +28,14 @@ from poe2macro.ui.mod_picker_tab import ModPickerTab
 from poe2macro.ui.region_overlay import RegionOverlay
 from poe2macro.ui.region_selector import RegionSelector
 from poe2macro.ui.regex_tab import RegexTab
+from poe2macro.ui.update_ui import UpdateController
 
 log = logging.getLogger(__name__)
 
 CALIB_COUNTDOWN_S = 3
 MIN_RING_PIXELS = 50  # 액자 띠가 이보다 작으면 측정 불가
 DB_DEFAULT_SIZE = QSize(980, 880)  # 옵션 DB 탭 첫 진입 시 창 크기
+UPDATE_CHECK_DELAY_MS = 3000  # 시작 후 업데이트 확인까지 대기 (첫 화면 표시를 방해하지 않도록)
 
 
 class MainWindow(QMainWindow):
@@ -107,6 +111,8 @@ class MainWindow(QMainWindow):
         self._update_calib_label()
         self._set_status("idle", "● 대기")
         self._preview_timer.start()
+        if config.update_check_on_start:
+            QTimer.singleShot(UPDATE_CHECK_DELAY_MS, lambda: self.updates.check(manual=False))
 
     # ================================================================ UI 구성
     def _build_macro_tab(self) -> QWidget:
@@ -331,6 +337,44 @@ class MainWindow(QMainWindow):
         qf.addRow(quote)
         qf.addRow("검색창 글자 제한", limit)
 
+        # 업데이트 (GitHub Releases)
+        self.updates = UpdateController(cfg, self, lambda: self.controller.running, self._save_now)
+        version_label = QLabel(f"현재 버전  v{__version__}")
+        version_label.setObjectName("Metric")
+        self.update_status = QLabel("")
+        self.update_status.setObjectName("Hint")
+        self.updates.statusChanged.connect(self.update_status.setText)
+        check_on_start = QCheckBox("시작할 때 업데이트 확인")
+        check_on_start.setChecked(cfg.update_check_on_start)
+        check_on_start.toggled.connect(lambda v: self._set_cfg("update_check_on_start", v))
+        check_now = QPushButton("업데이트 확인")
+        check_now.clicked.connect(lambda: self.updates.check(manual=True))
+        update_box = Section("업데이트")
+        ug = QGridLayout(update_box.body)
+        ug.setContentsMargins(0, 0, 0, 0)
+        ug.addWidget(version_label, 0, 0)
+        ug.addWidget(self.update_status, 0, 1)
+        ug.addWidget(check_on_start, 1, 0)
+        ug.addWidget(check_now, 1, 1)
+
+        # 정보 / 출처
+        about = QLabel(
+            "비공식 팬 제작 도구입니다. Path of Exile 2는 Grinding Gear Games의 상표이며,<br>"
+            "이 프로그램은 Grinding Gear Games와 관련이 없습니다.<br>"
+            '옵션 데이터: <a href="https://poe2db.tw/kr/Modifiers" style="color:#c8a050">PoE2DB</a>'
+            ' (<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" style="color:#c8a050">CC BY-NC-SA 3.0</a>)<br>'
+            f'<a href="https://github.com/{GITHUB_REPO}" style="color:#c8a050">GitHub 저장소</a>'
+        )
+        about.setObjectName("Hint")
+        about.setOpenExternalLinks(True)
+        notices = QPushButton("출처 및 라이선스 전체 보기")
+        notices.clicked.connect(self._open_notices)
+        about_box = Section("정보")
+        ab = QVBoxLayout(about_box.body)
+        ab.setContentsMargins(0, 0, 0, 0)
+        ab.addWidget(about)
+        ab.addWidget(notices, 0, Qt.AlignLeft)
+
         open_dir = QPushButton("설정 폴더 열기")
         open_dir.clicked.connect(lambda: os.startfile(app_dir()))
 
@@ -340,6 +384,8 @@ class MainWindow(QMainWindow):
         layout.addWidget(engine_box)
         layout.addWidget(safety_box)
         layout.addWidget(search_box)
+        layout.addWidget(update_box)
+        layout.addWidget(about_box)
         layout.addWidget(open_dir, 0, Qt.AlignLeft)
         layout.addStretch()
         return w
@@ -468,6 +514,15 @@ class MainWindow(QMainWindow):
 
     def _on_limit_changed(self, value: int) -> None:
         self._on_search_setting("search_max_len", value)
+
+    def _open_notices(self) -> None:
+        """설치본의 THIRD_PARTY_NOTICES.md (개발 중이면 저장소 파일), 없으면 GitHub 페이지."""
+        base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[3]))
+        path = base / "THIRD_PARTY_NOTICES.md"
+        if path.exists():
+            QDesktopServices.openUrl(QUrl.fromLocalFile(str(path)))
+        else:
+            QDesktopServices.openUrl(QUrl(f"https://github.com/{GITHUB_REPO}/blob/main/THIRD_PARTY_NOTICES.md"))
 
     # ================================================================ 검색창 붙여넣기
     def open_search_selector(self) -> None:

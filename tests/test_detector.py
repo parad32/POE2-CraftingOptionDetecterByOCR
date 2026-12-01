@@ -82,10 +82,14 @@ def test_config_roundtrip():
     assert again.calibration.unlit_ratio == 0.001
 
 
-def test_hsv_matches_opencv(stash_ui):
-    """numpy HSV 변환이 OpenCV 결과와 일치하는지."""
-    ref = cv2.cvtColor(stash_ui, cv2.COLOR_BGR2HSV).astype(np.int16)
-    h, s, v = bgr_to_hsv(stash_ui)
+def test_hsv_matches_opencv():
+    """numpy HSV 변환이 OpenCV 결과와 일치하는지 (무작위 색 + 회색 + 원색 포함)."""
+    rng = np.random.default_rng(3)
+    img = rng.integers(0, 256, (128, 128, 3), dtype=np.uint8)
+    img[0, :, :] = np.arange(128, dtype=np.uint8)[:, None] * 2  # 회색 계열
+    img[1, :8] = [(0, 0, 255), (0, 255, 0), (255, 0, 0), (0, 255, 255), (255, 255, 0), (255, 0, 255), (0, 0, 0), (255, 255, 255)]
+    ref = cv2.cvtColor(img, cv2.COLOR_BGR2HSV).astype(np.int16)
+    h, s, v = bgr_to_hsv(img)
     assert np.abs(np.rint(v) - ref[..., 2]).max() <= 1
     assert np.abs(np.rint(s) - ref[..., 1]).max() <= 1
     dh = np.abs(np.rint(h) - ref[..., 0])
@@ -94,6 +98,6 @@ def test_hsv_matches_opencv(stash_ui):
 
 
 def test_frame_changed(lit_frame, unlit_frame):
-    resized = cv2.resize(unlit_frame, (lit_frame.shape[1], lit_frame.shape[0]))
-    assert frame_changed(lit_frame, resized)
+    assert frame_changed(lit_frame, unlit_frame)
     assert not frame_changed(lit_frame, lit_frame.copy())
+    assert frame_changed(lit_frame, lit_frame[:-1])  # 크기가 다르면 변화로 봄

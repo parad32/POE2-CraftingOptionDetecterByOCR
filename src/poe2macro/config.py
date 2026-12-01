@@ -97,6 +97,8 @@ class Config:
     db_picks: list[dict] = field(default_factory=list)  # [{slug, key, min_tier}]
     db_window_size: list[int] = field(default_factory=list)  # 옵션 DB 탭에서의 창 크기 [w, h]
     disclaimer_accepted: bool = False
+    update_check_on_start: bool = True  # 시작할 때 GitHub 릴리즈 확인
+    skip_version: str = ""  # '이 버전 건너뛰기'로 고른 버전
 
     # ---- 직렬화 ----
     def to_dict(self) -> dict:

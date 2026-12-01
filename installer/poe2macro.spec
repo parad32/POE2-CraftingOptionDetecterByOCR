@@ -2,8 +2,24 @@
 # PyInstaller 빌드 설정 (onedir). installer\build.ps1 에서 호출.
 from pathlib import Path
 
+import importlib.metadata
+
 ROOT = Path(SPECPATH).parent
 PKG = ROOT / "src" / "poe2macro"
+
+# 설치본에 포함되는 라이브러리의 라이선스 원문 → _internal/licenses/<패키지>/
+LICENSE_DISTS = ["PySide6", "PySide6_Essentials", "shiboken6", "pynput", "six", "mss", "numpy", "pyinstaller"]
+
+
+def license_datas():
+    out = []
+    for name in LICENSE_DISTS:
+        dist = importlib.metadata.distribution(name)
+        for f in dist.files or []:
+            if any(k in f.name.upper() for k in ("LICENSE", "COPYING", "NOTICE")):
+                out.append((str(f.locate()), f"licenses/{name}"))
+    return out
+
 
 a = Analysis(
     [str(ROOT / "installer" / "launcher.py")],
@@ -16,6 +32,8 @@ a = Analysis(
         (str(ROOT / "data" / "mods" / "index.json"), "data/mods"),
         (str(ROOT / "data" / "mods" / "by_class"), "data/mods/by_class"),
         (str(ROOT / "data" / "README.md"), "data"),
+        (str(ROOT / "THIRD_PARTY_NOTICES.md"), "."),
+        *license_datas(),
     ],
     hiddenimports=["pynput.keyboard._win32", "pynput.mouse._win32"],
     excludes=[
