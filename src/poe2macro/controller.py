@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import threading
 import winsound
+from pathlib import Path
 
 from PySide6.QtCore import QObject, Signal
 
@@ -16,15 +17,18 @@ from poe2macro.macro_engine import EngineParams, MacroEngine, RunResult, StopRea
 log = logging.getLogger(__name__)
 
 
-def play_detect_sound() -> None:
-    def _beep():
-        try:
-            for freq, dur in ((1046, 120), (1318, 120), (1568, 260)):
-                winsound.Beep(freq, dur)
-        except RuntimeError:
-            winsound.MessageBeep(winsound.MB_ICONASTERISK)
+DETECT_SOUND = Path(__file__).resolve().parent / "assets" / "detect.wav"
 
-    threading.Thread(target=_beep, daemon=True).start()
+
+def play_detect_sound() -> None:
+    """옵션 감지 효과음 (비동기 재생). 파일이 없거나 재생 실패 시 시스템 알림음."""
+    try:
+        if DETECT_SOUND.exists():
+            winsound.PlaySound(str(DETECT_SOUND), winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
+            return
+    except RuntimeError:
+        log.warning("효과음 재생 실패: %s", DETECT_SOUND)
+    winsound.MessageBeep(winsound.MB_ICONASTERISK)
 
 
 class MacroController(QObject):

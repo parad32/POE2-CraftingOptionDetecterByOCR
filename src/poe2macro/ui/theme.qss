@@ -220,6 +220,7 @@ QTreeWidget#ModTree {
 }
 QTreeWidget#ModTree::branch { background: transparent; }
 
+QListWidget#FavList::item { padding: 0; }
 QListWidget#Basket { background-color: #0a0908; border: 1px solid #2a2622; }
 QListWidget#Basket::item { padding: 0; border-bottom: 1px solid #1f1c18; }
 QListWidget#Basket::item:hover { background: #1f1b16; }

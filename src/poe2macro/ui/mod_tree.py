@@ -18,7 +18,10 @@ C_GOLD = QColor("#f2d58a")
 C_MUTED = QColor("#8b8257")
 C_NAME = QColor("#c8a050")  # 접사 이름(정규식)
 C_PICK_BG = QColor("#5c3d08")
-C_HOVER_BG = QColor("#1f1b16")
+C_HOVER_BG = QColor(255, 230, 170, 18)  # 반투명이라 배경색 위에 겹쳐도 구분됨
+C_TIER_BG = QColor("#1c1812")  # 펼친 티어 영역 배경 (계열 행 #0a0908 과 구분)
+C_TIER_EDGE = QColor("#5a4526")  # 티어 영역 왼쪽 강조선
+C_OPEN_BG = QColor("#241e16")  # 펼쳐진 계열 행 배경
 BADGES = (  # (배경, 글자)
     (QColor("#2f5a2f"), QColor("#cfe8c6")),  # 티어 수
     (QColor("#5a2f2f"), QColor("#f0c8c0")),  # 최고 티어 레벨
@@ -67,7 +70,7 @@ class ModTreeDelegate(QStyledItemDelegate):
         p.drawText(QRect(x, rect.y(), avail, rect.height()), Qt.AlignVCenter,
                    fm.elidedText(text, Qt.ElideRight, avail))
 
-    def _paint_badges(self, p: QPainter, rect: QRect, texts: list[str]) -> int:
+    def _paint_badges(self, p: QPainter, rect: QRect, texts: list[str], styles=BADGES) -> int:
         font = QFont(p.font())
         font.setPointSizeF(max(7.0, font.pointSizeF() - 1.5))
         p.setFont(font)
@@ -75,7 +78,7 @@ class ModTreeDelegate(QStyledItemDelegate):
         x = rect.right()
         h = fm.height() + 2
         y = rect.y() + (rect.height() - h) // 2
-        for text, (bg, fg) in reversed(list(zip(texts, BADGES))):
+        for text, (bg, fg) in reversed(list(zip(texts, styles))):
             w = max(fm.horizontalAdvance(text) + 10, 24)
             x -= w
             badge = QRect(x, y, w, h)
@@ -88,12 +91,13 @@ class ModTreeDelegate(QStyledItemDelegate):
         p.setFont(QFont(self.tree.font()))
         return rect.right() - x
 
-    # ---- 티어 행: T1  +(200—214)  .......  Lv80
+    # ---- 티어 행: T1  이름  문구 +(200—214)  .......  Lv80 [가중치]
     def _paint_tier(self, p: QPainter, full: QRect, rect: QRect, family: Family, tier: Tier, picked: int | None) -> None:
         in_pick = picked is not None and tier.tier <= picked
-        if in_pick:
-            p.fillRect(full.adjusted(0, 1, 0, -1), C_PICK_BG)
         fm = QFontMetrics(p.font())
+        # 가중치 배지 (맨 오른쪽)
+        weight_w = self._paint_badges(p, rect, [str(tier.weight)], styles=[BADGES[2]])
+        rect = rect.adjusted(0, 0, -weight_w - 6, 0)
         x = rect.x()
         p.setPen(C_GOLD if in_pick else C_MUTED)
         p.drawText(QRect(x, rect.y(), 34, rect.height()), Qt.AlignVCenter, f"T{tier.tier}")
@@ -177,6 +181,20 @@ class ModTree(QTreeWidget):
             item.setExpanded(not item.isExpanded())
         else:
             self.tierClicked.emit(data[1].key, data[2].tier)
+
+    def drawRow(self, painter: QPainter, option, index) -> None:
+        """행 전체 너비(들여쓰기 포함)에 배경을 칠한 뒤 기본 그리기."""
+        data = index.data(ROLE)
+        if data:
+            row = option.rect
+            if data[0] == "tier":
+                picked = self.picks.get(data[1].key)
+                in_pick = picked is not None and data[2].tier <= picked
+                painter.fillRect(row, C_PICK_BG if in_pick else C_TIER_BG)
+                painter.fillRect(QRect(row.x() + 4, row.y(), 3, row.height()), C_GOLD if in_pick else C_TIER_EDGE)
+            elif self.isExpanded(index):
+                painter.fillRect(row, C_OPEN_BG)
+        super().drawRow(painter, option, index)
 
     def refresh(self) -> None:
         self.viewport().update()

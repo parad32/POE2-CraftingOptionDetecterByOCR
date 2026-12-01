@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import logging
 import re
+from typing import Callable
 
 from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtGui import QGuiApplication
@@ -20,6 +21,7 @@ from poe2macro.regex_builder import BuildResult, build, join_patterns, quote_for
 from poe2macro.ui.collapsible import Section
 from poe2macro.ui.flow_layout import FlowLayout
 from poe2macro.ui.mod_tree import ModTree
+from poe2macro.ui.regex_tab import COPY_TOOLTIP
 
 log = logging.getLogger(__name__)
 
@@ -89,6 +91,8 @@ class ModPickerTab(QWidget):
     def __init__(self, config: Config, parent=None):
         super().__init__(parent)
         self.config = config
+        # 메인 창이 지정: 클립보드 내용을 게임 검색창에 붙여넣고 안내 문구를 돌려줌
+        self.paste_handler: Callable[[], str] | None = None
         # 최소 너비(MIN_WIDTH)는 이 탭이 선택된 동안만 메인 창이 적용함
         self._mods: ClassMods | None = None
         self._classes: tuple[ItemClass, ...] = ()
@@ -170,8 +174,8 @@ class ModPickerTab(QWidget):
 
         # ④ 옵션 트리 (좌: 접두어 / 우: 접미어)
         self.prefix_tree, self.suffix_tree = ModTree(), ModTree()
-        self.prefix_box = Section("기본 접두어", collapsible=True)
-        self.suffix_box = Section("기본 접미어", collapsible=True)
+        self.prefix_box = Section("기본 접두어")
+        self.suffix_box = Section("기본 접미어")
         for box, tree in ((self.prefix_box, self.prefix_tree), (self.suffix_box, self.suffix_tree)):
             QVBoxLayout(box.body).setContentsMargins(0, 0, 0, 0)
             box.body.layout().addWidget(tree)
@@ -222,10 +226,11 @@ class ModPickerTab(QWidget):
         self.status = QLabel("")
         self.status.setObjectName("Hint")
         send = QPushButton("즐겨찾기에 추가")
-        send.setToolTip("선택한 옵션을 하나씩 정규식 탭의 즐겨찾기에 추가합니다\n(같은 정규식이 이미 있으면 건너뜀)")
+        send.setToolTip("선택한 옵션을 하나씩 즐겨찾기 탭에 추가합니다\n(같은 정규식이 이미 있으면 건너뜀)")
         send.clicked.connect(self._add_favorites)
-        copy = QPushButton("📋  복사")
+        copy = QPushButton("복사")
         copy.setObjectName("Primary")
+        copy.setToolTip(COPY_TOOLTIP)
         copy.clicked.connect(self._copy)
         clear = QPushButton("모두 해제")
         clear.clicked.connect(self._clear_picks)
@@ -358,7 +363,6 @@ class ModPickerTab(QWidget):
             tree.picks = picks
             tree.set_content(rows, expanded)
             box.title.setText(f"{title}  {len(rows)}")
-            box.set_summary(f"{len(rows)}개 계열")
         self.tree_stack.setCurrentIndex(0 if total else 1)
 
     # ================================================================ 선택 바구니
@@ -379,6 +383,10 @@ class ModPickerTab(QWidget):
         else:
             existing["min_tier"] = tier  # 같은 계열은 최소 티어만 변경
         self._after_picks_changed()
+        if self.config.auto_copy:
+            text = self._copy_text()
+            QGuiApplication.clipboard().setText(text)
+            self._flash("자동 복사됨 ✔" if text else "")
 
     def _remove_pick(self, key: str) -> None:
         slug = self._mods.item_class.slug
@@ -465,7 +473,7 @@ class ModPickerTab(QWidget):
 
     def _flash(self, text: str) -> None:
         self.status.setText(text)
-        QTimer.singleShot(2000, lambda: self.status.setText(""))
+        QTimer.singleShot(2500, lambda: self.status.text() == text and self.status.setText(""))
 
     def _add_favorites(self) -> None:
         picked = self._picked()
@@ -483,7 +491,7 @@ class ModPickerTab(QWidget):
             self._flash("복사할 내용이 없습니다")
             return
         QGuiApplication.clipboard().setText(text)
-        self._flash("복사됨 ✔")
+        self._flash(self.paste_handler() if self.paste_handler else "복사됨 ✔")
 
     def _update_source(self) -> None:
         if self._info is None:

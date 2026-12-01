@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import logging
 import os
+import threading
 
 from PySide6.QtCore import QSize, Qt, QTimer
 from PySide6.QtGui import QCloseEvent, QGuiApplication
@@ -18,6 +19,7 @@ from poe2macro.config import Config, Region, app_dir
 from poe2macro.controller import MacroController
 from poe2macro.detector import Metrics, analyze, is_lit, ring_mask
 from poe2macro.hotkeys import AVAILABLE_KEYS, HotkeyListener, key_label
+from poe2macro.input_sim import paste_at
 from poe2macro.macro_engine import RunResult, StopReason
 from poe2macro.ui.collapsible import Section
 from poe2macro.ui.mod_picker_tab import ModPickerTab
@@ -72,11 +74,11 @@ class MainWindow(QMainWindow):
         tabs.addTab(self._build_macro_tab(), "매크로")
         self.regex_tab = RegexTab(config)
         self.regex_tab.changed.connect(self.schedule_save)
-        tabs.addTab(self.regex_tab, "정규식")
         self.db_tab = ModPickerTab(config)
         self.db_tab.changed.connect(self.schedule_save)
         self.db_tab.addFavorites.connect(self._on_add_favorites)
         tabs.addTab(self.db_tab, "옵션 DB")
+        tabs.addTab(self.regex_tab, "즐겨찾기")
         tabs.addTab(self._build_settings_tab(), "설정")
         self.tabs = tabs
         tabs.currentChanged.connect(self._on_tab_changed)
@@ -99,6 +101,9 @@ class MainWindow(QMainWindow):
 
         self._set_on_top(config.always_on_top)
         self._apply_region(config.region, config.inner, save=False)
+        self._set_search_box(config.search_box)
+        self.regex_tab.paste_handler = self._paste_to_search
+        self.db_tab.paste_handler = self._paste_to_search
         self._update_calib_label()
         self._set_status("idle", "● 대기")
         self._preview_timer.start()
@@ -138,7 +143,7 @@ class MainWindow(QMainWindow):
         self.unlimited.setChecked(cfg.max_clicks_unlimited)
         self.unlimited.setToolTip("체크하면 옵션이 나오거나 직접 정지할 때까지 무제한으로 클릭합니다.")
         self.unlimited.toggled.connect(self._on_unlimited_toggled)
-        self.max_clicks.setEnabled(not cfg.max_clicks_unlimited)
+        self._apply_unlimited_view()
         max_row = QHBoxLayout()
         max_row.addWidget(self.max_clicks, 1)
         max_row.addWidget(self.unlimited)
@@ -189,6 +194,23 @@ class MainWindow(QMainWindow):
         dg.addWidget(self.calib_lit_btn, 2, 1)
         dg.addWidget(calib_reset, 2, 2)
 
+        # 게임 검색창 위치 (복사 → 클릭 후 붙여넣기)
+        self.search_label = QLabel()
+        self.search_label.setObjectName("Metric")
+        search_btn = QPushButton("검색창 영역 설정")
+        search_btn.setToolTip("게임 보관함 아래 '아이템 강조하기' 입력칸을 드래그로 지정합니다.\n"
+                              "즐겨찾기·옵션 DB의 복사 버튼을 누르면 이 칸을 클릭해 정규식을 붙여넣습니다.")
+        search_btn.clicked.connect(self.open_search_selector)
+        search_clear = QPushButton("해제")
+        search_clear.clicked.connect(lambda: self._set_search_box(None))
+        self.search_box = Section("검색창 위치", collapsible=True, expanded=cfg.search_section_expanded)
+        self.search_box.toggled.connect(lambda v: self._on_section_toggled("search_section_expanded", v))
+        sg = QGridLayout(self.search_box.body)
+        sg.setContentsMargins(0, 0, 0, 0)
+        sg.addWidget(self.search_label, 0, 0, 1, 2)
+        sg.addWidget(search_btn, 1, 0)
+        sg.addWidget(search_clear, 1, 1)
+
         self.clicks_label = QLabel(self._clicks_text(0))
         self.clicks_label.setObjectName("Metric")
         self.clicks_label.setAlignment(Qt.AlignCenter)
@@ -215,6 +237,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(speed_box)
         layout.addWidget(self.region_box)
         layout.addWidget(self.detect_box)
+        layout.addWidget(self.search_box)
         layout.addWidget(self.clicks_label)
         layout.addLayout(run_row)
         layout.addWidget(usage)
@@ -277,7 +300,7 @@ class MainWindow(QMainWindow):
         limit.setRange(10, 1000)
         limit.setSuffix(" 자")
         limit.setValue(cfg.search_max_len)
-        limit.setToolTip("게임 검색창 글자 수 제한 (초과 시 정규식 탭에서 경고)")
+        limit.setToolTip("게임 검색창 글자 수 제한 (초과 시 즐겨찾기·옵션 DB 탭에서 경고)")
         limit.valueChanged.connect(self._on_limit_changed)
 
         safety_box = Section("안전 / 기타")
@@ -292,9 +315,19 @@ class MainWindow(QMainWindow):
         quote.setToolTip("게임 검색창은 공백으로 단어를 나눕니다.\n"
                          "공백이 있는 정규식을 하나로 검색하도록 전체를 따옴표로 감쌉니다.")
         quote.toggled.connect(lambda v: self._on_search_setting("quote_on_copy", v))
-        search_box = Section("검색 정규식")
+        auto_copy = QCheckBox("정규식을 클릭하면 바로 복사")
+        auto_copy.setChecked(cfg.auto_copy)
+        auto_copy.setToolTip("즐겨찾기 항목이나 옵션 DB 티어를 클릭할 때마다 결과 정규식을 클립보드에 복사합니다.")
+        auto_copy.toggled.connect(lambda v: self._set_cfg("auto_copy", v))
+        confirm = QCheckBox("즐겨찾기 삭제 전 확인 묻기")
+        confirm.setChecked(cfg.confirm_delete)
+        confirm.setToolTip("끄면 즐겨찾기의 ✕ / 삭제 버튼을 누르는 즉시 삭제합니다.")
+        confirm.toggled.connect(lambda v: self._set_cfg("confirm_delete", v))
+        search_box = Section("검색 정규식 / 즐겨찾기")
         qf = QFormLayout(search_box.body)
         qf.setContentsMargins(0, 0, 0, 0)
+        qf.addRow(auto_copy)
+        qf.addRow(confirm)
         qf.addRow(quote)
         qf.addRow("검색창 글자 제한", limit)
 
@@ -332,9 +365,24 @@ class MainWindow(QMainWindow):
         self.schedule_save()
 
     def _on_unlimited_toggled(self, on: bool) -> None:
-        self.max_clicks.setEnabled(not on)
         self._set_cfg("max_clicks_unlimited", on)
+        self._apply_unlimited_view()
         self._refresh_clicks_label()
+
+    def _apply_unlimited_view(self) -> None:
+        """제한 없음이면 숫자 대신 '무제한'만 표시 (저장된 숫자는 그대로 유지)."""
+        spin, on = self.max_clicks, self.config.max_clicks_unlimited
+        spin.blockSignals(True)
+        if on:
+            spin.setMinimum(0)
+            spin.setSpecialValueText("무제한")  # 최소값(0)일 때 표시되는 글자
+            spin.setValue(0)
+        else:
+            spin.setSpecialValueText("")
+            spin.setMinimum(1)
+            spin.setValue(self.config.max_clicks)
+        spin.blockSignals(False)
+        spin.setEnabled(not on)
 
     def _refresh_clicks_label(self) -> None:
         if not self.controller.running:
@@ -420,6 +468,49 @@ class MainWindow(QMainWindow):
 
     def _on_limit_changed(self, value: int) -> None:
         self._on_search_setting("search_max_len", value)
+
+    # ================================================================ 검색창 붙여넣기
+    def open_search_selector(self) -> None:
+        if self._selector is not None or self.controller.running:
+            return
+        self._selector = RegionSelector(
+            "게임 보관함의 검색창(아이템 강조하기 입력칸)을 드래그하세요  (Esc: 취소)",
+            None, self.config.search_box,
+        )
+        self._selector.selected.connect(lambda r: (self._clear_selector(), self._set_search_box(r)))
+        self._selector.cancelled.connect(self._clear_selector)
+        self._selector.show_selector()
+
+    def _clear_selector(self) -> None:
+        self._selector = None
+
+    def _set_search_box(self, region: Region | None) -> None:
+        self._set_cfg("search_box", region)
+        if region:
+            cx, cy = region.x + region.w // 2, region.y + region.h // 2
+            self.search_label.setText(f"클릭 위치  X {cx}, Y {cy}")
+            self.search_box.set_summary(f"X {cx}, Y {cy}")
+        else:
+            self.search_label.setText("미설정 — 복사 버튼은 복사만 합니다")
+            self.search_box.set_summary("미설정")
+
+    def _paste_to_search(self) -> str:
+        """복사 버튼 후처리: 검색창 위치가 있으면 클릭 → 전체 선택 → 붙여넣기."""
+        r = self.config.search_box
+        if r is None:
+            return "복사됨 ✔  (매크로 탭에서 검색창 위치를 설정하면 바로 붙여넣습니다)"
+        if self.controller.running:
+            return "복사됨 ✔  (매크로 실행 중에는 붙여넣지 않습니다)"
+        cx, cy = r.x + r.w // 2, r.y + r.h // 2
+        threading.Thread(target=self._paste_worker, args=(cx, cy), daemon=True).start()
+        return "복사 후 검색창에 붙여넣음 ✔"
+
+    @staticmethod
+    def _paste_worker(x: int, y: int) -> None:
+        try:
+            paste_at(x, y)
+        except Exception:
+            log.exception("검색창 붙여넣기 실패")
 
     def _on_add_favorites(self, favs: list) -> None:
         added, skipped = self.regex_tab.add_favorites(favs)

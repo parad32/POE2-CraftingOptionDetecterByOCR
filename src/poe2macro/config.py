@@ -88,6 +88,10 @@ class Config:
     composed_regex: str = ""
     search_max_len: int = SEARCH_MAX_LEN
     quote_on_copy: bool = True  # 복사 시 공백이 있으면 전체를 "…"로 감쌈
+    auto_copy: bool = True  # 즐겨찾기·옵션 DB에서 정규식을 클릭하면 바로 복사
+    confirm_delete: bool = True  # 즐겨찾기 삭제 전 확인 창 표시
+    search_box: Region | None = None  # 게임 검색창 위치 (복사 버튼 → 클릭 후 붙여넣기)
+    search_section_expanded: bool = True  # 매크로 탭 '검색창 위치' 펼침 상태
     # 옵션 DB 탭
     db_slug: str = "Body_Armours_str"
     db_picks: list[dict] = field(default_factory=list)  # [{slug, key, min_tier}]
@@ -105,7 +109,7 @@ class Config:
         for key, value in data.items():
             if key not in known:
                 continue
-            if key in ("region", "inner"):
+            if key in ("region", "inner", "search_box"):
                 setattr(cfg, key, Region(**value) if value else None)
             elif key == "calibration":
                 cfg.calibration = Calibration(**{k: v for k, v in (value or {}).items()
