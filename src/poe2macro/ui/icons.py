@@ -11,7 +11,9 @@ ASSETS = Path(__file__).resolve().parent.parent / "assets"
 APP = "icon"  # 프로그램 실행 아이콘 (오브)
 MACRO = "tab_macro"  # 매크로 탭 (모루)
 LENS = "lens"  # 옵션 DB 탭, 검색창 설정 (룬 돋보기)
-EYE = "eye"  # 감지 영역 설정 (감시의 눈)
+BOOKMARK = "bookmark"  # 즐겨찾기 탭 (책갈피)
+EYE = "eye"  # 감지 영역 설정, 섹션 펼침 상태 (뜬 눈)
+EYE_CLOSED = "eye_closed"  # 섹션 접힘 상태 (감은 눈)
 
 
 @lru_cache(maxsize=None)

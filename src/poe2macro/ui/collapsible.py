@@ -1,40 +1,18 @@
 """눈 아이콘으로 접고 펼 수 있는 섹션 박스."""
 from __future__ import annotations
 
-from PySide6.QtCore import QPointF, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap
+from PySide6.QtCore import QSize, Qt, Signal
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QToolButton, QVBoxLayout, QWidget
 
-ICON_SIZE = 20
-EYE_ON = QColor("#e0cc86")
-EYE_OFF = QColor("#6a6250")
+from poe2macro.ui import icons
+
+ICON_SIZE = 22
 
 
-def eye_icon(open_: bool, size: int = ICON_SIZE) -> QIcon:
-    """열린 눈 / 빗금 친 감은 눈 아이콘을 직접 그림."""
-    pm = QPixmap(size * 2, size * 2)  # 고해상도로 그린 뒤 축소
-    pm.fill(Qt.transparent)
-    s = size * 2
-    p = QPainter(pm)
-    p.setRenderHint(QPainter.Antialiasing)
-    color = EYE_ON if open_ else EYE_OFF
-    p.setPen(QPen(color, s * 0.08, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
-
-    # 눈 윤곽 (위/아래 곡선)
-    left, right, cy = s * 0.08, s * 0.92, s * 0.5
-    path = QPainterPath(QPointF(left, cy))
-    path.quadTo(QPointF(s * 0.5, s * 0.05), QPointF(right, cy))
-    path.quadTo(QPointF(s * 0.5, s * 0.95), QPointF(left, cy))
-    p.drawPath(path)
-
-    if open_:
-        p.setBrush(color)
-        r = s * 0.14
-        p.drawEllipse(QRectF(s * 0.5 - r, cy - r, r * 2, r * 2))
-    else:
-        p.drawLine(QPointF(s * 0.15, s * 0.85), QPointF(s * 0.85, s * 0.15))
-    p.end()
-    return QIcon(pm.scaled(size, size, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+def eye_icon(open_: bool) -> QIcon:
+    """펼침 = 뜬 눈, 접힘 = 감은 눈 (assets/eye.ico, eye_closed.ico)."""
+    return icons.icon(icons.EYE if open_ else icons.EYE_CLOSED)
 
 
 class Section(QFrame):

@@ -84,7 +84,7 @@ class MainWindow(QMainWindow):
         self.db_tab.changed.connect(self.schedule_save)
         self.db_tab.addFavorites.connect(self._on_add_favorites)
         tabs.addTab(self.db_tab, icons.icon(icons.LENS), "옵션 DB")
-        tabs.addTab(self.regex_tab, "즐겨찾기")
+        tabs.addTab(self.regex_tab, icons.icon(icons.BOOKMARK), "즐겨찾기")
         tabs.addTab(self._build_settings_tab(), "설정")
         self.tabs = tabs
         tabs.currentChanged.connect(self._on_tab_changed)
