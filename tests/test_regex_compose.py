@@ -23,6 +23,14 @@ def test_normalizes_empty_parts_and_spaces():
     assert toggle(" a || b |", "c") == "a|b|c"
 
 
+def test_add_does_not_remove():
+    from poe2macro.regex_compose import add
+
+    assert add("a|b", "b") == "a|b"
+    assert add("a", "b") == "a|b"
+    assert add("", "x\\+[2-9]\\d") == "x\\+[2-9]\\d"
+
+
 def test_empty_pattern_noop():
     assert toggle("a|b", "  ") == "a|b"
     assert not contains("a|b", "")

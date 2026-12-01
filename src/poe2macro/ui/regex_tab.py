@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (
 
 from poe2macro import regex_compose
 from poe2macro.config import Config, RegexFavorite
+from poe2macro.regex_builder import quote_for_search
 
 
 class FavoriteDialog(QDialog):
@@ -174,10 +175,30 @@ class RegexTab(QWidget):
         self.changed.emit()
 
     # ---- 조합창 ----
+    def add_favorites(self, favs: list[RegexFavorite]) -> tuple[int, int]:
+        """옵션 DB 탭에서 보낸 항목을 즐겨찾기 끝에 추가. 같은 정규식이 이미 있으면 건너뜀.
+        반환: (추가 수, 건너뜀 수)"""
+        existing = {f.pattern for f in self.config.favorites}
+        added = 0
+        for fav in favs:
+            if fav.pattern in existing:
+                continue
+            self.config.favorites.append(fav)
+            existing.add(fav.pattern)
+            added += 1
+        if added:
+            self._reload(len(self.config.favorites) - 1)
+            self.changed.emit()
+        return added, len(favs) - added
+
+    def copy_text(self) -> str:
+        text = self.compose.text()
+        return quote_for_search(text) if self.config.quote_on_copy else text.strip()
+
     def _on_compose_changed(self, text: str):
         self.config.composed_regex = text
         limit = self.config.search_max_len
-        n = len(text)
+        n = len(self.copy_text())
         over = n > limit
         self.length.setText(f"{n} / {limit} 자" + ("   ⚠ 게임 검색창 제한 초과" if over else ""))
         self.length.setStyleSheet("color: #e0604a;" if over else "")
@@ -188,6 +209,6 @@ class RegexTab(QWidget):
         self._on_compose_changed(self.compose.text())
 
     def _copy(self):
-        QGuiApplication.clipboard().setText(self.compose.text())
+        QGuiApplication.clipboard().setText(self.copy_text())
         self.copied.setText("복사됨 ✔")
         QTimer.singleShot(1500, lambda: self.copied.setText(""))

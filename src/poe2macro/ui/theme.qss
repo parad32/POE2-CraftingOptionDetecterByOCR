@@ -177,7 +177,59 @@ QCheckBox::indicator:hover { border-color: #c8a050; }
 
 QScrollBar:vertical { background: #0e0c0b; width: 10px; }
 QScrollBar::handle:vertical { background: #3d3326; border-radius: 4px; min-height: 20px; }
-QScrollBar::add-line, QScrollBar::sub-line { height: 0; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; width: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: none; }
+QScrollBar:horizontal { background: #0e0c0b; height: 10px; }
+QScrollBar::handle:horizontal { background: #3d3326; border-radius: 4px; min-width: 20px; }
+
+/* ---------------- 옵션 DB 탭 (docs/UI_GUIDELINE_MOD_PICKER.md 4장) ---------------- */
+QPushButton#Chip {
+    background: #2a2622;
+    color: #cbbf9f;
+    border: 1px solid #45423f;
+    border-radius: 10px;
+    padding: 3px 10px;
+    min-height: 0;
+}
+QPushButton#Chip:hover { border-color: #8b6a20; color: #f2d58a; }
+QPushButton#Chip:checked {
+    background: #8a5c10;
+    color: #fff0c4;
+    border-color: #b37700;
+}
+QPushButton#Chip[element="fire"] { color: #B97123; }
+QPushButton#Chip[element="cold"] { color: #3F6DB3; }
+QPushButton#Chip[element="lightning"] { color: #ADAA47; }
+QPushButton#Chip[element="chaos"] { color: #D02090; }
+QPushButton#Chip[element="fire"]:checked, QPushButton#Chip[element="cold"]:checked,
+QPushButton#Chip[element="lightning"]:checked, QPushButton#Chip[element="chaos"]:checked { color: #fff0c4; }
+
+QPushButton#IconButton {
+    background: transparent;
+    color: #8b8257;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    padding: 0;
+}
+QPushButton#IconButton:hover { color: #e0604a; border-color: #5a4526; background: #2a2622; }
+
+QTreeWidget#ModTree {
+    background-color: #0a0908;
+    border: 1px solid #2a2622;
+    outline: none;
+}
+QTreeWidget#ModTree::branch { background: transparent; }
+
+QListWidget#Basket { background-color: #0a0908; border: 1px solid #2a2622; }
+QListWidget#Basket::item { padding: 0; border-bottom: 1px solid #1f1c18; }
+QListWidget#Basket::item:hover { background: #1f1b16; }
+QLabel#BasketSummary { color: #8888FF; }
+QLabel#RegexText, QLineEdit#RegexPreview {
+    font-family: "Consolas", "Malgun Gothic", monospace;
+    color: #e0cc86;
+}
+QLineEdit#RegexPreview { background-color: #0a0908; }
+QLabel#WarnIcon { color: #e8a33a; font-weight: bold; padding: 0 2px; }
 
 QToolTip {
     background-color: #1b1916;

@@ -21,6 +21,11 @@ def contains(text: str, pattern: str) -> bool:
     return bool(needle) and _find(_parts(text), needle) >= 0
 
 
+def add(text: str, pattern: str) -> str:
+    """pattern이 조합에 없을 때만 끝에 추가."""
+    return SEP.join(_parts(text)) if contains(text, pattern) else toggle(text, pattern)
+
+
 def toggle(text: str, pattern: str) -> str:
     """pattern이 조합에 있으면 제거, 없으면 끝에 추가. 결과는 '|'로 결합된 문자열."""
     parts, needle = _parts(text), _parts(pattern)

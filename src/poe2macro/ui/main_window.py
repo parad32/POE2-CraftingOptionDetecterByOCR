@@ -4,8 +4,8 @@ from __future__ import annotations
 import logging
 import os
 
-from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QCloseEvent
+from PySide6.QtCore import QSize, Qt, QTimer
+from PySide6.QtGui import QCloseEvent, QGuiApplication
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QDoubleSpinBox, QFormLayout, QGridLayout,
     QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QSizePolicy, QSlider, QSpinBox, QTabWidget,
@@ -20,6 +20,7 @@ from poe2macro.detector import Metrics, analyze, is_lit, ring_mask
 from poe2macro.hotkeys import AVAILABLE_KEYS, HotkeyListener, key_label
 from poe2macro.macro_engine import RunResult, StopReason
 from poe2macro.ui.collapsible import Section
+from poe2macro.ui.mod_picker_tab import ModPickerTab
 from poe2macro.ui.region_overlay import RegionOverlay
 from poe2macro.ui.region_selector import RegionSelector
 from poe2macro.ui.regex_tab import RegexTab
@@ -28,6 +29,7 @@ log = logging.getLogger(__name__)
 
 CALIB_COUNTDOWN_S = 3
 MIN_RING_PIXELS = 50  # 액자 띠가 이보다 작으면 측정 불가
+DB_DEFAULT_SIZE = QSize(980, 880)  # 옵션 DB 탭 첫 진입 시 창 크기
 
 
 class MainWindow(QMainWindow):
@@ -41,6 +43,8 @@ class MainWindow(QMainWindow):
         self._preview_grabber: ScreenGrabber | None = None
         self._preview_mask = None
         self._pending_inner: Region | None = None
+        self._last_tab: int | None = None
+        self._compact_size: QSize | None = None  # 옵션 DB 탭에 들어가기 전 창 크기
         self._calib_target: str | None = None
         self._calib_left = 0
 
@@ -69,6 +73,10 @@ class MainWindow(QMainWindow):
         self.regex_tab = RegexTab(config)
         self.regex_tab.changed.connect(self.schedule_save)
         tabs.addTab(self.regex_tab, "정규식")
+        self.db_tab = ModPickerTab(config)
+        self.db_tab.changed.connect(self.schedule_save)
+        self.db_tab.addFavorites.connect(self._on_add_favorites)
+        tabs.addTab(self.db_tab, "옵션 DB")
         tabs.addTab(self._build_settings_tab(), "설정")
         self.tabs = tabs
         tabs.currentChanged.connect(self._on_tab_changed)
@@ -278,7 +286,17 @@ class MainWindow(QMainWindow):
         sf.addRow(mouse_stop)
         sf.addRow("허용 이동 거리", tol)
         sf.addRow(sound)
-        sf.addRow("검색창 글자 제한", limit)
+
+        quote = QCheckBox("복사할 때 따옴표(\"…\")로 감싸기")
+        quote.setChecked(cfg.quote_on_copy)
+        quote.setToolTip("게임 검색창은 공백으로 단어를 나눕니다.\n"
+                         "공백이 있는 정규식을 하나로 검색하도록 전체를 따옴표로 감쌉니다.")
+        quote.toggled.connect(lambda v: self._on_search_setting("quote_on_copy", v))
+        search_box = Section("검색 정규식")
+        qf = QFormLayout(search_box.body)
+        qf.setContentsMargins(0, 0, 0, 0)
+        qf.addRow(quote)
+        qf.addRow("검색창 글자 제한", limit)
 
         open_dir = QPushButton("설정 폴더 열기")
         open_dir.clicked.connect(lambda: os.startfile(app_dir()))
@@ -288,6 +306,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(keys_box)
         layout.addWidget(engine_box)
         layout.addWidget(safety_box)
+        layout.addWidget(search_box)
         layout.addWidget(open_dir, 0, Qt.AlignLeft)
         layout.addStretch()
         return w
@@ -326,23 +345,65 @@ class MainWindow(QMainWindow):
         QTimer.singleShot(0, self._shrink_to_content)
 
     def _on_tab_changed(self, index: int) -> None:
-        """현재 탭만 창 최소 크기 계산에 포함 (작은 탭에서는 창을 더 줄일 수 있음)."""
+        """현재 탭만 창 최소 크기 계산에 포함 (작은 탭에서는 창을 더 줄일 수 있음).
+        옵션 DB 탭에 들어가면 창을 넓히고, 나오면 들어가기 전 크기로 되돌린다."""
         for i in range(self.tabs.count()):
             policy = QSizePolicy.Preferred if i == index else QSizePolicy.Ignored
             self.tabs.widget(i).setSizePolicy(policy, policy)
+        db = self.tabs.indexOf(self.db_tab)
+        # 고정 최소 너비는 숨은 탭에서도 적용되므로 옵션 DB 탭일 때만 지정
+        self.db_tab.setMinimumWidth(ModPickerTab.MIN_WIDTH if index == db else 0)
         self.tabs.updateGeometry()
+
+        prev, self._last_tab = self._last_tab, index
+        if prev is None or prev == index:
+            return
+        if index == db:
+            self._compact_size = self.size()
+            target = QSize(*self.config.db_window_size) if len(self.config.db_window_size) == 2 else DB_DEFAULT_SIZE
+            QTimer.singleShot(0, lambda: self._resize_to(target))
+        elif prev == db:
+            self._set_cfg("db_window_size", [self.width(), self.height()])
+            target = self._compact_size or QSize(0, 0)
+            QTimer.singleShot(0, lambda: self._resize_to(target))
+
+    def _resize_to(self, size: QSize) -> None:
+        """최소 크기·화면 크기 안에서 창 크기를 바꾸고, 화면 밖으로 나가면 안쪽으로 옮김."""
+        self._refresh_layouts()
+        screen = (self.screen() or QGuiApplication.primaryScreen()).availableGeometry()
+        frame_extra = self.frameGeometry().size() - self.size()
+        size = size.expandedTo(self.minimumSizeHint()).boundedTo(screen.size() - frame_extra)
+        self.resize(size)
+        frame = self.frameGeometry()
+        dx = min(0, screen.right() - frame.right()) or max(0, screen.left() - frame.left())
+        dy = min(0, screen.bottom() - frame.bottom()) or max(0, screen.top() - frame.top())
+        if dx or dy:
+            self.move(self.pos().x() + dx, self.pos().y() + dy)
 
     def _shrink_to_content(self) -> None:
         """섹션을 접으면 남는 빈 공간만큼 창 높이를 줄임."""
-        for widget in (self.tabs.currentWidget(), self.centralWidget(), self):
+        self._refresh_layouts()
+        self.resize(self.width(), self.minimumSizeHint().height())
+
+    def _refresh_layouts(self) -> None:
+        """현재 탭부터 창까지 레이아웃 캐시를 비워 최소 크기를 즉시 다시 계산."""
+        widget = self.tabs.currentWidget()
+        chain = []
+        while widget is not None:
+            chain.append(widget)
+            widget = widget.parentWidget()
+        for widget in chain:
             if widget.layout() is not None:
                 widget.layout().invalidate()
+        for widget in reversed(chain):
+            if widget.layout() is not None:
                 widget.layout().activate()
-        self.resize(self.width(), self.minimumSizeHint().height())
 
     def _fit_buttons(self) -> None:
         """버튼 글자가 잘리지 않도록 글자 폭에 맞춰 최소 너비 지정 (창 최소 크기에 반영됨)."""
         for btn in self.findChildren(QPushButton):
+            if btn.objectName() in ("Chip", "IconButton"):
+                continue  # 칩·아이콘 버튼은 자체 크기 사용
             btn.ensurePolished()
             text_w = btn.fontMetrics().horizontalAdvance(btn.text())
             icon_w = btn.iconSize().width() + 6 if not btn.icon().isNull() else 0
@@ -358,9 +419,20 @@ class MainWindow(QMainWindow):
         self.schedule_save()
 
     def _on_limit_changed(self, value: int) -> None:
-        self.config.search_max_len = value
+        self._on_search_setting("search_max_len", value)
+
+    def _on_add_favorites(self, favs: list) -> None:
+        added, skipped = self.regex_tab.add_favorites(favs)
+        text = f"즐겨찾기에 {added}개 추가 ✔"
+        if skipped:
+            text += f" (이미 있는 {skipped}개 건너뜀)"
+        self.db_tab.show_message(text)
+
+    def _on_search_setting(self, attr: str, value) -> None:
+        """따옴표·숫자 표기·글자 제한 변경 → 정규식 탭과 옵션 DB 탭 다시 계산."""
+        self._set_cfg(attr, value)
         self.regex_tab.refresh_limit()
-        self.schedule_save()
+        self.db_tab.refresh_settings()
 
     # ================================================================ 단축키
     def _apply_hotkeys(self) -> None:

@@ -1,0 +1,182 @@
+"""접두어/접미어 옵션 트리 (계열 → 티어). 커스텀 델리게이트로 배지·수치 강조를 그림."""
+from __future__ import annotations
+
+import re
+
+from PySide6.QtCore import QRect, QSize, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QPainter
+from PySide6.QtWidgets import QStyle, QStyledItemDelegate, QStyleOptionViewItem, QTreeWidget, QTreeWidgetItem
+
+from poe2macro.mod_data import Family, Tier, tag_label
+
+ROLE = Qt.UserRole + 1
+ROW_H = 26
+
+C_MOD = QColor("#8888FF")  # 게임 옵션 글자색
+C_VALUE = QColor("#ffffff")
+C_GOLD = QColor("#f2d58a")
+C_MUTED = QColor("#8b8257")
+C_NAME = QColor("#c8a050")  # 접사 이름(정규식)
+C_PICK_BG = QColor("#5c3d08")
+C_HOVER_BG = QColor("#1f1b16")
+BADGES = (  # (배경, 글자)
+    (QColor("#2f5a2f"), QColor("#cfe8c6")),  # 티어 수
+    (QColor("#5a2f2f"), QColor("#f0c8c0")),  # 최고 티어 레벨
+    (QColor("#2a2622"), QColor("#8b8257")),  # 가중치
+)
+RANGE_SPLIT = re.compile(r"(\([^)]*—[^)]*\)|[+-]?\d+(?:\.\d+)?)")
+
+
+class ModTreeDelegate(QStyledItemDelegate):
+    def __init__(self, tree: "ModTree"):
+        super().__init__(tree)
+        self.tree = tree
+
+    def sizeHint(self, option, index) -> QSize:
+        return QSize(option.rect.width(), ROW_H)
+
+    def paint(self, p: QPainter, option: QStyleOptionViewItem, index) -> None:
+        data = index.data(ROLE)
+        if not data:
+            return super().paint(p, option, index)
+        p.save()
+        p.setRenderHint(QPainter.Antialiasing)
+        rect = option.rect.adjusted(2, 0, -6, 0)
+        if option.state & QStyle.State_MouseOver:
+            p.fillRect(option.rect, C_HOVER_BG)
+        kind, family = data[0], data[1]
+        picked = self.tree.picks.get(family.key)
+        if kind == "family":
+            self._paint_family(p, rect, family, picked)
+        else:
+            self._paint_tier(p, option.rect, rect, family, data[2], picked)
+        p.restore()
+
+    # ---- 계열 행: ✔ 문구 ........ [티어수][레벨][가중치]
+    def _paint_family(self, p: QPainter, rect: QRect, family: Family, picked: int | None) -> None:
+        fm = QFontMetrics(p.font())
+        x = rect.x()
+        if picked is not None:
+            p.setPen(C_GOLD)
+            p.drawText(QRect(x, rect.y(), 16, rect.height()), Qt.AlignVCenter, "✔")
+        x += 16
+        badges_w = self._paint_badges(p, rect, [str(len(family.tiers)), str(family.top_level), str(family.weight)])
+        text = family.template.replace("|", " / ")
+        avail = rect.right() - badges_w - 8 - x
+        p.setPen(C_GOLD if picked is not None else C_MOD)
+        p.drawText(QRect(x, rect.y(), avail, rect.height()), Qt.AlignVCenter,
+                   fm.elidedText(text, Qt.ElideRight, avail))
+
+    def _paint_badges(self, p: QPainter, rect: QRect, texts: list[str]) -> int:
+        font = QFont(p.font())
+        font.setPointSizeF(max(7.0, font.pointSizeF() - 1.5))
+        p.setFont(font)
+        fm = QFontMetrics(font)
+        x = rect.right()
+        h = fm.height() + 2
+        y = rect.y() + (rect.height() - h) // 2
+        for text, (bg, fg) in reversed(list(zip(texts, BADGES))):
+            w = max(fm.horizontalAdvance(text) + 10, 24)
+            x -= w
+            badge = QRect(x, y, w, h)
+            p.setPen(Qt.NoPen)
+            p.setBrush(bg)
+            p.drawRoundedRect(badge, 3, 3)
+            p.setPen(fg)
+            p.drawText(badge, Qt.AlignCenter, text)
+            x -= 4
+        p.setFont(QFont(self.tree.font()))
+        return rect.right() - x
+
+    # ---- 티어 행: T1  +(200—214)  .......  Lv80
+    def _paint_tier(self, p: QPainter, full: QRect, rect: QRect, family: Family, tier: Tier, picked: int | None) -> None:
+        in_pick = picked is not None and tier.tier <= picked
+        if in_pick:
+            p.fillRect(full.adjusted(0, 1, 0, -1), C_PICK_BG)
+        fm = QFontMetrics(p.font())
+        x = rect.x()
+        p.setPen(C_GOLD if in_pick else C_MUTED)
+        p.drawText(QRect(x, rect.y(), 34, rect.height()), Qt.AlignVCenter, f"T{tier.tier}")
+        x += 36
+        # 접사 이름 = 검색 정규식
+        name_w = min(fm.horizontalAdvance(tier.name) + 4, max(0, (rect.right() - x) // 2))
+        p.setPen(C_GOLD if in_pick else C_NAME)
+        p.drawText(QRect(x, rect.y(), name_w, rect.height()), Qt.AlignVCenter,
+                   fm.elidedText(tier.name, Qt.ElideRight, name_w))
+        x += name_w + 10
+        lv = f"Lv{tier.level}"
+        lv_w = fm.horizontalAdvance(lv) + 6
+        p.setPen(C_GOLD if in_pick else C_MUTED)
+        p.drawText(QRect(rect.right() - lv_w, rect.y(), lv_w, rect.height()), Qt.AlignVCenter | Qt.AlignRight, lv)
+        limit = rect.right() - lv_w - 8
+        text = " / ".join(tier.text)
+        for part in RANGE_SPLIT.split(text):
+            if not part:
+                continue
+            is_value = bool(RANGE_SPLIT.fullmatch(part))
+            w = fm.horizontalAdvance(part)
+            if x + w > limit:
+                p.setPen(C_MUTED)
+                p.drawText(QRect(x, rect.y(), max(0, limit - x), rect.height()), Qt.AlignVCenter,
+                           fm.elidedText(part, Qt.ElideRight, max(0, limit - x)))
+                break
+            p.setPen(C_VALUE if is_value else (C_GOLD if in_pick else C_MOD))
+            p.drawText(QRect(x, rect.y(), w + 2, rect.height()), Qt.AlignVCenter, part)
+            x += w
+
+
+class ModTree(QTreeWidget):
+    tierClicked = Signal(str, int)  # family key, tier
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setObjectName("ModTree")
+        self.setHeaderHidden(True)
+        self.setColumnCount(1)
+        self.setIndentation(14)
+        self.setUniformRowHeights(True)
+        self.setMouseTracking(True)
+        self.setExpandsOnDoubleClick(False)  # 한 번 클릭으로 펼침/접힘
+        self.setSelectionMode(QTreeWidget.NoSelection)
+        self.setFocusPolicy(Qt.NoFocus)
+        self.setItemDelegate(ModTreeDelegate(self))
+        self.picks: dict[str, int] = {}
+        self.itemClicked.connect(self._on_clicked)
+
+    def set_content(self, rows: list[tuple[Family, list[Tier]]], expanded: set[str]) -> None:
+        self.clear()
+        for family, tiers in rows:
+            top = QTreeWidgetItem([family.template])
+            top.setData(0, ROLE, ("family", family))
+            tags = ", ".join(tag_label(t) for t in sorted(family.tags))
+            top.setToolTip(0, f"{family.template.replace('|', ' / ')}\n태그: {tags}\n"
+                              f"티어 {len(family.tiers)}개 · 최고 티어 Lv{family.top_level} · 가중치 {family.weight}")
+            for tier in tiers:
+                child = QTreeWidgetItem([""])
+                child.setData(0, ROLE, ("tier", family, tier))
+                child.setToolTip(0, f"T{tier.tier}  정규식: {tier.name}\n{' / '.join(tier.text)}\n"
+                                    f"Lv{tier.level} · 가중치 {tier.weight}\n"
+                                    "클릭: 이 티어 이상 선택 / 다시 클릭: 해제")
+                top.addChild(child)
+            self.addTopLevelItem(top)
+            top.setExpanded(family.key in expanded)
+
+    def expanded_keys(self) -> set[str]:
+        keys = set()
+        for i in range(self.topLevelItemCount()):
+            item = self.topLevelItem(i)
+            if item.isExpanded():
+                keys.add(item.data(0, ROLE)[1].key)
+        return keys
+
+    def _on_clicked(self, item: QTreeWidgetItem, _col: int) -> None:
+        data = item.data(0, ROLE)
+        if not data:
+            return
+        if data[0] == "family":
+            item.setExpanded(not item.isExpanded())
+        else:
+            self.tierClicked.emit(data[1].key, data[2].tier)
+
+    def refresh(self) -> None:
+        self.viewport().update()

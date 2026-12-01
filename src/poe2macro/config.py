@@ -87,6 +87,11 @@ class Config:
     favorites: list[RegexFavorite] = field(default_factory=list)
     composed_regex: str = ""
     search_max_len: int = SEARCH_MAX_LEN
+    quote_on_copy: bool = True  # 복사 시 공백이 있으면 전체를 "…"로 감쌈
+    # 옵션 DB 탭
+    db_slug: str = "Body_Armours_str"
+    db_picks: list[dict] = field(default_factory=list)  # [{slug, key, min_tier}]
+    db_window_size: list[int] = field(default_factory=list)  # 옵션 DB 탭에서의 창 크기 [w, h]
     disclaimer_accepted: bool = False
 
     # ---- 직렬화 ----
