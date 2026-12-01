@@ -23,6 +23,7 @@ from poe2macro.detector import Metrics, analyze, is_lit, ring_mask
 from poe2macro.hotkeys import AVAILABLE_KEYS, HotkeyListener, key_label
 from poe2macro.input_sim import paste_at
 from poe2macro.macro_engine import RunResult, StopReason
+from poe2macro.ui import icons
 from poe2macro.ui.collapsible import Section
 from poe2macro.ui.mod_picker_tab import ModPickerTab
 from poe2macro.ui.region_overlay import RegionOverlay
@@ -75,13 +76,14 @@ class MainWindow(QMainWindow):
         header.addWidget(self.on_top)
 
         tabs = QTabWidget()
-        tabs.addTab(self._build_macro_tab(), "매크로")
+        tabs.setIconSize(QSize(18, 18))
+        tabs.addTab(self._build_macro_tab(), icons.icon(icons.MACRO), "매크로")
         self.regex_tab = RegexTab(config)
         self.regex_tab.changed.connect(self.schedule_save)
         self.db_tab = ModPickerTab(config)
         self.db_tab.changed.connect(self.schedule_save)
         self.db_tab.addFavorites.connect(self._on_add_favorites)
-        tabs.addTab(self.db_tab, "옵션 DB")
+        tabs.addTab(self.db_tab, icons.icon(icons.LENS), "옵션 DB")
         tabs.addTab(self.regex_tab, "즐겨찾기")
         tabs.addTab(self._build_settings_tab(), "설정")
         self.tabs = tabs
@@ -164,6 +166,8 @@ class MainWindow(QMainWindow):
         self.region_label = QLabel()
         self.region_label.setObjectName("Metric")
         self.region_btn = QPushButton()
+        self.region_btn.setIcon(icons.icon(icons.EYE))
+        self.region_btn.setIconSize(QSize(20, 20))
         self.region_btn.clicked.connect(self.open_region_selector)
         self.show_overlay = QCheckBox("빨간 테두리 표시")
         self.show_overlay.setChecked(cfg.show_overlay)
@@ -204,6 +208,8 @@ class MainWindow(QMainWindow):
         self.search_label = QLabel()
         self.search_label.setObjectName("Metric")
         search_btn = QPushButton("검색창 영역 설정")
+        search_btn.setIcon(icons.icon(icons.LENS))
+        search_btn.setIconSize(QSize(20, 20))
         search_btn.setToolTip("게임 보관함 아래 '아이템 강조하기' 입력칸을 드래그로 지정합니다.\n"
                               "즐겨찾기·옵션 DB의 복사 버튼을 누르면 이 칸을 클릭해 정규식을 붙여넣습니다.")
         search_btn.clicked.connect(self.open_search_selector)

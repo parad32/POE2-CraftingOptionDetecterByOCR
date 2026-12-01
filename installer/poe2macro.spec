@@ -26,7 +26,7 @@ a = Analysis(
     pathex=[str(ROOT / "src")],
     datas=[
         (str(PKG / "ui" / "theme.qss"), "poe2macro/ui"),
-        (str(PKG / "assets" / "icon.ico"), "poe2macro/assets"),
+        *[(str(p), "poe2macro/assets") for p in (PKG / "assets").glob("*.ico")],
         (str(PKG / "assets" / "detect.wav"), "poe2macro/assets"),
         # 옵션 DB (PoE2DB, CC BY-NC-SA 3.0) — 출처·라이선스 문서 함께 포함
         (str(ROOT / "data" / "mods" / "index.json"), "data/mods"),

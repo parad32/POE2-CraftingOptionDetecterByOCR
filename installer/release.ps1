@@ -9,6 +9,26 @@
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
+$Repo = "parad32/POE2-CraftingOptionDetecterByOCR"
+
+# 릴리즈 본문 = 다운로드 안내(모든 릴리즈 공통) + 마커 + CHANGELOG 내용
+# 앱의 업데이트 알림은 마커(<!-- changelog -->) 아래만 표시합니다.
+function Get-ReleaseBody([string]$Version, [string]$Notes) {
+    $Setup = "POE2CraftMacro-Setup-$Version.exe"
+    return @"
+### 다운로드
+아래 **Assets**에서 **``$Setup``** 파일 **하나만** 받아 실행하세요.
+- ``.sha256`` 파일과 ``Source code`` 는 받을 필요가 없습니다. (자동 업데이트 검증용 / 개발자용)
+- 이미 설치되어 있다면 프로그램이 새 버전을 알려주고 자동으로 업데이트합니다.
+- 게임 창에 입력이 안 되면 프로그램을 **관리자 권한으로 실행**하세요.
+
+사용 설명서: [README](https://github.com/$Repo/blob/v$Version/README.md)
+
+---
+<!-- changelog -->
+$Notes
+"@
+}
 
 $Gh = @("gh", "$env:ProgramFiles\GitHub CLI\gh.exe") | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1
 if (-not $Gh) { throw "GitHub CLI(gh)가 필요합니다: winget install GitHub.cli" }
@@ -30,7 +50,7 @@ $Match = [regex]::Match($Changelog, $Pattern)
 if (-not $Match.Success -or -not $Match.Groups[1].Value.Trim()) { throw "CHANGELOG.md 에 '## $Tag' 섹션이 없습니다." }
 $Notes = $Match.Groups[1].Value.Trim()
 $NotesFile = Join-Path $env:TEMP "poe2macro-release-notes.md"
-[IO.File]::WriteAllText($NotesFile, $Notes, (New-Object Text.UTF8Encoding $false))
+[IO.File]::WriteAllText($NotesFile, (Get-ReleaseBody $Version $Notes), (New-Object Text.UTF8Encoding $false))
 
 # 2. 빌드 (테스트 포함)
 powershell -ExecutionPolicy Bypass -File installer\build.ps1

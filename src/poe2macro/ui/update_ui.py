@@ -124,8 +124,10 @@ class UpdateController(QObject):
                 QMessageBox.information(self.parent_widget, "업데이트",
                                         "매크로 실행 중에는 업데이트할 수 없습니다. 정지한 뒤 다시 시도하세요.")
             return
+        log.info("업데이트 알림 표시: v%s → v%s", __version__, release.version)
         dlg = UpdateDialog(release, self.parent_widget)
         dlg.exec()
+        log.info("업데이트 알림 선택: %s", {1: "지금 업데이트", 2: "나중에", 3: "건너뛰기"}.get(dlg.choice))
         if dlg.choice == UpdateDialog.SKIP:
             self.config.skip_version = release.version
             self.save()

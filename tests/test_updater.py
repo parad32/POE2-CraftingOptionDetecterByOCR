@@ -48,6 +48,12 @@ def test_parse_release_ok():
                         "https://example.invalid/setup.exe.sha256")
 
 
+def test_parse_release_strips_download_header():
+    data = api_json()
+    data["body"] = "### 다운로드\nSetup.exe 하나만 받으세요\n\n---\n<!-- changelog -->\n**새 기능**\n- A"
+    assert parse_release(data).notes == "**새 기능**\n- A"
+
+
 def test_parse_release_skips_draft_prerelease_and_missing_setup():
     assert parse_release(api_json(draft=True)) is None
     assert parse_release(api_json(prerelease=True)) is None

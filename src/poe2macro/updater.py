@@ -31,7 +31,8 @@ USER_AGENT = f"POE2CraftMacro-Updater/{__version__}"
 SETUP_RE = re.compile(r"^POE2CraftMacro-Setup-[\w.\-]+\.exe$")
 TIMEOUT_S = 10
 CHUNK = 64 * 1024
-INSTALLER_ARGS = ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS"]
+NOTES_MARKER = "<!-- changelog -->"  # 릴리즈 본문에서 이 줄 아래만 앱 알림에 표시 (release.ps1 이 넣음)
+INSTALLER_ARGS =["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS"]
 
 
 class UpdateError(Exception):
@@ -82,10 +83,13 @@ def parse_release(data: dict) -> Release | None:
     if setup is None:
         return None
     sha = assets.get(setup["name"] + ".sha256")
+    body = data.get("body") or ""
+    if NOTES_MARKER in body:  # 릴리즈 페이지용 다운로드 안내는 빼고 변경 내역만
+        body = body.split(NOTES_MARKER, 1)[1].strip()
     return Release(
         version=version,
         tag=tag,
-        notes=data.get("body") or "",
+        notes=body,
         page_url=data.get("html_url") or RELEASES_URL,
         setup_name=setup["name"],
         setup_url=setup["browser_download_url"],
