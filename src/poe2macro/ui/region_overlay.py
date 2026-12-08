@@ -10,8 +10,8 @@ from __future__ import annotations
 import ctypes
 import logging
 
-from PySide6.QtCore import QRect, Qt
-from PySide6.QtGui import QColor, QPainter, QPen
+from PySide6.QtCore import QPoint, QRect, Qt
+from PySide6.QtGui import QColor, QFont, QGuiApplication, QPainter, QPen
 from PySide6.QtWidgets import QWidget
 
 from poe2macro.config import Region
@@ -83,3 +83,81 @@ class RegionOverlay(QWidget):
             p.setPen(QPen(self._color, INNER_LINE, Qt.DashLine))
             # 안쪽 사각형의 내부(측정 제외 영역)에 선을 그림
             p.drawRect(QRect(ix, iy, self._inner.w - INNER_LINE, self._inner.h - INNER_LINE))
+
+
+class BatchOverlay(QWidget):
+    """연속 제작: 보관함 12x12 격자와 좌표 마커를 표시 (입력 투과·캡처 제외)."""
+
+    def __init__(self):
+        super().__init__(None)
+        self.setWindowFlags(
+            Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
+            | Qt.WindowTransparentForInput | Qt.WindowDoesNotAcceptFocus
+        )
+        self.setAttribute(Qt.WA_TranslucentBackground)
+        self.setAttribute(Qt.WA_ShowWithoutActivating)
+        self._affinity_set = False
+        self._grid: Region | None = None
+        self._boxes: list[tuple[int, int, int, int]] = []  # (col, row, w, h)
+        self._points: list[tuple[str, int, int]] = []  # (이름, x, y)
+        self._show_points = True
+        geo = QRect()
+        for screen in QGuiApplication.screens():
+            geo = geo.united(screen.geometry())
+        self._origin = geo.topLeft()
+        self.setGeometry(geo)
+
+    def set_content(self, grid: Region | None, boxes, points) -> None:
+        self._grid, self._boxes, self._points = grid, list(boxes), list(points)
+        self.update()
+
+    def set_points_visible(self, on: bool) -> None:
+        self._show_points = on
+        self.update()
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        if not self._affinity_set:
+            try:
+                ok = ctypes.windll.user32.SetWindowDisplayAffinity(int(self.winId()), WDA_EXCLUDEFROMCAPTURE)
+                self._affinity_set = bool(ok)
+            except Exception:
+                log.warning("캡처 제외 설정 실패")
+
+    def paintEvent(self, _event) -> None:
+        p = QPainter(self)
+        p.translate(-self._origin)
+        if self._grid is not None:
+            g = self._grid
+            cw, ch = g.w / 12, g.h / 12
+            p.setPen(QPen(QColor(230, 40, 40, 110), 1))
+            for i in range(1, 12):
+                p.drawLine(int(g.x + cw * i), g.y, int(g.x + cw * i), g.y + g.h)
+                p.drawLine(g.x, int(g.y + ch * i), g.x + g.w, int(g.y + ch * i))
+            p.setPen(QPen(COLORS["idle"], 2))
+            p.drawRect(g.x - 1, g.y - 1, g.w + 1, g.h + 1)
+            p.setPen(QPen(QColor(255, 170, 40, 200), 2))
+            for col, row, w, h in self._boxes:
+                p.drawRect(QRect(int(g.x + col * cw) + 2, int(g.y + row * ch) + 2,
+                                 int(w * cw) - 4, int(h * ch) - 4))
+        if self._show_points:
+            font = QFont(self.font())
+            font.setBold(True)
+            font.setPointSize(10)
+            p.setFont(font)
+            fm = p.fontMetrics()
+            for label, x, y in self._points:
+                # 클릭 지점 표시 (작은 원 + 십자)
+                p.setPen(QPen(QColor(255, 60, 60), 2))
+                p.setBrush(Qt.NoBrush)
+                p.drawEllipse(QPoint(x, y), 6, 6)
+                p.drawLine(x - 10, y, x + 10, y)
+                p.drawLine(x, y - 10, x, y + 10)
+                # 이름표 (지점 오른쪽 위)
+                tw, th = fm.horizontalAdvance(label) + 12, fm.height() + 4
+                box = QRect(x + 10, y - 10 - th, tw, th)
+                p.setPen(QPen(QColor(255, 60, 60), 1))
+                p.setBrush(QColor(20, 10, 10, 215))
+                p.drawRoundedRect(box, 3, 3)
+                p.setPen(QColor(255, 230, 170))
+                p.drawText(box, Qt.AlignCenter, label)

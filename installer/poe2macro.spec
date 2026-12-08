@@ -27,12 +27,14 @@ a = Analysis(
     datas=[
         (str(PKG / "ui" / "theme.qss"), "poe2macro/ui"),
         *[(str(p), "poe2macro/assets") for p in (PKG / "assets").glob("*.ico")],
-        (str(PKG / "assets" / "detect.wav"), "poe2macro/assets"),
+        *[(str(p), "poe2macro/assets") for p in (PKG / "assets").glob("*.wav")],
         # 옵션 DB (PoE2DB, CC BY-NC-SA 3.0) — 출처·라이선스 문서 함께 포함
         (str(ROOT / "data" / "mods" / "index.json"), "data/mods"),
         (str(ROOT / "data" / "mods" / "by_class"), "data/mods/by_class"),
         (str(ROOT / "data" / "README.md"), "data"),
         (str(ROOT / "THIRD_PARTY_NOTICES.md"), "."),
+        # 사용법 창에 쓰는 그림 (프로그램 화면·개념도, 게임 에셋 없음)
+        *[(str(p), "docs/images") for p in (ROOT / "docs" / "images").glob("*.png")],
         *license_datas(),
     ],
     hiddenimports=["pynput.keyboard._win32", "pynput.mouse._win32"],

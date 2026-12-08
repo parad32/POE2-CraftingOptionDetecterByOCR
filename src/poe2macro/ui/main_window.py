@@ -1,4 +1,4 @@
-"""메인 창: [매크로] [정규식] [설정] 탭."""
+"""메인 창: [매크로] [연속 제작] [옵션 DB] [즐겨찾기] [설정] 탭."""
 from __future__ import annotations
 
 import logging
@@ -7,26 +7,31 @@ import sys
 import threading
 from pathlib import Path
 
-from PySide6.QtCore import QSize, Qt, QTimer, QUrl
+from PySide6.QtCore import QEvent, QSize, Qt, QTimer, QUrl
 from PySide6.QtGui import QCloseEvent, QDesktopServices, QGuiApplication
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QDoubleSpinBox, QFormLayout, QGridLayout,
-    QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QSizePolicy, QSlider, QSpinBox, QTabWidget,
+    QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QSizePolicy, QSlider, QSpinBox, QTabWidget, QToolButton,
     QVBoxLayout, QWidget,
 )
 
 from poe2macro import APP_NAME, GITHUB_REPO, __version__
 from poe2macro.capture import ScreenGrabber
 from poe2macro.config import Config, Region, app_dir
-from poe2macro.controller import MacroController
+from poe2macro.batch_engine import POINT_LABELS, BatchProgress, BatchResult, BatchStop
+from poe2macro.controller import BatchController, MacroController
 from poe2macro.detector import Metrics, analyze, is_lit, ring_mask
 from poe2macro.hotkeys import AVAILABLE_KEYS, HotkeyListener, key_label
 from poe2macro.input_sim import paste_at
 from poe2macro.macro_engine import RunResult, StopReason
 from poe2macro.ui import icons
+from poe2macro.ui.batch_confirm import BatchConfirm
+from poe2macro.ui.batch_tab import BatchTab
 from poe2macro.ui.collapsible import Section
+from poe2macro.ui.help_dialog import HelpDialog
 from poe2macro.ui.mod_picker_tab import ModPickerTab
-from poe2macro.ui.region_overlay import RegionOverlay
+from poe2macro.ui.nudge import NudgePad
+from poe2macro.ui.region_overlay import BatchOverlay, RegionOverlay
 from poe2macro.ui.region_selector import RegionSelector
 from poe2macro.ui.regex_tab import RegexTab
 from poe2macro.ui.update_ui import UpdateController
@@ -36,6 +41,7 @@ log = logging.getLogger(__name__)
 CALIB_COUNTDOWN_S = 3
 MIN_RING_PIXELS = 50  # 액자 띠가 이보다 작으면 측정 불가
 DB_DEFAULT_SIZE = QSize(980, 880)  # 옵션 DB 탭 첫 진입 시 창 크기
+NUDGE_RIGHT = 66  # 감지 영역 방향키와 박스 오른쪽 끝 사이 간격
 UPDATE_CHECK_DELAY_MS = 3000  # 시작 후 업데이트 확인까지 대기 (첫 화면 표시를 방해하지 않도록)
 
 
@@ -45,6 +51,9 @@ class MainWindow(QMainWindow):
         self.config = config
         self.controller = MacroController(config, self)
         self.overlay = RegionOverlay()
+        self.batch = BatchController(config, self)
+        self.batch_overlay = BatchOverlay()
+        self._batch_confirm: BatchConfirm | None = None
         self.hotkeys = HotkeyListener(self)
         self._selector: RegionSelector | None = None
         self._preview_grabber: ScreenGrabber | None = None
@@ -70,14 +79,34 @@ class MainWindow(QMainWindow):
         self.on_top = QCheckBox("항상 위")
         self.on_top.setChecked(config.always_on_top)
         self.on_top.toggled.connect(self._set_on_top)
+        self.help_btn = QToolButton()
+        self.help_btn.setObjectName("HelpButton")
+        self.help_btn.setIcon(icons.icon(icons.HELP))
+        self.help_btn.setIconSize(QSize(26, 26))
+        self.help_btn.setCursor(Qt.PointingHandCursor)
+        self.help_btn.setToolTip("사용법 — 지금 보고 있는 탭의 사용 방법을 보여줍니다")
+        self.help_btn.clicked.connect(self.show_help)
+        self._help: HelpDialog | None = None
         header = QHBoxLayout()
         header.addWidget(title)
         header.addStretch()
+        header.addWidget(self.help_btn)
+        header.addSpacing(6)
         header.addWidget(self.on_top)
 
         tabs = QTabWidget()
         tabs.setIconSize(QSize(18, 18))
+        tabs.setUsesScrollButtons(False)  # 탭 5개가 항상 다 보이도록 (창 최소 너비에 반영)
         tabs.addTab(self._build_macro_tab(), icons.icon(icons.MACRO), "매크로")
+        self.batch_tab = BatchTab(config)
+        self.batch_tab.changed.connect(self.schedule_save)
+        self.batch_tab.overlayChanged.connect(self._refresh_batch_overlay)
+        self.batch_tab.selectGrid.connect(self.open_grid_selector)
+        self.batch_tab.selectPoint.connect(self.open_point_selector)
+        self.batch_tab.toggleRequested.connect(self.toggle_batch)
+        self.batch_tab.stopRequested.connect(self.stop_macro)
+        self.batch_tab.collapsedChanged.connect(lambda: QTimer.singleShot(0, self._shrink_to_content))
+        tabs.addTab(self.batch_tab, icons.icon(icons.BATCH), "연속 제작")
         self.regex_tab = RegexTab(config)
         self.regex_tab.changed.connect(self.schedule_save)
         self.db_tab = ModPickerTab(config)
@@ -101,13 +130,16 @@ class MainWindow(QMainWindow):
         self.controller.started.connect(self._on_started)
         self.controller.progress.connect(self._on_progress)
         self.controller.finished.connect(self._on_finished)
+        self.batch.started.connect(self._on_batch_started)
+        self.batch.progress.connect(self._on_batch_progress)
+        self.batch.finished.connect(self._on_batch_finished)
         self.hotkeys.triggered.connect(self._on_hotkey)
         self._apply_hotkeys()
         self.hotkeys.start()
 
         self._set_on_top(config.always_on_top)
         self._apply_region(config.region, config.inner, save=False)
-        self._set_search_box(config.search_box)
+        self._set_search_point(config.search_point or None)
         self.regex_tab.paste_handler = self._paste_to_search
         self.db_tab.paste_handler = self._paste_to_search
         self._update_calib_label()
@@ -176,9 +208,18 @@ class MainWindow(QMainWindow):
         self.region_box.toggled.connect(lambda v: self._on_section_toggled("region_section_expanded", v))
         rg = QGridLayout(self.region_box.body)
         rg.setContentsMargins(0, 0, 0, 0)
+        # 방향키는 박스(제목 포함) 세로 가운데, 오른쪽에서 NUDGE_RIGHT 만큼 안쪽에 직접 배치
+        self.region_nudge = NudgePad(parent=self.region_box)
+        self.region_nudge.setToolTip("감지 영역(안쪽·바깥 액자 전체)을 1px씩 옮깁니다. 기준값은 유지됩니다.")
+        self.region_nudge.moved.connect(self._nudge_region)
+        self.region_nudge.adjustSize()
+        self.region_box.installEventFilter(self)
+        self.region_box.toggled.connect(lambda _v: self._place_region_nudge())
         rg.addWidget(self.region_label, 0, 0, 1, 2)
         rg.addWidget(self.region_btn, 1, 0)
         rg.addWidget(self.show_overlay, 1, 1)
+        rg.setColumnStretch(1, 1)
+        rg.setColumnMinimumWidth(2, self.region_nudge.width() + NUDGE_RIGHT)  # 방향키 자리
 
         # 감지 (O-2)
         self.metric_label = QLabel("-")
@@ -207,14 +248,14 @@ class MainWindow(QMainWindow):
         # 게임 검색창 위치 (복사 → 클릭 후 붙여넣기)
         self.search_label = QLabel()
         self.search_label.setObjectName("Metric")
-        search_btn = QPushButton("검색창 영역 설정")
+        search_btn = QPushButton("검색창 위치 지정")
         search_btn.setIcon(icons.icon(icons.LENS))
         search_btn.setIconSize(QSize(20, 20))
-        search_btn.setToolTip("게임 보관함 아래 '아이템 강조하기' 입력칸을 드래그로 지정합니다.\n"
+        search_btn.setToolTip("게임 보관함 아래 '아이템 강조하기' 입력칸을 한 번 클릭해 지정합니다.\n"
                               "즐겨찾기·옵션 DB의 복사 버튼을 누르면 이 칸을 클릭해 정규식을 붙여넣습니다.")
         search_btn.clicked.connect(self.open_search_selector)
         search_clear = QPushButton("해제")
-        search_clear.clicked.connect(lambda: self._set_search_box(None))
+        search_clear.clicked.connect(lambda: self._set_search_point(None))
         self.search_box = Section("검색창 위치", collapsible=True, expanded=cfg.search_section_expanded)
         self.search_box.toggled.connect(lambda v: self._on_section_toggled("search_section_expanded", v))
         sg = QGridLayout(self.search_box.body)
@@ -344,7 +385,7 @@ class MainWindow(QMainWindow):
         qf.addRow("검색창 글자 제한", limit)
 
         # 업데이트 (GitHub Releases)
-        self.updates = UpdateController(cfg, self, lambda: self.controller.running, self._save_now)
+        self.updates = UpdateController(cfg, self, lambda: self._any_running(), self._save_now)
         version_label = QLabel(f"현재 버전  v{__version__}")
         version_label.setObjectName("Metric")
         self.update_status = QLabel("")
@@ -454,6 +495,12 @@ class MainWindow(QMainWindow):
         # 고정 최소 너비는 숨은 탭에서도 적용되므로 옵션 DB 탭일 때만 지정
         self.db_tab.setMinimumWidth(ModPickerTab.MIN_WIDTH if index == db else 0)
         self.tabs.updateGeometry()
+        if hasattr(self, "batch_overlay"):
+            self._refresh_batch_overlay()
+        if getattr(self, "_batch_confirm", None) is not None and self.tabs.widget(index) is not self.batch_tab:
+            self._batch_confirm.reject()  # 다른 탭으로 가면 연속 제작 시작 확인 취소
+        if getattr(self, "_help", None) is not None and self._help.isVisible():
+            self._show_help_topic()
 
         prev, self._last_tab = self._last_tab, index
         if prev is None or prev == index:
@@ -480,10 +527,13 @@ class MainWindow(QMainWindow):
         if dx or dy:
             self.move(self.pos().x() + dx, self.pos().y() + dy)
 
-    def _shrink_to_content(self) -> None:
+    def _shrink_to_content(self, retry: bool = True) -> None:
         """섹션을 접으면 남는 빈 공간만큼 창 높이를 줄임."""
         self._refresh_layouts()
-        self.resize(self.width(), self.minimumSizeHint().height())
+        target = self.minimumSizeHint().height()
+        self.resize(self.width(), target)
+        if retry and self.height() != target:  # 창 최소 크기가 아직 이전 값이면 한 번 더
+            QTimer.singleShot(0, lambda: self._shrink_to_content(retry=False))
 
     def _refresh_layouts(self) -> None:
         """현재 탭부터 창까지 레이아웃 캐시를 비워 최소 크기를 즉시 다시 계산."""
@@ -502,13 +552,16 @@ class MainWindow(QMainWindow):
     def _fit_buttons(self) -> None:
         """버튼 글자가 잘리지 않도록 글자 폭에 맞춰 최소 너비 지정 (창 최소 크기에 반영됨)."""
         for btn in self.findChildren(QPushButton):
-            if btn.objectName() in ("Chip", "IconButton"):
+            if btn.objectName() in ("Chip", "IconButton", "StepButton"):
                 continue  # 칩·아이콘 버튼은 자체 크기 사용
             btn.ensurePolished()
             text_w = btn.fontMetrics().horizontalAdvance(btn.text())
             icon_w = btn.iconSize().width() + 6 if not btn.icon().isNull() else 0
             btn.setMinimumWidth(text_w + icon_w + 34)
             btn.setMinimumHeight(btn.fontMetrics().height() + 16)
+        bar = self.tabs.tabBar()  # 탭 이름이 모두 보이도록
+        bar.ensurePolished()
+        self.tabs.setMinimumWidth(sum(bar.tabSizeHint(i).width() for i in range(bar.count())) + 6)
         for box in self.findChildren(QCheckBox):  # 체크 표시 + 간격 포함
             box.ensurePolished()
             box.setMinimumWidth(box.fontMetrics().horizontalAdvance(box.text()) + 30)
@@ -532,23 +585,23 @@ class MainWindow(QMainWindow):
 
     # ================================================================ 검색창 붙여넣기
     def open_search_selector(self) -> None:
-        if self._selector is not None or self.controller.running:
+        if self._selector is not None or self._any_running():
             return
         self._selector = RegionSelector(
-            "게임 보관함의 검색창(아이템 강조하기 입력칸)을 드래그하세요  (Esc: 취소)",
-            None, self.config.search_box,
+            "게임 보관함의 검색창(아이템 강조하기 입력칸)을 클릭하세요  (Esc / 우클릭: 취소)",
+            None, tuple(self.config.search_point) if self.config.search_point else None, mode="point",
         )
-        self._selector.selected.connect(lambda r: (self._clear_selector(), self._set_search_box(r)))
+        self._selector.selected.connect(lambda xy: (self._clear_selector(), self._set_search_point(xy)))
         self._selector.cancelled.connect(self._clear_selector)
         self._selector.show_selector()
 
     def _clear_selector(self) -> None:
         self._selector = None
 
-    def _set_search_box(self, region: Region | None) -> None:
-        self._set_cfg("search_box", region)
-        if region:
-            cx, cy = region.x + region.w // 2, region.y + region.h // 2
+    def _set_search_point(self, xy) -> None:
+        self._set_cfg("search_point", [int(xy[0]), int(xy[1])] if xy else [])
+        if xy:
+            cx, cy = int(xy[0]), int(xy[1])
             self.search_label.setText(f"클릭 위치  X {cx}, Y {cy}")
             self.search_box.set_summary(f"X {cx}, Y {cy}")
         else:
@@ -557,12 +610,12 @@ class MainWindow(QMainWindow):
 
     def _paste_to_search(self) -> str:
         """복사 버튼 후처리: 검색창 위치가 있으면 클릭 → 전체 선택 → 붙여넣기."""
-        r = self.config.search_box
-        if r is None:
+        pt = self.config.search_point
+        if not pt:
             return "복사됨 ✔  (매크로 탭에서 검색창 위치를 설정하면 바로 붙여넣습니다)"
-        if self.controller.running:
+        if self._any_running():
             return "복사됨 ✔  (매크로 실행 중에는 붙여넣지 않습니다)"
-        cx, cy = r.x + r.w // 2, r.y + r.h // 2
+        cx, cy = pt
         threading.Thread(target=self._paste_worker, args=(cx, cy), daemon=True).start()
         return "복사 후 검색창에 붙여넣음 ✔"
 
@@ -593,6 +646,7 @@ class MainWindow(QMainWindow):
         self.start_btn.setText(f"▶  시작  ({key_label(c.hotkey_toggle)})")
         self.stop_btn.setText(f"■  정지  ({key_label(c.hotkey_stop)})")
         self.region_btn.setText(f"영역 설정  ({key_label(c.hotkey_region)})")
+        self.batch_tab.set_hotkey_labels(key_label(c.hotkey_toggle), key_label(c.hotkey_stop))
         self._fit_buttons()
 
     def _on_hotkey_changed(self, attr: str, name: str) -> None:
@@ -606,14 +660,14 @@ class MainWindow(QMainWindow):
         if action == "stop":
             self.stop_macro()
         elif action == "toggle":
-            self.toggle_macro()
-        elif action == "region" and not self.controller.running:
+            self.toggle_current()
+        elif action == "region" and not self._any_running():
             self.open_region_selector()
 
     # ================================================================ 영역
     def open_region_selector(self) -> None:
         """1단계: 안쪽 사각형(아이템 그림) 선택 → 2단계: 바깥 사각형(테두리 바깥쪽) 선택."""
-        if self._selector is not None or self.controller.running:
+        if self._selector is not None or self._any_running():
             return
         self.overlay.hide()
         self._open_selector(
@@ -647,6 +701,25 @@ class MainWindow(QMainWindow):
         self._apply_region(outer, inner, save=True)
         # 영역이 바뀌면 이전 기준값은 의미가 없으므로 초기화
         self._reset_calibration()
+
+    def eventFilter(self, obj, event) -> bool:
+        if obj is self.region_box and event.type() in (QEvent.Resize, QEvent.Show, QEvent.LayoutRequest):
+            self._place_region_nudge()
+        return super().eventFilter(obj, event)
+
+    def _place_region_nudge(self) -> None:
+        box, pad = self.region_box, self.region_nudge
+        pad.setVisible(not box.body.isHidden())  # 박스를 접으면 숨김
+        pad.move(box.width() - pad.width() - NUDGE_RIGHT, (box.height() - pad.height()) // 2)
+        pad.raise_()
+
+    def _nudge_region(self, dx: int, dy: int) -> None:
+        """감지 영역 액자 전체를 1px 이동 (기준값 유지)."""
+        outer, inner = self.config.region, self.config.inner
+        if outer is None or self._any_running():
+            return
+        move = lambda r: Region(r.x + dx, r.y + dy, r.w, r.h) if r else None  # noqa: E731
+        self._apply_region(move(outer), move(inner), save=True)
 
     def _on_region_cancelled(self) -> None:
         self._selector = None
@@ -696,7 +769,7 @@ class MainWindow(QMainWindow):
             return None
 
     def _preview_tick(self) -> None:
-        if self.controller.running:
+        if self._any_running():
             return
         m = self._grab_metrics()
         if m is None:
@@ -760,14 +833,18 @@ class MainWindow(QMainWindow):
             self.start_macro()
 
     def start_macro(self) -> None:
-        if self._selector is not None or self._calib_timer.isActive():
+        if self._selector is not None or self._calib_timer.isActive() or self._any_running():
             return
         err = self.controller.start()
         if err:
             self._set_status("stopped", "⚠ " + err)
 
     def stop_macro(self) -> None:
+        """정지 버튼·긴급 정지 키: 매크로와 연속 제작 모두 정지."""
         self.controller.stop()
+        self.batch.stop()
+        if self._batch_confirm is not None:
+            self._batch_confirm.reject()
 
     def _on_started(self) -> None:
         self._set_status("running", "▶ 실행 중…")
@@ -802,9 +879,150 @@ class MainWindow(QMainWindow):
         self.status.style().unpolish(self.status)
         self.status.style().polish(self.status)
 
+    # ================================================================ 사용법
+    def _help_topic(self) -> str:
+        w = self.tabs.currentWidget()
+        if w is self.batch_tab:
+            return "batch"
+        if w is self.db_tab:
+            return "db"
+        if w is self.regex_tab:
+            return "favorites"
+        if self.tabs.currentIndex() == self.tabs.count() - 1:
+            return "settings"
+        return "macro"
+
+    def show_help(self) -> None:
+        if self._help is None:
+            self._help = HelpDialog(self)
+        self._show_help_topic()
+        self._help.show()
+        self._help.raise_()
+        self._help.activateWindow()
+
+    def _show_help_topic(self) -> None:
+        c = self.config
+        self._help.show_topic(self._help_topic(), start=key_label(c.hotkey_toggle),
+                              region=key_label(c.hotkey_region), stop=key_label(c.hotkey_stop))
+
+    # ================================================================ 연속 제작
+    def _any_running(self) -> bool:
+        return self.controller.running or self.batch.running
+
+    def toggle_current(self) -> None:
+        """시작/정지 키: 실행 중이면 정지, 아니면 지금 보고 있는 탭의 기능을 시작."""
+        if self._batch_confirm is not None:  # 확인 창이 떠 있으면 두 번째 F1 = 연속 제작 시작
+            self.start_batch()
+        elif self._any_running():
+            self.stop_macro()
+        elif self.tabs.currentWidget() is self.batch_tab:
+            self.start_batch()
+        else:
+            self.start_macro()
+
+    def toggle_batch(self) -> None:
+        if self._any_running():
+            self.stop_macro()
+        else:
+            self.start_batch()
+
+    def start_batch(self) -> None:
+        """첫 F1/시작: 확인 창 표시 → 한 번 더 누르면 실제 시작."""
+        if self._selector is not None or self._calib_timer.isActive() or self._any_running():
+            return
+        if self._batch_confirm is not None:
+            self._batch_confirm.accept()
+            return
+        err = self.batch.validate()
+        if err:
+            self.batch_tab.set_status("stopped", "⚠ " + err)
+            return
+        c = self.config
+        dlg = BatchConfirm(key_label(c.hotkey_toggle), key_label(c.hotkey_stop))
+        dlg.accepted.connect(self._on_batch_confirmed)
+        dlg.rejected.connect(self._on_batch_confirm_closed)
+        self._batch_confirm = dlg
+        self.batch_tab.set_status("idle", f"● 확인 대기 — {key_label(c.hotkey_toggle)} 키를 한 번 더 누르면 시작")
+        dlg.show_centered(self)
+
+    def _on_batch_confirm_closed(self) -> None:
+        self._batch_confirm = None
+        if not self._any_running():
+            self.batch_tab.set_status("idle", "● 대기")
+
+    def _on_batch_confirmed(self) -> None:
+        self._batch_confirm = None
+        err = self.batch.start()
+        if err:
+            self.batch_tab.set_status("stopped", "⚠ " + err)
+
+    def _on_batch_started(self) -> None:
+        self.batch_tab.set_running(True)
+        self.batch_tab.set_status("running", "▶ 연속 제작 중…")
+        self.overlay.set_state("running")
+        self.batch_overlay.set_points_visible(False)  # 실행 중에는 좌표 마커 숨김
+
+    def _on_batch_progress(self, pr: BatchProgress) -> None:
+        self.batch_tab.set_progress(pr)
+
+    def _on_batch_finished(self, result: BatchResult) -> None:
+        self.batch_tab.set_running(False)
+        self.batch_overlay.set_points_visible(True)
+        text = f"{result.reason.value}  —  완료 {result.items_done}개 · 카오스 {result.chaos_used}개"
+        if result.skipped:
+            text += f" (처음부터 옵션 있음 {result.skipped}개)"
+        if result.error:
+            text += f"\n{result.error}"
+        if result.reason is BatchStop.DONE:
+            self.batch_tab.set_status("detected", "✔ " + text)
+            self.overlay.set_state("detected")
+            QApplication.alert(self, 0)
+        else:
+            self.batch_tab.set_status("idle" if result.reason is BatchStop.USER else "stopped", "■ " + text)
+            self.overlay.set_state("idle")
+
+    def open_grid_selector(self) -> None:
+        if self._selector is not None or self._any_running():
+            return
+        self.batch_overlay.hide()
+        self._selector = RegionSelector(
+            "보관함 12×12 칸 전체를 드래그하세요 (정사각형으로 맞춰집니다)\n"
+            "격자선이 칸 경계와 맞도록 바깥 테두리 안쪽에 맞추세요  (Esc: 취소)",
+            None, self.config.batch_grid, mode="square",
+        )
+        self._selector.selected.connect(lambda r: (self._clear_selector(), self.batch_tab.set_grid(r)))
+        self._selector.cancelled.connect(lambda: (self._clear_selector(), self._refresh_batch_overlay()))
+        self._selector.show_selector()
+
+    def open_point_selector(self, key: str) -> None:
+        if self._selector is not None or self._any_running():
+            return
+        self.batch_overlay.hide()
+        prev = self.config.batch_points.get(key)
+        self._selector = RegionSelector(
+            f"[{POINT_LABELS[key]}] 위치를 클릭하세요  (Esc / 우클릭: 취소)",
+            None, tuple(prev) if prev else None, mode="point",
+        )
+        self._selector.selected.connect(lambda xy: (self._clear_selector(), self.batch_tab.set_point(key, xy)))
+        self._selector.cancelled.connect(lambda: (self._clear_selector(), self._refresh_batch_overlay()))
+        self._selector.show_selector()
+
+    def _refresh_batch_overlay(self) -> None:
+        """격자·좌표 표시: 연속 제작 탭을 보고 있고 '표시'가 켜져 있을 때만."""
+        tab = self.batch_tab
+        self.batch_overlay.set_content(self.config.batch_grid, tab.overlay_boxes(), tab.overlay_points())
+        has = self.config.batch_grid is not None or bool(self.config.batch_points)
+        visible = (has and self.config.batch_show_overlay and self._selector is None
+                   and (self.batch.running or self.tabs.currentWidget() is tab))
+        self.batch_overlay.setVisible(visible)
+
     # ================================================================ 종료
     def closeEvent(self, event: QCloseEvent) -> None:
         self.controller.shutdown()
+        self.batch.shutdown()
+        if self._batch_confirm is not None:
+            self._batch_confirm.reject()
+        self.batch_overlay.close()
         self.hotkeys.stop()
         self._save_timer.stop()
         self._save_now()

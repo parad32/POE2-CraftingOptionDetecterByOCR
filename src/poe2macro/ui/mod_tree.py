@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 from PySide6.QtCore import QRect, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QFont, QFontMetrics, QPainter
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QLinearGradient, QPainter, QPen
 from PySide6.QtWidgets import QStyle, QStyledItemDelegate, QStyleOptionViewItem, QTreeWidget, QTreeWidgetItem
 
 from poe2macro.mod_data import Family, Tier, tag_label
@@ -187,14 +187,57 @@ class ModTree(QTreeWidget):
         data = index.data(ROLE)
         if data:
             row = option.rect
+            picked = self.picks.get(data[1].key)
             if data[0] == "tier":
-                picked = self.picks.get(data[1].key)
                 in_pick = picked is not None and data[2].tier <= picked
-                painter.fillRect(row, C_PICK_BG if in_pick else C_TIER_BG)
-                painter.fillRect(QRect(row.x() + 4, row.y(), 3, row.height()), C_GOLD if in_pick else C_TIER_EDGE)
+                if in_pick:
+                    self._paint_picked_row(painter, row, first=data[2].tier == self._first_tier(index),
+                                           last=data[2].tier == picked)
+                else:
+                    painter.fillRect(row, C_TIER_BG)
+                    painter.fillRect(QRect(row.x() + 4, row.y(), 3, row.height()), C_TIER_EDGE)
+            elif picked is not None:  # 선택한 티어가 있는 계열: 은은한 금빛
+                g = QLinearGradient(row.topLeft(), row.topRight())
+                g.setColorAt(0, QColor(138, 96, 32, 90))
+                g.setColorAt(0.6, QColor(92, 61, 12, 30))
+                g.setColorAt(1, QColor(0, 0, 0, 0))
+                painter.fillRect(row, C_OPEN_BG if self.isExpanded(index) else QColor("#0a0908"))
+                painter.fillRect(row, g)
+                painter.fillRect(QRect(row.x(), row.y() + 3, 2, row.height() - 6), C_GOLD)
             elif self.isExpanded(index):
                 painter.fillRect(row, C_OPEN_BG)
         super().drawRow(painter, option, index)
+
+    def _first_tier(self, index) -> int:
+        """같은 계열에서 화면에 보이는 첫 티어 번호 (선택 묶음의 윗선 위치)."""
+        first = index.siblingAtRow(0).data(ROLE)
+        return first[2].tier if first else 1
+
+    @staticmethod
+    def _paint_picked_row(p: QPainter, row: QRect, first: bool, last: bool) -> None:
+        """선택된 티어: 아이템 크기 박스와 같은 금빛 그라데이션 + 테두리 + 하이라이트."""
+        p.save()
+        g = QLinearGradient(row.topLeft(), row.bottomLeft())
+        g.setColorAt(0, QColor("#7a5418"))
+        g.setColorAt(0.5, QColor("#5c3d0c"))
+        g.setColorAt(1, QColor("#45300a"))
+        p.fillRect(row, g)
+        shine = QLinearGradient(row.topLeft(), row.topRight())  # 왼쪽에서 퍼지는 빛
+        shine.setColorAt(0, QColor(255, 220, 140, 60))
+        shine.setColorAt(0.35, QColor(255, 220, 140, 0))
+        p.fillRect(row, shine)
+        p.setPen(QPen(QColor(255, 236, 180, 45), 1))
+        p.drawLine(row.left(), row.top(), row.right(), row.top())  # 위 하이라이트
+        p.setPen(QPen(QColor(20, 12, 2, 120), 1))
+        p.drawLine(row.left(), row.bottom(), row.right(), row.bottom())  # 아래 그림자
+        p.setPen(QPen(QColor("#d8b060"), 1))
+        if first:
+            p.drawLine(row.left(), row.top(), row.right(), row.top())
+        if last:
+            p.drawLine(row.left(), row.bottom(), row.right(), row.bottom())
+        p.fillRect(QRect(row.x() + 3, row.y(), 4, row.height()), QColor(242, 213, 138, 60))  # 발광
+        p.fillRect(QRect(row.x() + 4, row.y(), 2, row.height()), QColor("#f2d58a"))
+        p.restore()
 
     def refresh(self) -> None:
         self.viewport().update()

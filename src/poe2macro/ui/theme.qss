@@ -47,21 +47,32 @@ QTabWidget::pane {
     top: -1px;
 }
 QTabBar::tab {
-    background: #2a2622;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #2c261f, stop:1 #1a1612);
     color: #8b8257;
-    border: 1px solid #45423f;
+    border: 1px solid #3a3226;
+    border-top-color: #4a3e2c;
     border-bottom: none;
     padding: 6px 18px;
     margin-right: 2px;
-    border-top-left-radius: 3px;
-    border-top-right-radius: 3px;
+    margin-top: 3px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
 }
 QTabBar::tab:selected {
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #8a5c10, stop:1 #5c3d08);
-    color: #f2d58a;
-    border-color: #b37700;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #9a6c24, stop:0.08 #8a6020, stop:0.55 #5c3d0c, stop:1 #3a2607);
+    color: #fff0c4;
+    border: 1px solid #d8b060;
+    border-top: 2px solid #f2d58a;
+    border-bottom: none;
+    margin-top: 0;
+    font-weight: bold;
 }
-QTabBar::tab:hover:!selected { color: #cbbf9f; }
+QTabBar::tab:hover:!selected {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #3d3226, stop:1 #241e17);
+    color: #f2d58a;
+    border-color: #8b6a20;
+}
 
 QGroupBox {
     border: 1px solid #3d3326;
@@ -151,7 +162,11 @@ QListWidget::item {
     border-bottom: 1px solid #1f1c18;
 }
 QListWidget::item:hover { background-color: #1f1b16; }
-QListWidget::item:selected { background-color: #2a2218; color: #f2d58a; }
+QListWidget::item:selected {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #5c3d0c, stop:0.04 #3a2a12, stop:1 #241c12);
+    border-left: 2px solid #d8b060;
+    color: #f2d58a;
+}
 
 QSlider::groove:horizontal {
     height: 4px;
@@ -167,13 +182,9 @@ QSlider::handle:horizontal {
     border-radius: 6px;
 }
 
-QCheckBox::indicator {
-    width: 14px; height: 14px;
-    border: 1px solid #5a4526;
-    background: #0a0908;
-}
-QCheckBox::indicator:checked { background: #c8a050; border: 3px solid #0a0908; outline: none; }
-QCheckBox::indicator:hover { border-color: #c8a050; }
+/* 체크박스 표시는 ui/poe_style.py(PoeStyle)에서 직접 그림 */
+QCheckBox { spacing: 7px; }
+QCheckBox:hover { color: #f2d58a; }
 
 QScrollBar:vertical { background: #0e0c0b; width: 10px; }
 QScrollBar::handle:vertical { background: #3d3326; border-radius: 4px; min-height: 20px; }
@@ -184,19 +195,27 @@ QScrollBar::handle:horizontal { background: #3d3326; border-radius: 4px; min-wid
 
 /* ---------------- 옵션 DB 탭 (docs/UI_GUIDELINE_MOD_PICKER.md 4장) ---------------- */
 QPushButton#Chip {
-    background: #2a2622;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #2c261f, stop:1 #1a1612);
     color: #cbbf9f;
-    border: 1px solid #45423f;
+    border: 1px solid #3a3226;
+    border-top-color: #4a3e2c;
     border-radius: 10px;
     padding: 3px 10px;
     min-height: 0;
 }
-QPushButton#Chip:hover { border-color: #8b6a20; color: #f2d58a; }
-QPushButton#Chip:checked {
-    background: #8a5c10;
-    color: #fff0c4;
-    border-color: #b37700;
+QPushButton#Chip:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #3d3226, stop:1 #241e17);
+    border-color: #8b6a20; color: #f2d58a;
 }
+QPushButton#Chip:checked {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #9a6c24, stop:0.12 #8a6020, stop:0.6 #5c3d0c, stop:1 #3a2607);
+    color: #fff0c4;
+    border: 1px solid #d8b060;
+    border-top-color: #f2d58a;
+    font-weight: bold;
+}
+QPushButton#Chip:checked:hover { border-color: #f2d58a; }
 QPushButton#Chip[element="fire"] { color: #B97123; }
 QPushButton#Chip[element="cold"] { color: #3F6DB3; }
 QPushButton#Chip[element="lightning"] { color: #ADAA47; }
@@ -237,3 +256,35 @@ QToolTip {
     color: #e0cc86;
     border: 1px solid #5a4526;
 }
+
+/* 세부조정·증감 버튼 */
+QPushButton#StepButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #3d3226, stop:0.5 #2a231b, stop:1 #1a1612);
+    color: #d8b060; border: 1px solid #5a4526; border-top-color: #7a5e34; border-radius: 3px;
+    padding: 0; font-size: 8pt;
+}
+QPushButton#StepButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #54422a, stop:1 #2a2118);
+    border-color: #c8a050; color: #fff0c4;
+}
+QPushButton#StepButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #3a2607, stop:1 #6b4a12);
+    border-color: #f2d58a; color: #fff0c4;
+}
+QPushButton#StepButton:disabled { color: #4a4236; border-color: #2e2820; background: #15120f; }
+
+/* 연속 제작 시작 확인 창 */
+QFrame#ConfirmPanel {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #241e17, stop:1 #100e0b);
+    border: 1px solid #d8b060;
+    border-top: 2px solid #f2d58a;
+    border-radius: 6px;
+}
+QLabel#ConfirmTitle { color: #e0cc86; font-size: 13pt; font-weight: bold; }
+QLabel#ConfirmMessage { color: #fff0c4; font-size: 12pt; font-weight: bold; padding: 6px 0; }
+
+/* 사용법 버튼 / 창 */
+QToolButton#HelpButton { background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 2px; }
+QToolButton#HelpButton:hover { background: #2a2218; border-color: #8b6a20; }
+QToolButton#HelpButton:pressed { background: #3a2607; border-color: #d8b060; }
+QTextBrowser#HelpView { background-color: #12100d; border: 1px solid #3a3226; padding: 10px; }

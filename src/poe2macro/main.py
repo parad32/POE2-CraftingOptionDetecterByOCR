@@ -49,6 +49,8 @@ def main() -> int:
     icon_path = PKG_DIR / "assets" / "icon.ico"
     if icon_path.exists():
         app.setWindowIcon(QIcon(str(icon_path)))
+    from poe2macro.ui.poe_style import apply_style
+    apply_style(app)
     qss = PKG_DIR / "ui" / "theme.qss"
     if qss.exists():
         app.setStyleSheet(qss.read_text(encoding="utf-8"))

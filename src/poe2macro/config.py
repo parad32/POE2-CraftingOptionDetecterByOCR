@@ -90,12 +90,22 @@ class Config:
     quote_on_copy: bool = True  # 복사 시 공백이 있으면 전체를 "…"로 감쌈
     auto_copy: bool = True  # 즐겨찾기·옵션 DB에서 정규식을 클릭하면 바로 복사
     confirm_delete: bool = True  # 즐겨찾기 삭제 전 확인 창 표시
-    search_box: Region | None = None  # 게임 검색창 위치 (복사 버튼 → 클릭 후 붙여넣기)
+    search_point: list[int] = field(default_factory=list)  # 게임 검색창 클릭 좌표 [x, y] (복사 버튼 → 클릭 후 붙여넣기)
     search_section_expanded: bool = True  # 매크로 탭 '검색창 위치' 펼침 상태
     # 옵션 DB 탭
     db_slug: str = "Body_Armours_str"
     db_picks: list[dict] = field(default_factory=list)  # [{slug, key, min_tier}]
     db_window_size: list[int] = field(default_factory=list)  # 옵션 DB 탭에서의 창 크기 [w, h]
+    # 연속 제작 탭
+    batch_grid: Region | None = None  # 12x12 보관함 영역 (정사각형)
+    batch_item_w: int = 1  # 아이템 가로 칸 수 (1~2)
+    batch_item_h: int = 1  # 아이템 세로 칸 수 (1~4)
+    batch_count: int = 1  # 처리할 아이템 개수
+    batch_chaos_limit: int = 500  # 카오스 오브 전체 사용 한도 (Shift+클릭 횟수)
+    batch_step_delay_ms: int = 300  # 단계 사이 대기
+    batch_points: dict[str, list[int]] = field(default_factory=dict)  # {키: [x, y]}
+    batch_show_overlay: bool = True  # 격자·좌표 표시
+    batch_points_expanded: bool = True  # 연속 제작 탭 '좌표' 펼침 상태
     disclaimer_accepted: bool = False
     update_check_on_start: bool = True  # 시작할 때 GitHub 릴리즈 확인
     skip_version: str = ""  # '이 버전 건너뛰기'로 고른 버전
@@ -109,9 +119,13 @@ class Config:
         cfg = cls()
         known = {f.name for f in fields(cls)}
         for key, value in data.items():
+            if key == "search_box" and value and not data.get("search_point"):
+                # 이전 버전: 검색창을 영역으로 저장 → 중심 좌표로 변환
+                cfg.search_point = [value["x"] + value["w"] // 2, value["y"] + value["h"] // 2]
+                continue
             if key not in known:
                 continue
-            if key in ("region", "inner", "search_box"):
+            if key in ("region", "inner", "batch_grid"):
                 setattr(cfg, key, Region(**value) if value else None)
             elif key == "calibration":
                 cfg.calibration = Calibration(**{k: v for k, v in (value or {}).items()

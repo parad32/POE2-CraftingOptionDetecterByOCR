@@ -30,12 +30,12 @@ def contains(outer: Region, inner: Region) -> bool:
 
 
 class RegionSelector(QWidget):
-    selected = Signal(object)  # Region
+    selected = Signal(object)  # Region (point 모드는 (x, y))
     cancelled = Signal()
 
-    def __init__(self, hint: str, must_contain: Region | None = None, previous: Region | None = None):
+    def __init__(self, hint: str, must_contain: Region | None = None, previous=None, mode: str = "rect"):
         """must_contain: 선택한 사각형이 반드시 감싸야 하는 영역 (2단계의 안쪽 사각형).
-        previous: 이전 값 (점선 표시)."""
+        previous: 이전 값 (점선 표시). mode: rect | square(정사각형 강제) | point(한 점 클릭)."""
         super().__init__(None)
         self.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
         self.setAttribute(Qt.WA_TranslucentBackground)
@@ -51,6 +51,8 @@ class RegionSelector(QWidget):
         self._previous = previous
         self._start: QPoint | None = None
         self._end: QPoint | None = None
+        self._mode = mode
+        self._hover: QPoint | None = None
 
     def show_selector(self) -> None:
         self.show()
@@ -65,6 +67,12 @@ class RegionSelector(QWidget):
     def _selection(self) -> QRect | None:
         if self._start is None or self._end is None:
             return None
+        if self._mode == "square":  # 긴 변 기준 정사각형, 드래그 방향 유지
+            dx, dy = self._end.x() - self._start.x(), self._end.y() - self._start.y()
+            side = max(abs(dx), abs(dy))
+            x1 = self._start.x() if dx >= 0 else self._start.x() - side
+            y1 = self._start.y() if dy >= 0 else self._start.y() - side
+            return QRect(x1, y1, side, side)
         x1, x2 = sorted((self._start.x(), self._end.x()))
         y1, y2 = sorted((self._start.y(), self._end.y()))
         return QRect(x1, y1, x2 - x1, y2 - y1)
@@ -76,6 +84,11 @@ class RegionSelector(QWidget):
     def paintEvent(self, _event) -> None:
         p = QPainter(self)
         p.fillRect(self.rect(), QColor(0, 0, 0, 110))
+
+        if self._mode == "point":
+            self._paint_point(p)
+            self._paint_hint(p)
+            return
 
         sel = self._selection()
         if self._previous is not None and sel is None:
@@ -99,7 +112,30 @@ class RegionSelector(QWidget):
             p.drawRect(sel.adjusted(-1, -1, 0, 0))
             p.setPen(QColor(255, 230, 170))
             p.drawText(sel.bottomLeft() + QPoint(0, 18), f"{sel.width()} × {sel.height()}")
+            if self._mode == "square" and sel.width() >= 12:  # 12x12 격자 미리보기
+                p.setPen(QPen(QColor(255, 80, 80, 150), 1))
+                for i in range(1, 12):
+                    x = sel.x() + sel.width() * i / 12
+                    y = sel.y() + sel.height() * i / 12
+                    p.drawLine(int(x), sel.top(), int(x), sel.bottom())
+                    p.drawLine(sel.left(), int(y), sel.right(), int(y))
 
+        self._paint_hint(p)
+
+    def _paint_point(self, p: QPainter) -> None:
+        if self._previous is not None:
+            px, py = self._previous[0] - self._origin.x(), self._previous[1] - self._origin.y()
+            p.setPen(QPen(QColor(255, 200, 80, 220), 2))
+            p.drawEllipse(QPoint(px, py), 8, 8)
+        if self._hover is not None:
+            p.setPen(QPen(QColor(255, 60, 60), 1))
+            p.drawLine(0, self._hover.y(), self.width(), self._hover.y())
+            p.drawLine(self._hover.x(), 0, self._hover.x(), self.height())
+            p.setPen(QColor(255, 230, 170))
+            gx, gy = self._hover.x() + self._origin.x(), self._hover.y() + self._origin.y()
+            p.drawText(self._hover + QPoint(10, -10), f"X {gx}, Y {gy}")
+
+    def _paint_hint(self, p: QPainter) -> None:
         font = QFont(self.font())
         font.setPointSize(14)
         font.setBold(True)
@@ -114,6 +150,12 @@ class RegionSelector(QWidget):
 
     # ---- 입력 ----
     def mousePressEvent(self, e: QMouseEvent) -> None:
+        if e.button() == Qt.LeftButton and self._mode == "point":
+            pt = e.position().toPoint()
+            self.releaseKeyboard()
+            self.close()
+            self.selected.emit((pt.x() + self._origin.x(), pt.y() + self._origin.y()))
+            return
         if e.button() == Qt.LeftButton:
             self._start = self._end = e.position().toPoint()
             self.update()
@@ -121,6 +163,10 @@ class RegionSelector(QWidget):
             self._cancel()
 
     def mouseMoveEvent(self, e: QMouseEvent) -> None:
+        if self._mode == "point":
+            self._hover = e.position().toPoint()
+            self.update()
+            return
         if self._start is not None:
             self._end = e.position().toPoint()
             self.update()

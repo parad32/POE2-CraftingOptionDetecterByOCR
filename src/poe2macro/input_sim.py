@@ -16,6 +16,8 @@ KEYEVENTF_KEYUP = 0x0002
 KEYEVENTF_SCANCODE = 0x0008
 MOUSEEVENTF_LEFTDOWN = 0x0002
 MOUSEEVENTF_LEFTUP = 0x0004
+MOUSEEVENTF_RIGHTDOWN = 0x0008
+MOUSEEVENTF_RIGHTUP = 0x0010
 SCAN_LSHIFT = 0x2A
 
 ULONG_PTR = ctypes.c_size_t
@@ -79,6 +81,14 @@ class Win32Input:
         _send(_mouse(MOUSEEVENTF_LEFTDOWN))
         time.sleep(self.CLICK_HOLD_S)
         _send(_mouse(MOUSEEVENTF_LEFTUP))
+
+    def right_click(self) -> None:
+        _send(_mouse(MOUSEEVENTF_RIGHTDOWN))
+        time.sleep(self.CLICK_HOLD_S)
+        _send(_mouse(MOUSEEVENTF_RIGHTUP))
+
+    def move_to(self, x: int, y: int) -> None:
+        user32.SetCursorPos(int(x), int(y))
 
 
 def cursor_pos() -> tuple[int, int]:
