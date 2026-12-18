@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from poe2macro.mod_data import ClassMods, Family
@@ -88,3 +89,17 @@ def format_chance(p: float) -> str:
     pct = p * 100
     text = f"{pct:.2f}%" if pct >= 0.1 else f"{pct:.3f}%"
     return f"{text} (1/{1 / p:,.0f})"
+
+
+def expected_tries(p: float) -> float | None:
+    """원하는 결과가 나올 때까지 평균 시도 횟수 (기하분포 평균 = 1/p)."""
+    return 1 / p if p > 0 else None
+
+
+def tries_for(p: float, confidence: float = 0.9) -> int | None:
+    """confidence 확률로 그 안에 나오는 시도 횟수: 1 - (1-p)^n >= confidence 인 가장 작은 n."""
+    if p <= 0:
+        return None
+    if p >= 1:
+        return 1
+    return max(1, math.ceil(math.log(1 - confidence) / math.log(1 - p)))

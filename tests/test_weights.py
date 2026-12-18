@@ -64,3 +64,13 @@ def test_any_of_and_format():
     assert any_of(picked) == pytest.approx((1000 + 800) / 156605)
     assert format_chance(1000 / 156605) == "0.64% (1/157)"
     assert format_chance(0) == "0%"
+
+
+def test_expected_chaos_orbs():
+    from poe2macro.weights import expected_tries, tries_for
+    p = 1000 / 156605
+    assert expected_tries(p) == pytest.approx(156.605)
+    n = tries_for(p, 0.9)
+    assert 1 - (1 - p) ** n >= 0.9 > 1 - (1 - p) ** (n - 1)
+    assert expected_tries(0) is None and tries_for(0) is None
+    assert tries_for(1.0) == 1

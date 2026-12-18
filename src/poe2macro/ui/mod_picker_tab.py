@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
 from poe2macro.config import Config, RegexFavorite
 from poe2macro.mod_data import ClassMods, DataInfo, Family, ItemClass, ModDataError, load_class, load_index, tag_label
 from poe2macro.regex_builder import BuildResult, build, join_patterns, quote_for_search
-from poe2macro.weights import PickChance, any_of, chances, format_chance
+from poe2macro.weights import PickChance, any_of, chances, expected_tries, format_chance, tries_for
 from poe2macro.ui.collapsible import Section
 from poe2macro.ui.flow_layout import FlowLayout
 from poe2macro.ui.mod_tree import ModTree
@@ -240,6 +240,8 @@ class ModPickerTab(QWidget):
         self.chance_label.setToolTip(
             "장비의 모든 접두어·접미어 티어가 가중치만큼 들어 있는 주머니에서 옵션 1개를 뽑는다고 보고 계산합니다.\n"
             "아이템 레벨(필터의 최대값)보다 높은 티어와 분열된 옵션 계열은 주머니에서 뺍니다.\n"
+            "예상 카오스 오브 = 카오스 오브 1개당 옵션 1개를 새로 뽑는다고 볼 때의 평균 개수(1 ÷ 확률)와\n"
+            "90% 확률로 그 안에 나오는 개수입니다.\n"
             "가중치는 PoE2DB의 추정값이라 실제 게임 확률과 다를 수 있습니다.")
         bl.addWidget(self.chance_label)
 
@@ -506,16 +508,16 @@ class ModPickerTab(QWidget):
         self._update_preview()
 
     def _update_chances(self, bag, picked: list[PickChance]) -> None:
-        lines = [f"가중치 합  접두 {bag.prefix:,} + 접미 {bag.suffix:,} = {bag.total:,}"
-                 + (f"  (아이템 레벨 {bag.item_level} 기준)" if bag.item_level < 100 else "")]
-        fractured = self._fractured_key()
-        if fractured:
-            name = self._mods.family(fractured).template.replace("|", " / ")
-            lines.append(f"분열: {name}  −{bag.excluded:,}")
         live = [c for c in picked if not c.fractured]
-        if len(live) > 1:
-            lines.append(f"선택한 옵션 중 하나가 나올 확률  {format_chance(any_of(live))}")
-        self.chance_label.setText("\n".join(lines))
+        p = any_of(live)
+        if not live or p <= 0:
+            self.chance_label.setVisible(False)
+            return
+        label = "선택한 옵션 중 하나가 나올 확률" if len(live) > 1 else "선택한 옵션이 나올 확률"
+        self.chance_label.setText(f"{label}  {format_chance(p)}\n"
+                                  f"예상 카오스 오브  평균 약 {expected_tries(p):,.0f}개  ·  "
+                                  f"90% 확률로 {tries_for(p, 0.9):,}개 이내")
+        self.chance_label.setVisible(True)
 
     # ================================================================ 결과
     def _copy_text(self) -> str:
