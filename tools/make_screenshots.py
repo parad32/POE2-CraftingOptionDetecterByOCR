@@ -34,8 +34,8 @@ def save(widget, name: str) -> None:
     print("saved", name)
 
 
-def frame_diagram() -> None:
-    """'액자' 감지 영역 개념도 (게임 에셋이 아닌 직접 그린 그림)."""
+def line_diagram() -> None:
+    """테두리 선 감지 영역 개념도 (게임 에셋이 아닌 직접 그린 그림)."""
     w, h = 860, 360
     img = QImage(w, h, QImage.Format_ARGB32)
     img.fill(QColor("#0e0c0b"))
@@ -44,45 +44,42 @@ def frame_diagram() -> None:
     font = QFont("Malgun Gothic", 11)
     p.setFont(font)
 
-    def slot(x: int, lit: bool, title: str, note: str) -> None:
-        sw, sh = 150, 250
+    def slot(x: int, line_color: str, glow: bool, title: str, note: str) -> None:
+        sw, sh = 150, 230
         y = 60
-        p.fillRect(x, y, sw, sh, QColor("#0a0a1e"))
-        p.setPen(QPen(QColor("#4a3a28"), 4))
-        p.drawRect(QRectF(x + 2, y + 2, sw - 4, sh - 4))
-        if lit:
-            p.setPen(QPen(QColor("#f09628"), 4))
-            p.drawRect(QRectF(x + 7, y + 7, sw - 14, sh - 14))
-        p.fillRect(x + 50, y + 90, 50, 70, QColor("#a83c96") if lit else QColor("#5f5f5f"))
-        # 안쪽(노란 점선) / 바깥(빨간 실선)
-        p.setPen(QPen(QColor("#ffc850"), 2, Qt.DashLine))
-        p.drawRect(QRect(x + 14, y + 14, sw - 28, sh - 28))
-        p.setPen(QPen(QColor("#e62828"), 3))
-        p.drawRect(QRect(x - 4, y - 4, sw + 8, sh + 8))
+        p.fillRect(x, y, sw, sh, QColor("#0d1a0d"))
+        p.fillRect(x + 50, y + 80, 50, 70, QColor("#5f5f5f"))
+        if glow:
+            p.setPen(QPen(QColor(240, 150, 40, 110), 8))
+            p.drawLine(QPointF(x + 4, y + sh - 6), QPointF(x + sw - 4, y + sh - 6))
+        p.setPen(QPen(QColor(line_color), 3))
+        p.drawRect(QRectF(x + 1, y + 1, sw - 2, sh - 2))
+        # 감지 박스: 아래 테두리 선에 걸친 얇은 박스
+        p.setPen(QPen(QColor("#e62828"), 2))
+        p.setBrush(Qt.NoBrush)
+        p.drawRect(QRect(x - 6, y + sh - 12, sw + 12, 22))
         p.setPen(QColor("#e0cc86"))
         p.drawText(QRect(x - 30, 20, sw + 60, 24), Qt.AlignCenter, title)
         p.setPen(QColor("#8b8257"))
-        p.drawText(QRect(x - 40, y + sh + 12, sw + 80, 24), Qt.AlignCenter, note)
+        p.drawText(QRect(x - 60, y + sh + 18, sw + 120, 24), Qt.AlignCenter, note)
 
-    slot(60, False, "미점등 (옵션 없음)", "띠 안 발광 픽셀 0%")
-    slot(290, True, "점등 (옵션 일치)", "띠 안 발광 픽셀 6~12%")
+    slot(60, "#8a6a4a", False, "미점등 (깜빡이는 중)", "선 밝기 0.33 ~ 0.55")
+    slot(290, "#ffd8a0", True, "점등 (옵션 일치)", "선 밝기 0.87 (계속 유지)")
 
     lx = 500
-    p.setPen(QPen(QColor("#ffc850"), 2, Qt.DashLine))
-    p.drawLine(QPointF(lx, 90), QPointF(lx + 40, 90))
-    p.setPen(QPen(QColor("#e62828"), 3))
-    p.drawLine(QPointF(lx, 140), QPointF(lx + 40, 140))
+    p.setPen(QPen(QColor("#e62828"), 2))
+    p.drawRect(QRect(lx, 84, 40, 12))
     p.setPen(QColor("#cbbf9f"))
-    p.drawText(lx + 50, 96, "① 안쪽 사각형 (측정 제외)")
-    p.drawText(lx + 50, 146, "② 바깥 사각형")
+    p.drawText(lx + 50, 96, "감지 박스: 아래 테두리 선에 걸치게 한 번 드래그")
     p.setPen(QColor("#8b8257"))
-    for i, line in enumerate(["두 사각형 사이의 '액자' 띠만 측정합니다.",
-                              "아이템 그림·클릭 이펙트·마우스 커서는",
-                              "판정에 영향을 주지 않습니다."]):
-        p.drawText(lx, 200 + i * 24, line)
+    for i, line in enumerate(["박스 안에서 가장 밝은 선의 밝기로 판정합니다.",
+                              "화폐를 올려두면 테두리가 약 1.4초 주기로 깜빡이지만,",
+                              "실제 옵션이 일치했을 때보다 훨씬 어둡습니다.",
+                              "아이템 그림은 박스에 넣지 마세요."]):
+        p.drawText(lx, 150 + i * 26, line)
     p.end()
-    img.save(str(OUT / "frame_region.png"))
-    print("saved frame_region.png")
+    img.save(str(OUT / "line_region.png"))
+    print("saved line_region.png")
 
 
 def batch_diagram() -> None:
@@ -164,20 +161,18 @@ def batch_diagram() -> None:
     p.setPen(QPen(QColor("#c8a050"), 2))
     p.setBrush(QColor("#0a0a1e"))
     p.drawRect(QRectF(bx, by, 90, 140))
-    p.setPen(QPen(QColor("#ffc850"), 1, Qt.DashLine))
-    p.setBrush(Qt.NoBrush)
-    p.drawRect(QRectF(bx + 8, by + 8, 74, 124))
     p.setPen(QPen(QColor("#e62828"), 2))
-    p.drawRect(QRectF(bx - 4, by - 4, 98, 148))
+    p.setBrush(Qt.NoBrush)
+    p.drawRect(QRectF(bx - 4, by + 132, 98, 16))  # 감지 박스: 아래 테두리 선에 걸침
     bench_tab = tab_button(bx - 30, 40, "화폐 탭 위치")
     marker(bench_tab.x(), bench_tab.y(), "① 화폐 탭 위치", -40, -36)
     marker(bx + 45, by + 70, "② 화폐탭 제작대", 18, 40)
     p.setPen(QColor("#8b8257"))
-    p.drawText(QRect(bx - 75, by + 172, 240, 20), Qt.AlignCenter, "감지 영역 = 이 칸의 테두리")
+    p.drawText(QRect(bx - 75, by + 172, 240, 20), Qt.AlignCenter, "감지 영역 = 이 칸의 아래 테두리 선")
 
     # 소지품
     ix, iy, ics = 560, 140, 26
-    panel(ix - 10, iy - 10, 12 * ics + 20, 5 * ics + 20, "소지품")
+    panel(ix - 10, iy - 10, 12 * ics + 20, 5 * ics + 20, "인벤토리")
     cells(ix, iy, 12, 5, ics)
     orb = QPointF(ix + 9 * ics + ics / 2, iy + 3 * ics + ics / 2)
     grad = QLinearGradient(orb - QPointF(9, 9), orb + QPointF(9, 9))
@@ -187,11 +182,11 @@ def batch_diagram() -> None:
     p.setBrush(grad)
     p.drawEllipse(orb, 9, 9)
     marker(orb.x(), orb.y(), "③ 카오스 오브", -60, 18)
-    bag = QPointF(ix + 2 * ics + ics / 2, iy + 1 * ics + ics / 2)
+    bag = QPointF(ix + ics / 2, iy + ics / 2)
     p.setPen(QPen(QColor("#5ad06a"), 1, Qt.DashLine))
     p.setBrush(Qt.NoBrush)
-    p.drawRect(QRectF(ix + 2 * ics + 2, iy + ics + 2, ics - 4, ics - 4))
-    marker(bag.x(), bag.y(), "④ 인벤토리 첫 칸 (비워 두기)", 12, -34)
+    p.drawRect(QRectF(ix + 2, iy + 2, ics - 4, ics - 4))
+    marker(bag.x(), bag.y(), "④ 인벤토리 첫 칸 (비워 두기)", 24, -11)
 
     # 순서
     p.setFont(bold)
@@ -220,9 +215,9 @@ def main() -> None:
     from poe2macro.updater import Release
 
     cfg = Config(
-        region=Region(1200, 520, 120, 227), inner=Region(1212, 532, 96, 203),
+        region=Region(1200, 737, 120, 23), detect_mode="line",
         search_point=[710, 1195],
-        calibration=Calibration(unlit_ratio=0.0, lit_ratio=0.083),
+        calibration=Calibration(unlit_ratio=0.546, lit_ratio=0.867),
         favorites=[
             RegexFavorite("목걸이 · 정신력 +# · T2 이상", "여백작의|여후작의"),
             RegexFavorite("갑옷 · 생명력 최대치 +# · T1 이상", "생명력 T1 예시"),
@@ -238,8 +233,8 @@ def main() -> None:
     )
     w = MainWindow(cfg)
     w._preview_timer.stop()  # 화면을 읽지 않도록 미리보기 중지
-    w.metric_label.setText("발광 0.0000  밝기 0.15  →  미점등")
-    w.detect_box.set_summary("0.0000 / 임계 0.0415 → 미점등")
+    w.metric_label.setText("발광 0.4800  밝기 0.15  →  미점등")
+    w.detect_box.set_summary("0.4800 / 임계 0.7065 → 미점등")
     w.show()
     w.resize(max(500, w.minimumSizeHint().width()), w.minimumSizeHint().height())
     save(w, "tab_macro.png")
@@ -299,7 +294,7 @@ def main() -> None:
     save(disc, "disclaimer.png")
     disc.close()
 
-    frame_diagram()
+    line_diagram()
     batch_diagram()
     w.close()
     app.quit()

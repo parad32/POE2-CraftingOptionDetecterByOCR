@@ -290,7 +290,7 @@ class MainWindow(QMainWindow):
         run_row.addWidget(self.stop_btn, 1)
 
         usage = QLabel("① 게임 검색창에 정규식 입력\n"
-                       "② 영역 설정: 안쪽 → 바깥 2회 드래그로 테두리만 감싸기\n"
+                       "② 영역 설정: 제작대 칸 아래 테두리 선에 걸치게 드래그 → 미점등·점등 기준 측정\n"
                        "③ 화폐를 들고 아이템 위에 마우스 → 시작 키\n"
                        "④ 테두리가 빛나면 자동으로 멈춤")
         usage.setObjectName("Hint")
