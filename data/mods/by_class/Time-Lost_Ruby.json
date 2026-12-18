@@ -5,7 +5,7 @@
  "url": "https://poe2db.tw/kr/Time-Lost_Ruby#ModifiersCalc",
  "source": "https://poe2db.tw/kr/Modifiers",
  "license": "CC BY-NC-SA 3.0 (poe2db.tw)",
- "fetched_at": "2026-12-01T12:28:34.719Z",
+ "fetched_at": "2026-12-18T05:47:52.813Z",
  "prefix": [
   {
    "family": [
@@ -15,7 +15,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusThorns",
+     "id": "e3PPgXBJYG",
      "name": "보복하는",
      "level": 1,
      "family": [
@@ -47,7 +47,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusEmpoweredAttackDamage",
+     "id": "e3Lf0IGY8QKaKMLYiIup2cleWjIrcW",
      "name": "강화하는",
      "level": 1,
      "family": [
@@ -74,30 +74,30 @@
   },
   {
    "family": [
-    "IncisionChance"
+    "SpecificWeaponDamage"
    ],
-   "template": "반경 내 소형 패시브 스킬이 공격 명중 시 #%의 확률로 절개 적용도 부여",
+   "template": "반경 내 소형 패시브 스킬이 검 사용 시 피해 #% 증가도 부여",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusIncisionChance",
-     "name": "절개",
+     "id": "e3O+cXBJwxOqqJC5k=",
+     "name": "포악한",
      "level": 1,
      "family": [
-      "IncisionChance"
+      "SpecificWeaponDamage"
      ],
      "tags": [
-      "physical",
-      "ailment"
+      "damage",
+      "attack"
      ],
      "text": [
-      "반경 내 소형 패시브 스킬이 공격 명중 시 (3—5)%의 확률로 절개 적용도 부여"
+      "반경 내 소형 패시브 스킬이 검 사용 시 피해 (1—2)% 증가도 부여"
      ],
      "ranges": [
       [
        [
-        3,
-        5
+        1,
+        2
        ]
       ]
      ],
@@ -113,7 +113,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusAttackDamage",
+     "id": "e3KeQMF5seH6aFDZuZ",
      "name": "전투",
      "level": 1,
      "family": [
@@ -146,7 +146,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusMeleeDamage",
+     "id": "e3JfUUE50xOqqJC5k=",
      "name": "부딪히는",
      "level": 1,
      "family": [
@@ -179,7 +179,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusBannerArea",
+     "id": "e3KvEWGJ0HGrWNDQ==",
      "name": "재집결의",
      "level": 1,
      "family": [
@@ -203,46 +203,13 @@
   },
   {
    "family": [
-    "BleedChanceIncrease"
-   ],
-   "template": "반경 내 소형 패시브 스킬이 명중 시 #%의 확률로 출혈 유발도 부여",
-   "tiers": [
-    {
-     "tier": 1,
-     "id": "Data\\Mods/JewelRadiusBleedingChance",
-     "name": "출혈",
-     "level": 1,
-     "family": [
-      "BleedChanceIncrease"
-     ],
-     "tags": [
-      "physical",
-      "ailment"
-     ],
-     "text": [
-      "반경 내 소형 패시브 스킬이 명중 시 1%의 확률로 출혈 유발도 부여"
-     ],
-     "ranges": [
-      [
-       [
-        1,
-        1
-       ]
-      ]
-     ],
-     "weight": 1
-    }
-   ]
-  },
-  {
-   "family": [
     "IncreasedPhysicalDamageReductionRatingPercent"
    ],
    "template": "반경 내 소형 패시브 스킬이 방어도 #% 증가도 부여",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusArmour",
+     "id": "e3KeIVGY0H",
      "name": "장갑을 두른",
      "level": 1,
      "family": [
@@ -274,7 +241,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusMinionLife",
+     "id": "e3JfkWH5cbF66OCQ==",
      "name": "천운이 따르는",
      "level": 1,
      "family": [
@@ -307,7 +274,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusPlantDamage",
+     "id": "e3OPwZGIwxOqqJC5k=",
      "name": "웃자란",
      "level": 1,
      "family": [
@@ -339,7 +306,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusDamagevsArmourBrokenEnemies",
+     "id": "e3LPEVF58QLbSpHpGTroy1o+ulJr42RYPlGS1G",
      "name": "악용하는",
      "level": 1,
      "family": [
@@ -349,12 +316,12 @@
       "damage"
      ],
      "text": [
-      "반경 내 소형 패시브 스킬이 완전히 파괴된 방어구를 가진 적에게 주는 피해 (2—4)% 증가도 부여"
+      "반경 내 소형 패시브 스킬이 완전히 파괴된 방어구를 가진 적에게 주는 피해 (3—4)% 증가도 부여"
      ],
      "ranges": [
       [
        [
-        2,
+        3,
         4
        ]
       ]
@@ -371,7 +338,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusElementalDamage",
+     "id": "e3LfwdG50bL6aEKJ2RupmS",
      "name": "분광",
      "level": 1,
      "family": [
@@ -407,7 +374,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusPhysicalDamage",
+     "id": "e3OPgBBZEWOqusDZGdvJs=",
      "name": "날카로운",
      "level": 1,
      "family": [
@@ -440,7 +407,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusMaceDamage",
+     "id": "e3JfEbE7wUNqaPCQ==",
      "name": "두들기는",
      "level": 1,
      "family": [
@@ -473,7 +440,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusTotemLife",
+     "id": "e3PP8ME5U5MqGN",
      "name": "조각된",
      "level": 1,
      "family": [
@@ -505,7 +472,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusTotemDamage",
+     "id": "e3PP8ME5UxOqqJC5k=",
      "name": "주술사의",
      "level": 1,
      "family": [
@@ -537,7 +504,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusArmourBreak",
+     "id": "e3KeIVGY0HGbWNDZc=",
      "name": "산산조각의",
      "level": 1,
      "family": [
@@ -567,7 +534,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusFirePenetration",
+     "id": "e3LvkKE6gQNaKcHp2IspGZ",
      "name": "이글거리는",
      "level": 1,
      "family": [
@@ -601,7 +568,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusWarcryDamage",
+     "id": "EKFYoMH6aFDZuZ",
      "name": "고함",
      "level": 1,
      "family": [
@@ -633,7 +600,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusShapeshiftDamage",
+     "id": "gZBp0GM66OGLidtp+QtA==",
      "name": "야성적인",
      "level": 1,
      "family": [
@@ -665,7 +632,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusFireDamage",
+     "id": "e3LvkKE7wUNqaPCQ==",
      "name": "불을 뿜는",
      "level": 1,
      "family": [
@@ -699,7 +666,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusMaximumRage",
+     "id": "e3JfEAH5UANpWJC5k=",
      "name": "분노한",
      "level": 1,
      "family": [
@@ -729,7 +696,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusBlock",
+     "id": "e3KvwXFZM=",
      "name": "보호하는",
      "level": 1,
      "family": [
@@ -759,7 +726,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusMinionArea",
+     "id": "e3JfkWH5cbGrWNDQ==",
      "name": "동반",
      "level": 1,
      "family": [
@@ -791,7 +758,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusShieldDefences",
+     "id": "gRE5QRH6KOCZKfvo0=",
      "name": "방어하는",
      "level": 1,
      "family": [
@@ -799,13 +766,13 @@
      ],
      "tags": [],
      "text": [
-      "반경 내 주요 패시브 스킬이 장착한 방패로 얻는 방어도, 회피, 에너지 보호막 (8—15)% 증가도 부여"
+      "반경 내 주요 패시브 스킬이 장착한 방패로 얻는 방어도, 회피, 에너지 보호막 (9—14)% 증가도 부여"
      ],
      "ranges": [
       [
        [
-        8,
-        15
+        9,
+        14
        ]
       ]
      ],
@@ -821,7 +788,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusIgniteEffect",
+     "id": "e3IfcWH4wQHqGOCZ+I",
      "name": "불타는",
      "level": 1,
      "family": [
@@ -834,13 +801,13 @@
       "ailment"
      ],
      "text": [
-      "반경 내 주요 패시브 스킬이 점화 강도 (3—7)% 증가도 부여"
+      "반경 내 주요 패시브 스킬이 점화 강도 (4—6)% 증가도 부여"
      ],
      "ranges": [
       [
        [
-        3,
-        7
+        4,
+        6
        ]
       ]
      ],
@@ -856,7 +823,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusPresenceRadius",
+     "id": "e3OOIdBZ0bOKK6DZiVro0=",
      "name": "우상의",
      "level": 1,
      "family": [
@@ -888,7 +855,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusBleedingEffect",
+     "id": "e3KvwdE5wcNaCtCpqZuIo=",
      "name": "대량 출혈하는",
      "level": 1,
      "family": [
@@ -901,13 +868,47 @@
       "ailment"
      ],
      "text": [
-      "반경 내 주요 패시브 스킬이 플레이어가 유발하는 출혈의 강도 (3—7)% 증가도 부여"
+      "반경 내 주요 패시브 스킬이 플레이어가 유발하는 출혈의 강도 (4—6)% 증가도 부여"
      ],
      "ranges": [
       [
        [
-        3,
-        7
+        4,
+        6
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "CriticalAilmentEffect"
+   ],
+   "template": "반경 내 주요 패시브 스킬이 플레이어가 치명타 명중으로 유발하는 피해를 주는 상태 이상의 강도 #% 증가도 부여",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "e3K+IRApEWOqupBZCRvpCDlOKoJrMH",
+     "name": "앙심을 품은",
+     "level": 1,
+     "family": [
+      "CriticalAilmentEffect"
+     ],
+     "tags": [
+      "damage",
+      "critical",
+      "ailment"
+     ],
+     "text": [
+      "반경 내 주요 패시브 스킬이 플레이어가 치명타 명중으로 유발하는 피해를 주는 상태 이상의 강도 (6—9)% 증가도 부여"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        9
        ]
       ]
      ],
@@ -923,7 +924,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusAreaofEffect",
+     "id": "e3KeIdF5cTHqGOCZ+I",
      "name": "폭발하는",
      "level": 1,
      "family": [
@@ -949,11 +950,11 @@
    "family": [
     "JewelRadiusLargerRadius"
    ],
-   "template": "반경이 대형으로 업그레이드|local jewel effect base radius [#]",
+   "template": "반경이 대형으로 업그레이드|반경 내 소형 패시브 스킬 효과 #% 감소|local jewel effect base radius [#]",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusLargeSize",
+     "id": "e3JPEKEZ0mMr2N",
      "name": "우수한",
      "level": 1,
      "family": [
@@ -962,10 +963,17 @@
      "tags": [],
      "text": [
       "반경이 대형으로 업그레이드",
+      "반경 내 소형 패시브 스킬 효과 25% 감소",
       "local jewel effect base radius [300]"
      ],
      "ranges": [
       [],
+      [
+       [
+        25,
+        25
+       ]
+      ],
       [
        [
         300,
@@ -985,7 +993,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusMediumSize",
+     "id": "e3JfUcH40YCK6SCQ==",
      "name": "상급",
      "level": 1,
      "family": [
@@ -1019,7 +1027,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusSmallNodeEffect",
+     "id": "0ZGpQ7NKONKZqavp2D",
      "name": "잠재력",
      "level": 1,
      "family": [
@@ -1027,13 +1035,13 @@
      ],
      "tags": [],
      "text": [
-      "반경 내 소형 패시브 스킬 효과 (15—25)% 증가"
+      "반경 내 소형 패시브 스킬 효과 (16—24)% 증가"
      ],
      "ranges": [
       [
        [
-        15,
-        25
+        16,
+        24
        ]
       ]
      ],
@@ -1049,7 +1057,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusStunThreshold",
+     "id": "e3O+QNGKwdKaKbBJOQvw==",
      "name": "저항",
      "level": 1,
      "family": [
@@ -1079,7 +1087,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusBannerDuration",
+     "id": "e3KvEWGJ0HH7KaDYiVtJA=",
      "name": "의욕 고취",
      "level": 1,
      "family": [
@@ -1109,7 +1117,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusLifeLeech",
+     "id": "e3JPkeE7QQPqSA",
      "name": "격분",
      "level": 1,
      "family": [
@@ -1141,7 +1149,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusMinionPhysicalDamageReduction",
+     "id": "e3JfkWH5cbC6+RH5WfupKzsOmvJLUhToL9EzxcEQE=",
      "name": "확신",
      "level": 1,
      "family": [
@@ -1174,7 +1182,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusIgniteChance",
+     "id": "e3IfcWH4wQGK+JAp+Z",
      "name": "점화",
      "level": 1,
      "family": [
@@ -1208,7 +1216,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusTotemPlacementSpeed",
+     "id": "e3PP8ME5UlN6aLCZGZtYqkoeGrJw==",
      "name": "선대",
      "level": 1,
      "family": [
@@ -1240,7 +1248,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusWarcrySpeed",
+     "id": "EKFYoMCLeNCZg=",
      "name": "폐",
      "level": 1,
      "family": [
@@ -1272,7 +1280,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusNotableEffectNew",
+     "id": "e3Jv8MF5oZPoKOCpmfr7CSpg==",
      "name": "우월",
      "level": 1,
      "family": [
@@ -1280,13 +1288,51 @@
      ],
      "tags": [],
      "text": [
-      "반경 내 주요 패시브 스킬 효과 (15—25)% 증가"
+      "반경 내 주요 패시브 스킬 효과 (16—24)% 증가"
      ],
      "ranges": [
       [
        [
-        15,
-        25
+        16,
+        24
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "SurpassingChanceFissure"
+   ],
+   "template": "반경 내 주요 패시브 스킬이 #%의 초과 확률로 균열 #개 추가 생성도 부여",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "e3O+UKBpkGKK6GC7qVqI2Co+E=",
+     "name": "종말",
+     "level": 1,
+     "family": [
+      "SurpassingChanceFissure"
+     ],
+     "tags": [
+      "physical",
+      "elemental",
+      "fire"
+     ],
+     "text": [
+      "반경 내 주요 패시브 스킬이 (3—4)%의 초과 확률로 균열 1개 추가 생성도 부여"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        1
        ]
       ]
      ],
@@ -1302,7 +1348,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusRageonHit",
+     "id": "e3OvEfE5cbE66c",
      "name": "격노",
      "level": 1,
      "family": [
@@ -1334,7 +1380,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusStunBuildup",
+     "id": "e3O+QNGLoAMquMGYw=",
      "name": "기절",
      "level": 1,
      "family": [
@@ -1342,13 +1388,13 @@
      ],
      "tags": [],
      "text": [
-      "반경 내 주요 패시브 스킬이 기절 축적 (5—10)% 증가도 부여"
+      "반경 내 주요 패시브 스킬이 기절 축적 (6—9)% 증가도 부여"
      ],
      "ranges": [
       [
        [
-        5,
-        10
+        6,
+        9
        ]
       ]
      ],
@@ -1364,7 +1410,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusBannerValourGained",
+     "id": "e3KvEWGJ0HDaaEA4mOnJ+ev+Gq",
      "name": "기백",
      "level": 1,
      "family": [
@@ -1388,13 +1434,77 @@
   },
   {
    "family": [
+    "SanddiskTravelDistance"
+   ],
+   "template": "반경 내 주요 패시브 스킬이 모래 원반 이동 거리 #% 증가도 부여",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "EWEpwcKKy8Hp2KvpKzuPe6Ir4QTg==",
+     "name": "던지기",
+     "level": 1,
+     "family": [
+      "SanddiskTravelDistance"
+     ],
+     "tags": [
+      "physical"
+     ],
+     "text": [
+      "반경 내 주요 패시브 스킬이 모래 원반 이동 거리 (3—4)% 증가도 부여"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "SanddiskArea"
+   ],
+   "template": "반경 내 주요 패시브 스킬이 모래 원반의 효과 범위 #% 증가도 부여",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "EWEpwcKKypHpmd",
+     "name": "운동",
+     "level": 1,
+     "family": [
+      "SanddiskArea"
+     ],
+     "tags": [
+      "physical"
+     ],
+     "text": [
+      "반경 내 주요 패시브 스킬이 모래 원반의 효과 범위 (3—4)% 증가도 부여"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
     "Knockback"
    ],
    "template": "반경 내 주요 패시브 스킬이 밀어내기 거리 #% 증가도 부여",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusKnockback",
+     "id": "4XFZMXOqSD",
      "name": "밀치기",
      "level": 1,
      "family": [
@@ -1402,13 +1512,13 @@
      ],
      "tags": [],
      "text": [
-      "반경 내 주요 패시브 스킬이 밀어내기 거리 (3—7)% 증가도 부여"
+      "반경 내 주요 패시브 스킬이 밀어내기 거리 (4—6)% 증가도 부여"
      ],
      "ranges": [
       [
        [
-        3,
-        7
+        4,
+        6
        ]
       ]
      ],
@@ -1424,21 +1534,21 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusArmourBreakDuration",
-     "name": "호응하는",
+     "id": "e3KeIVGY0HGbWNDZe4royWpe2hLQ==",
+     "name": "호응",
      "level": 1,
      "family": [
       "ArmourBreakDuration"
      ],
      "tags": [],
      "text": [
-      "반경 내 주요 패시브 스킬이 방어구 파괴 지속시간 (5—10)% 증가도 부여"
+      "반경 내 주요 패시브 스킬이 방어구 파괴 지속시간 (6—9)% 증가도 부여"
      ],
      "ranges": [
       [
        [
-        5,
-        10
+        6,
+        9
        ]
       ]
      ],
@@ -1454,7 +1564,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusLifeRegeneration",
+     "id": "e3JPkeE6oQPKKGCY6dr5eYvw==",
      "name": "재생",
      "level": 1,
      "family": [
@@ -1486,7 +1596,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusIncreasedDuration",
+     "id": "e3If4bBJ0UKKKMKImOuoqevuo=",
      "name": "늘이기",
      "level": 1,
      "family": [
@@ -1516,7 +1626,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusLifeCost",
+     "id": "e3JPkeE7saKLM=",
      "name": "희생",
      "level": 1,
      "family": [
@@ -1548,7 +1658,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusRagewhenHit",
+     "id": "e3OvEfE48dPqmgBYg=",
      "name": "응보",
      "level": 1,
      "family": [
@@ -1578,7 +1688,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusMaceStun",
+     "id": "e3JfEbE6sBLqk=",
      "name": "두드림",
      "level": 1,
      "family": [
@@ -1588,12 +1698,12 @@
       "attack"
      ],
      "text": [
-      "반경 내 주요 패시브 스킬이 철퇴의 기절 축적 (6—12)% 증가도 부여"
+      "반경 내 주요 패시브 스킬이 철퇴의 기절 축적 (8—12)% 증가도 부여"
      ],
      "ranges": [
       [
        [
-        6,
+        8,
         12
        ]
       ]
@@ -1610,7 +1720,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusBleedingDuration",
+     "id": "e3KvwdE5wcNaCsGY6dr5eYvw==",
      "name": "혈우병",
      "level": 1,
      "family": [
@@ -1622,13 +1732,46 @@
       "ailment"
      ],
      "text": [
-      "반경 내 주요 패시브 스킬이 출혈 지속시간 (3—7)% 증가도 부여"
+      "반경 내 주요 패시브 스킬이 출혈 지속시간 (4—6)% 증가도 부여"
      ],
      "ranges": [
       [
        [
-        3,
-        7
+        4,
+        6
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "CriticalStrikeMultiplier"
+   ],
+   "template": "반경 내 주요 패시브 스킬이 치명타 피해 보너스 #% 증가도 부여",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "e3K+IRApEWOqusDZGdvJs=",
+     "name": "잠재력",
+     "level": 1,
+     "family": [
+      "CriticalStrikeMultiplier"
+     ],
+     "tags": [
+      "damage",
+      "critical"
+     ],
+     "text": [
+      "반경 내 주요 패시브 스킬이 치명타 피해 보너스 (6—9)% 증가도 부여"
+     ],
+     "ranges": [
+      [
+       [
+        6,
+        9
        ]
       ]
      ],
@@ -1644,7 +1787,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/JewelRadiusWarcryCooldown",
+     "id": "EKFYoMGKiHAJiTrJA=",
      "name": "재집결",
      "level": 1,
      "family": [
@@ -1652,45 +1795,13 @@
      ],
      "tags": [],
      "text": [
-      "반경 내 주요 패시브 스킬이 함성 재사용 대기시간 회복 속도 (3—7)% 증가도 부여"
+      "반경 내 주요 패시브 스킬이 함성 재사용 대기시간 회복 속도 (4—6)% 증가도 부여"
      ],
      "ranges": [
       [
        [
-        3,
-        7
-       ]
-      ]
-     ],
-     "weight": 1
-    }
-   ]
-  },
-  {
-   "family": [
-    "SpecificWeaponSpeed"
-   ],
-   "template": "반경 내 주요 패시브 스킬이 형태 변환 상태일 때 스킬 속도 #% 증가도 부여",
-   "tiers": [
-    {
-     "tier": 1,
-     "id": "Data\\Mods/JewelRadiusShapeshiftSpeed",
-     "name": "황야",
-     "level": 1,
-     "family": [
-      "SpecificWeaponSpeed"
-     ],
-     "tags": [
-      "speed"
-     ],
-     "text": [
-      "반경 내 주요 패시브 스킬이 형태 변환 상태일 때 스킬 속도 (1—2)% 증가도 부여"
-     ],
-     "ranges": [
-      [
-       [
-        1,
-        2
+        4,
+        6
        ]
       ]
      ],

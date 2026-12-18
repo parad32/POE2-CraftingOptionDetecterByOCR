@@ -47,7 +47,7 @@ ITEM_CLASSES: list[tuple[str, str, str]] = [
     ("양손 무기", "부적", "Talismans"),
     ("장신구", "목걸이", "Amulets"),
     ("장신구", "반지", "Rings"),
-    ("허리띠", "허리띠", "Belts"),
+    ("장신구", "허리띠", "Belts"),
     ("장갑", "장갑(str)", "Gloves_str"),
     ("장갑", "장갑(dex)", "Gloves_dex"),
     ("장갑", "장갑(int)", "Gloves_int"),
@@ -74,10 +74,10 @@ ITEM_CLASSES: list[tuple[str, str, str]] = [
     ("투구", "투구(str_int)", "Helmets_str_int"),
     ("투구", "투구(dex_int)", "Helmets_dex_int"),
     ("보조 장비", "화살통", "Quivers"),
-    ("보조 장비", "방패(str)", "Shields_str"),
-    ("보조 장비", "방패(str_dex)", "Shields_str_dex"),
-    ("보조 장비", "방패(str_int)", "Shields_str_int"),
+    ("보조 장비", "거대 방패", "Tower_Shields"),
+    ("보조 장비", "타지", "Targes"),
     ("보조 장비", "버클러", "Bucklers"),
+    ("보조 장비", "문양 방패", "Crest_Shields"),
     ("보조 장비", "집중구", "Foci"),
     ("주얼", "루비", "Ruby"),
     ("주얼", "에메랄드", "Emerald"),
@@ -120,7 +120,11 @@ def html_to_lines(fragment: str) -> list[str]:
 
 
 def mod_id_from_hover(hover: str) -> str:
-    # "?s=Data%5CMods%2FIncreasedLife13" -> "IncreasedLife13"
+    """옵션 고유 ID. 같은 옵션은 장비 종류가 달라도 같은 값이 나온다.
+
+    - 예전 형식: "?s=Data%5CMods%2FIncreasedLife13" -> "IncreasedLife13"
+    - 2026-12 형식: "https://cdn.poe2db.tw/cache2/kr/Poe_Data_Mods_hover/<해시>" -> "<해시>"
+    """
     value = urllib.parse.unquote(hover or "").removeprefix("?s=")
     return value.split("\\")[-1].split("/")[-1]
 

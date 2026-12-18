@@ -121,6 +121,9 @@ class ModPickerTab(QWidget):
         except ModDataError as exc:
             log.warning("옵션 데이터 없음: %s", exc)
             return
+        # 시즌 갱신으로 없어진 장비 종류(예: 예전 방패 str/str_dex/str_int)의 선택은 정리
+        slugs = {c.slug for c in self._classes}
+        config.db_picks[:] = [p for p in config.db_picks if p.get("slug") in slugs]
         self.stack.addWidget(self._build_main())
         self.stack.setCurrentIndex(1)
         self._select_class(config.db_slug if any(c.slug == config.db_slug for c in self._classes)

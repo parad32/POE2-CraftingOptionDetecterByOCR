@@ -33,7 +33,7 @@ def test_every_class_loads_fast():
 def test_body_armour_life_family():
     mods = load_class("Body_Armours_str")
     life = next(f for f in mods.prefix if f.template == "생명력 최대치 +#")
-    assert life.tiers[0].ranges == (((200.0, 214.0),),)
+    assert life.tiers[0].ranges == (((225.0, 250.0),),)  # 2026-12 시즌: 200~214 → 225~250
     assert life.top_level == 80
     assert "life" in life.tags
     assert "life" in mods.tags()

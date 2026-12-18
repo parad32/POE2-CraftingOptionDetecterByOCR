@@ -1,11 +1,11 @@
 {
  "group": "보조 장비",
- "name": "방패(str_int)",
- "slug": "Shields_str_int",
- "url": "https://poe2db.tw/kr/Shields_str_int#ModifiersCalc",
+ "name": "타지",
+ "slug": "Targes",
+ "url": "https://poe2db.tw/kr/Targes#ModifiersCalc",
  "source": "https://poe2db.tw/kr/Modifiers",
  "license": "CC BY-NC-SA 3.0 (poe2db.tw)",
- "fetched_at": "2026-12-01T12:28:34.719Z",
+ "fetched_at": "2026-12-18T05:47:52.813Z",
  "prefix": [
   {
    "family": [
@@ -15,7 +15,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/AttackerTakesDamage7",
+     "id": "qeaChCCmsuOvDeM8F5UUPKLf",
      "name": "삐죽삐죽한",
      "level": 74,
      "family": [
@@ -40,11 +40,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/AttackerTakesDamage6",
+     "id": "qeaChCCmsuOvDeM8F5UUPKLe",
      "name": "칼날의",
      "level": 63,
      "family": [
@@ -69,11 +69,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/AttackerTakesDamage5",
+     "id": "2e2cbb1416f3c4e0fd95a0d72809023527089a7b04e7f29df876f8c7a666a6fe",
      "name": "가시 난",
      "level": 48,
      "family": [
@@ -98,11 +98,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/AttackerTakesDamage4",
+     "id": "0832ba88f7ec6990cafea6f2993a2dc88bb196acd09aba601dad80f8d7d29173",
      "name": "뾰족한",
      "level": 38,
      "family": [
@@ -127,11 +127,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/AttackerTakesDamage3",
+     "id": "qeaChCCmsuOvDeM8F5UUPKLb",
      "name": "가시 돋친",
      "level": 19,
      "family": [
@@ -156,11 +156,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/AttackerTakesDamage2",
+     "id": "qeaChCCmsuOvDeM8F5UUPKLa",
      "name": "가시투성이",
      "level": 10,
      "family": [
@@ -185,11 +185,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/AttackerTakesDamage1",
+     "id": "e0cdcae446db6215393ddd0596ee5681889b676a17ddb67f9b2b9cdb6e6429dc",
      "name": "가시 있는",
      "level": 1,
      "family": [
@@ -214,7 +214,7 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     }
    ]
   },
@@ -226,7 +226,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalBlockChance3",
+     "id": "cbbe1b08887d5ac108eb718c7128569bd5ef37d2dab54c2ddf300568314afaff",
      "name": "견고한",
      "level": 65,
      "family": [
@@ -244,11 +244,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalBlockChance2",
+     "id": "24d9d5292dac55bd3d88ab1b8af1df68e363def8162bfbdc6d6c00ce8d27b9df",
      "name": "가차없는",
      "level": 33,
      "family": [
@@ -266,11 +266,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalBlockChance1",
+     "id": "81f44e3e051ef1ef8182ea56349774af90f05816c279a2c108edf661ed80706d",
      "name": "요지부동의",
      "level": 1,
      "family": [
@@ -288,7 +288,7 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     }
    ]
   },
@@ -296,23 +296,23 @@
    "family": [
     "BaseLocalDefences"
    ],
-   "template": "방어도 +#|에너지 보호막 최대치 +#",
+   "template": "방어도 +#|회피 +#",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalBaseArmourAndEnergyShield7",
-     "name": "성인의",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNrSSng8O2Bf8NBLkbP4KeDY+VtJClsPCnLbdE",
+     "name": "적응하는",
      "level": 65,
      "family": [
       "BaseLocalDefences"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
       "방어도 +(128—149)",
-      "에너지 보호막 최대치 +(37—42)"
+      "회피 +(120—141)"
      ],
      "ranges": [
       [
@@ -323,28 +323,28 @@
       ],
       [
        [
-        37,
-        42
+        120,
+        141
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalBaseArmourAndEnergyShield6",
-     "name": "신성한",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNrSSng8O2Bf8NBLkbP4KeDY+VtJClsPCnLbdFdA==",
+     "name": "탄력적인",
      "level": 60,
      "family": [
       "BaseLocalDefences"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
       "방어도 +(103—127)",
-      "에너지 보호막 최대치 +(30—36)"
+      "회피 +(95—119)"
      ],
      "ranges": [
       [
@@ -355,28 +355,28 @@
       ],
       [
        [
-        30,
-        36
+        95,
+        119
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalBaseArmourAndEnergyShield5",
-     "name": "시복받은",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNrSSng8O2Bf8NBLkbP4KeDY+VtJClsPCnLbdG",
+     "name": "튼튼한",
      "level": 54,
      "family": [
       "BaseLocalDefences"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
       "방어도 +(86—102)",
-      "에너지 보호막 최대치 +(26—29)"
+      "회피 +(79—94)"
      ],
      "ranges": [
       [
@@ -387,28 +387,28 @@
       ],
       [
        [
-        26,
-        29
+        79,
+        94
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LocalBaseArmourAndEnergyShield4",
-     "name": "거룩한",
+     "id": "66b3e8fc40203212b42f1c3433738b3b6eef38e1bafc35fbd0d4bb573d26cc2e",
+     "name": "질긴",
      "level": 46,
      "family": [
       "BaseLocalDefences"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
       "방어도 +(72—85)",
-      "에너지 보호막 최대치 +(22—25)"
+      "회피 +(65—78)"
      ],
      "ranges": [
       [
@@ -419,28 +419,28 @@
       ],
       [
        [
-        22,
-        25
+        65,
+        78
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LocalBaseArmourAndEnergyShield3",
-     "name": "축성된",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNrSSng8O2Bf8NBLkbP4KeDY+VtJClsPCnLbdA",
+     "name": "유연한",
      "level": 33,
      "family": [
       "BaseLocalDefences"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
       "방어도 +(47—71)",
-      "에너지 보호막 최대치 +(16—21)"
+      "회피 +(42—64)"
      ],
      "ranges": [
       [
@@ -451,28 +451,28 @@
       ],
       [
        [
-        16,
-        21
+        42,
+        64
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LocalBaseArmourAndEnergyShield2_",
-     "name": "기름 부은",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNrSSng8O2Bf8NBLkbP4KeDY+VtJClsPCnLbdB",
+     "name": "유순한",
      "level": 16,
      "family": [
       "BaseLocalDefences"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
       "방어도 +(17—46)",
-      "에너지 보호막 최대치 +(9—15)"
+      "회피 +(11—41)"
      ],
      "ranges": [
       [
@@ -483,28 +483,28 @@
       ],
       [
        [
-        9,
-        15
+        11,
+        41
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/LocalBaseArmourAndEnergyShield1",
-     "name": "축복받은",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNrSSng8O2Bf8NBLkbP4KeDY+VtJClsPCnLbdC",
+     "name": "나긋한",
      "level": 1,
      "family": [
       "BaseLocalDefences"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
       "방어도 +(9—16)",
-      "에너지 보호막 최대치 +(5—8)"
+      "회피 +(6—10)"
      ],
      "ranges": [
       [
@@ -515,12 +515,12 @@
       ],
       [
        [
-        5,
-        8
+        6,
+        10
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     }
    ]
   },
@@ -528,22 +528,22 @@
    "family": [
     "DefencesPercent"
    ],
-   "template": "방어도 및 에너지 보호막 #% 증가",
+   "template": "방어도 및 회피 #% 증가",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalIncreasedArmourAndEnergyShield8",
-     "name": "널리 퍼진",
+     "id": "7e219333e738c4a9925a1368758b86b63232f0b4c8c3e49b697ac81423fa34e4",
+     "name": "승리자의",
      "level": 75,
      "family": [
       "DefencesPercent"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
-      "방어도 및 에너지 보호막 (101—110)% 증가"
+      "방어도 및 회피 (101—110)% 증가"
      ],
      "ranges": [
       [
@@ -553,22 +553,22 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalIncreasedArmourAndEnergyShield7",
-     "name": "격려된",
+     "id": "UcN4oYNLKaLZKYnoiWou2hLec=",
+     "name": "전설의",
      "level": 65,
      "family": [
       "DefencesPercent"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
-      "방어도 및 에너지 보호막 (92—100)% 증가"
+      "방어도 및 회피 (92—100)% 증가"
      ],
      "ranges": [
       [
@@ -578,22 +578,22 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalIncreasedArmourAndEnergyShield6",
-     "name": "보간된",
+     "id": "UcN4oYNLKaLZKYnoiWou2hLeY=",
+     "name": "영웅의",
      "level": 60,
      "family": [
       "DefencesPercent"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
-      "방어도 및 에너지 보호막 (80—91)% 증가"
+      "방어도 및 회피 (80—91)% 증가"
      ],
      "ranges": [
       [
@@ -603,22 +603,22 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LocalIncreasedArmourAndEnergyShield5",
-     "name": "심어진",
+     "id": "UcN4oYNLKaLZKYnoiWou2hLeU=",
+     "name": "듀얼리스트의",
      "level": 54,
      "family": [
       "DefencesPercent"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
-      "방어도 및 에너지 보호막 (68—79)% 증가"
+      "방어도 및 회피 (68—79)% 증가"
      ],
      "ranges": [
       [
@@ -628,22 +628,22 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LocalIncreasedArmourAndEnergyShield4",
-     "name": "주입된",
+     "id": "UcN4oYNLKaLZKYnoiWou2hLeQ=",
+     "name": "검투사의",
      "level": 46,
      "family": [
       "DefencesPercent"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
-      "방어도 및 에너지 보호막 (56—67)% 증가"
+      "방어도 및 회피 (56—67)% 증가"
      ],
      "ranges": [
       [
@@ -653,22 +653,22 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LocalIncreasedArmourAndEnergyShield3",
-     "name": "침투된",
+     "id": "UcN4oYNLKaLZKYnoiWou2hLeM=",
+     "name": "검사의",
      "level": 33,
      "family": [
       "DefencesPercent"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
-      "방어도 및 에너지 보호막 (43—55)% 증가"
+      "방어도 및 회피 (43—55)% 증가"
      ],
      "ranges": [
       [
@@ -678,22 +678,22 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/LocalIncreasedArmourAndEnergyShield2",
-     "name": "물든",
+     "id": "UcN4oYNLKaLZKYnoiWou2hLeI=",
+     "name": "싸움꾼의",
      "level": 16,
      "family": [
       "DefencesPercent"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
-      "방어도 및 에너지 보호막 (27—42)% 증가"
+      "방어도 및 회피 (27—42)% 증가"
      ],
      "ranges": [
       [
@@ -703,22 +703,22 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/LocalIncreasedArmourAndEnergyShield1",
-     "name": "스며든",
+     "id": "UcN4oYNLKaLZKYnoiWou2hLeE=",
+     "name": "난동꾼의",
      "level": 2,
      "family": [
       "DefencesPercent"
      ],
      "tags": [
       "armour",
-      "energy_shield"
+      "evasion"
      ],
      "text": [
-      "방어도 및 에너지 보호막 (15—26)% 증가"
+      "방어도 및 회피 (15—26)% 증가"
      ],
      "ranges": [
       [
@@ -728,7 +728,7 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     }
    ]
   },
@@ -736,19 +736,19 @@
    "family": [
     "DefencesPercentAndStunThreshold"
    ],
-   "template": "방어도 및 에너지 보호막 #% 증가|기절 한계치 +#",
+   "template": "방어도 및 회피 #% 증가|기절 한계치 +#",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalArmourAndEnergyShieldAndStunThreshold6",
-     "name": "파수꾼의",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNrje5ife2Kf4cM44UKK6HAr2Sv62DpOqaK6IWWI7nHCwD",
+     "name": "전쟁군주의",
      "level": 74,
      "family": [
       "DefencesPercentAndStunThreshold"
      ],
      "tags": [],
      "text": [
-      "방어도 및 에너지 보호막 (39—42)% 증가",
+      "방어도 및 회피 (39—42)% 증가",
       "기절 한계치 +(95—136)"
      ],
      "ranges": [
@@ -765,19 +765,19 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalArmourAndEnergyShieldAndStunThreshold5",
-     "name": "간수의",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNrje5ife2Kf4cM44UKK6HAr2Sv62DpOqaK6IWWI7nHCwA",
+     "name": "장군의",
      "level": 63,
      "family": [
       "DefencesPercentAndStunThreshold"
      ],
      "tags": [],
      "text": [
-      "방어도 및 에너지 보호막 (33—38)% 증가",
+      "방어도 및 회피 (33—38)% 증가",
       "기절 한계치 +(64—94)"
      ],
      "ranges": [
@@ -794,19 +794,19 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalArmourAndEnergyShieldAndStunThreshold4",
-     "name": "가디언의",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNrje5ife2Kf4cM44UKK6HAr2Sv62DpOqaK6IWWI7nHCwB",
+     "name": "원수의",
      "level": 48,
      "family": [
       "DefencesPercentAndStunThreshold"
      ],
      "tags": [],
      "text": [
-      "방어도 및 에너지 보호막 (27—32)% 증가",
+      "방어도 및 회피 (27—32)% 증가",
       "기절 한계치 +(41—63)"
      ],
      "ranges": [
@@ -823,19 +823,19 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LocalArmourAndEnergyShieldAndStunThreshold3",
-     "name": "보관자의",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNrje5ife2Kf4cM44UKK6HAr2Sv62DpOqaK6IWWI7nHCwG",
+     "name": "거물의",
      "level": 38,
      "family": [
       "DefencesPercentAndStunThreshold"
      ],
      "tags": [],
      "text": [
-      "방어도 및 에너지 보호막 (21—26)% 증가",
+      "방어도 및 회피 (21—26)% 증가",
       "기절 한계치 +(25—40)"
      ],
      "ranges": [
@@ -852,19 +852,19 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LocalArmourAndEnergyShieldAndStunThreshold2",
-     "name": "보호자의",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNrje5ife2Kf4cM44UKK6HAr2Sv62DpOqaK6IWWI7nHCwH",
+     "name": "지휘관의",
      "level": 19,
      "family": [
       "DefencesPercentAndStunThreshold"
      ],
      "tags": [],
      "text": [
-      "방어도 및 에너지 보호막 (14—20)% 증가",
+      "방어도 및 회피 (14—20)% 증가",
       "기절 한계치 +(14—24)"
      ],
      "ranges": [
@@ -881,19 +881,19 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LocalArmourAndEnergyShieldAndStunThreshold1",
-     "name": "방어자의",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNrje5ife2Kf4cM44UKK6HAr2Sv62DpOqaK6IWWI7nHCwE",
+     "name": "대장의",
      "level": 10,
      "family": [
       "DefencesPercentAndStunThreshold"
      ],
      "tags": [],
      "text": [
-      "방어도 및 에너지 보호막 (6—13)% 증가",
+      "방어도 및 회피 (6—13)% 증가",
       "기절 한계치 +(8—13)"
      ],
      "ranges": [
@@ -910,7 +910,7 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     }
    ]
   },
@@ -922,7 +922,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/IncreasedLife11",
+     "id": "472797e0bd63d200bbecb1117ec2f9da308ad92bed6cbd9ee2717a7f31b7847d",
      "name": "정력적인",
      "level": 70,
      "family": [
@@ -932,21 +932,21 @@
       "life"
      ],
      "text": [
-      "생명력 최대치 +(175—189)"
+      "생명력 최대치 +(180—199)"
      ],
      "ranges": [
       [
        [
-        175,
-        189
+        180,
+        199
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "https://cdn.poe2db.tw/cache2/kr/Poe_Data_Mods_hover/4d8f7daeaf018c513514a0822309a3a756bc0fd8dff002ba75eb60cb27e1c3be",
+     "id": "32605de77e068e111638f8ec0ccc2e099b5307939e3190f31042cf70e8a87940",
      "name": "다산의",
      "level": 65,
      "family": [
@@ -956,21 +956,21 @@
       "life"
      ],
      "text": [
-      "생명력 최대치 +(150—174)"
+      "생명력 최대치 +(160—179)"
      ],
      "ranges": [
       [
        [
-        150,
-        174
+        160,
+        179
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/IncreasedLife9",
+     "id": "3d2fade935bec923874b3e52a18b432ed929172c4153cb1793e24cc1dc73488c",
      "name": "늠름한",
      "level": 60,
      "family": [
@@ -980,23 +980,47 @@
       "life"
      ],
      "text": [
-      "생명력 최대치 +(120—149)"
+      "생명력 최대치 +(140—159)"
+     ],
+     "ranges": [
+      [
+       [
+        140,
+        159
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 4,
+     "id": "7366c94c579d2ced5d4801f3654f86a37f4af8aa49d62bc45961d8c58cc1901a",
+     "name": "강건한",
+     "level": 54,
+     "family": [
+      "IncreasedLife"
+     ],
+     "tags": [
+      "life"
+     ],
+     "text": [
+      "생명력 최대치 +(120—139)"
      ],
      "ranges": [
       [
        [
         120,
-        149
+        139
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
-     "tier": 4,
-     "id": "Data\\Mods/IncreasedLife8",
-     "name": "강건한",
-     "level": 54,
+     "tier": 5,
+     "id": "e9c06477db787cf77e246d010013ba8cb0b6810cccbf0f920b5597cf467fd7e5",
+     "name": "퉁퉁한",
+     "level": 46,
      "family": [
       "IncreasedLife"
      ],
@@ -1014,35 +1038,11 @@
        ]
       ]
      ],
-     "weight": 1000
-    },
-    {
-     "tier": 5,
-     "id": "Data\\Mods/IncreasedLife7",
-     "name": "퉁퉁한",
-     "level": 46,
-     "family": [
-      "IncreasedLife"
-     ],
-     "tags": [
-      "life"
-     ],
-     "text": [
-      "생명력 최대치 +(85—99)"
-     ],
-     "ranges": [
-      [
-       [
-        85,
-        99
-       ]
-      ]
-     ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/IncreasedLife6",
+     "id": "2fc324c6a3997321deb3e7065af38483dde2cbc984698f274251ff1bc610cb8f",
      "name": "왕성함",
      "level": 38,
      "family": [
@@ -1052,21 +1052,21 @@
       "life"
      ],
      "text": [
-      "생명력 최대치 +(70—84)"
+      "생명력 최대치 +(80—99)"
      ],
      "ranges": [
       [
        [
-        70,
-        84
+        80,
+        99
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/IncreasedLife5",
+     "id": "c3b77a5dda2b74d300e9309d6a4bc79178b8c52a61bbb05b495ad09ade6e09e0",
      "name": "완강한",
      "level": 33,
      "family": [
@@ -1076,21 +1076,21 @@
       "life"
      ],
      "text": [
-      "생명력 최대치 +(60—69)"
+      "생명력 최대치 +(60—79)"
      ],
      "ranges": [
       [
        [
         60,
-        69
+        79
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/IncreasedLife4",
+     "id": "1c6f32c5cf798210c1a1443650328e83cd96b98622f0b4b7aa770eacdc7bb121",
      "name": "건장한",
      "level": 24,
      "family": [
@@ -1110,11 +1110,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 9,
-     "id": "Data\\Mods/IncreasedLife3",
+     "id": "7caf49f48793ab9fb091dfe3680a8e7cc1982c58341e9539ba1481dda03e92ea",
      "name": "혈액 과다의",
      "level": 16,
      "family": [
@@ -1134,11 +1134,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 10,
-     "id": "Data\\Mods/IncreasedLife2",
+     "id": "6e498a46be2c2eaf7156569780741022e6b9c5da44b63d4c795f64d85530b368",
      "name": "건강한",
      "level": 6,
      "family": [
@@ -1158,11 +1158,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 11,
-     "id": "Data\\Mods/IncreasedLife1",
+     "id": "46195c1a3e455ef10a774a6bbef0509ef5b81fd119b6d0bf2bc928381dd6d0d4",
      "name": "정정한",
      "level": 1,
      "family": [
@@ -1182,7 +1182,40 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreasedChaosDamage"
+   ],
+   "template": "카오스 피해 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "Q=",
+     "name": "흐릿한",
+     "level": 33,
+     "family": [
+      "IncreasedChaosDamage"
+     ],
+     "tags": [
+      "damage",
+      "chaos"
+     ],
+     "text": [
+      "카오스 피해 (18—22)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        18,
+        22
+       ]
+      ]
+     ],
+     "weight": 1
     }
    ]
   }
@@ -1196,7 +1229,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/StunThreshold10",
+     "id": "qOm1hzexleqrBPRJRg==",
      "name": "흑요석 피부",
      "level": 72,
      "family": [
@@ -1214,11 +1247,11 @@
        ]
       ]
      ],
-     "weight": 800
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/StunThreshold9",
+     "id": "qOm1hzexleqrBPRB",
      "name": "강옥 가죽",
      "level": 63,
      "family": [
@@ -1236,11 +1269,11 @@
        ]
       ]
      ],
-     "weight": 800
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/StunThreshold8",
+     "id": "qOm1hzexleqrBPRA",
      "name": "아다만타이트 가죽",
      "level": 54,
      "family": [
@@ -1258,11 +1291,11 @@
        ]
       ]
      ],
-     "weight": 800
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/StunThreshold7",
+     "id": "de8fc23b453f11aa2a88b4cabfdb46264148fa949ef100a502b68856cb89b302",
      "name": "백금 피부",
      "level": 45,
      "family": [
@@ -1280,11 +1313,11 @@
        ]
       ]
      ],
-     "weight": 800
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/StunThreshold6",
+     "id": "60e27012c9707e1cf54de0db5eaf2a2ddc7b7297ef41b104876bd154a5bc7e0f",
      "name": "화강암 피부",
      "level": 36,
      "family": [
@@ -1302,11 +1335,11 @@
        ]
       ]
      ],
-     "weight": 800
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/StunThreshold5",
+     "id": "qOm1hzexleqrBPRN",
      "name": "강철 가죽",
      "level": 29,
      "family": [
@@ -1324,11 +1357,11 @@
        ]
       ]
      ],
-     "weight": 800
+     "weight": 1
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/StunThreshold4",
+     "id": "qOm1hzexleqrBPRM",
      "name": "쇠 가죽",
      "level": 22,
      "family": [
@@ -1346,11 +1379,11 @@
        ]
       ]
      ],
-     "weight": 800
+     "weight": 1
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/StunThreshold3",
+     "id": "qOm1hzexleqrBPRL",
      "name": "돌 가죽",
      "level": 15,
      "family": [
@@ -1368,11 +1401,11 @@
        ]
       ]
      ],
-     "weight": 800
+     "weight": 1
     },
     {
      "tier": 9,
-     "id": "Data\\Mods/StunThreshold2",
+     "id": "qOm1hzexleqrBPRK",
      "name": "보강 피부",
      "level": 8,
      "family": [
@@ -1390,11 +1423,11 @@
        ]
       ]
      ],
-     "weight": 800
+     "weight": 1
     },
     {
      "tier": 10,
-     "id": "Data\\Mods/StunThreshold1",
+     "id": "qOm1hzexleqrBPRJ",
      "name": "두꺼운 가죽",
      "level": 1,
      "family": [
@@ -1412,7 +1445,7 @@
        ]
       ]
      ],
-     "weight": 800
+     "weight": 1
     }
    ]
   },
@@ -1424,7 +1457,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/ColdResist8",
+     "id": "9f0e1e47fca94c22e1302a67ee65c5c7de00288f878e8ffc71d38da8e8c64a8d",
      "name": "하스트",
      "level": 82,
      "family": [
@@ -1446,11 +1479,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/ColdResist7",
+     "id": "569f0ab6840a255ad5fbbd96c1d43c2c89b8efb1ceaef2d422fe0b4417fd00d3",
      "name": "얼음판",
      "level": 71,
      "family": [
@@ -1472,11 +1505,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/ColdResist6",
+     "id": "c44a51df7d535fe5ea5b0abcc1b61cf1a0fbbe03513ad9b684d6671610e8eb45",
      "name": "북극곰",
      "level": 60,
      "family": [
@@ -1498,11 +1531,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/ColdResist5",
+     "id": "LZ4ujEwczH6dppHQ4fkseOzija9lfbx",
      "name": "바다코끼리",
      "level": 50,
      "family": [
@@ -1524,11 +1557,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "https://cdn.poe2db.tw/cache2/kr/Poe_Data_Mods_hover/f7c6545c5f8e265fbdac01542d460401e13d6a7338bdfc56588448de1c0ff115",
+     "id": "e65d00e88d1350313a2921730eb1445e9f8945c1db8d1b9b0edf69754d32f1d9",
      "name": "설인",
      "level": 38,
      "family": [
@@ -1550,11 +1583,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/ColdResist3",
+     "id": "f1d1ca9012b9ebed823ef6de8e9bb7dd6748be71e507a260cf6e0bc8ae4a6032",
      "name": "일각고래",
      "level": 26,
      "family": [
@@ -1576,11 +1609,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/ColdResist2",
+     "id": "LZ4ujEwczH6dppHQ4fkseOzija9lfb2",
      "name": "펭귄",
      "level": 14,
      "family": [
@@ -1602,11 +1635,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/ColdResist1",
+     "id": "b28dd16203eeaf9d7a5f3d8a29674338a35ced22286e4c5a38d71e95b80293fd",
      "name": "봉인",
      "level": 1,
      "family": [
@@ -1628,7 +1661,7 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     }
    ]
   },
@@ -1640,7 +1673,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/MaximumColdResist3",
+     "id": "LZ4ujEwczH6dppHQ4nqpe6MmiiXie6gOvULH4sBaA==",
      "name": "매머드",
      "level": 81,
      "family": [
@@ -1662,11 +1695,11 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/MaximumColdResist2",
+     "id": "LZ4ujEwczH6dppHQ4nqpe6MmiiXie6gOvULH4sBaQ==",
      "name": "동토",
      "level": 75,
      "family": [
@@ -1688,11 +1721,11 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/MaximumColdResist1",
+     "id": "LZ4ujEwczH6dppHQ4nqpe6MmiiXie6gOvULH4sBag==",
      "name": "털가죽",
      "level": 68,
      "family": [
@@ -1714,7 +1747,7 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     }
    ]
   },
@@ -1726,7 +1759,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements5",
+     "id": "264673c2bfb833664694abeeef3d15ac8470689160e4b138ce458cf4ff0a2371",
      "name": "능숙",
      "level": 60,
      "family": [
@@ -1744,11 +1777,11 @@
        ]
       ]
      ],
-     "weight": 800
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements4",
+     "id": "5f35b5b8950f91068064a233c0f077335a08b1dab1897b1c4a1905af174418c7",
      "name": "실력",
      "level": 52,
      "family": [
@@ -1766,11 +1799,11 @@
        ]
       ]
      ],
-     "weight": 800
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements3",
+     "id": "cb0e8bd9c661ce097a6ca53f458588c1df13b6da0d2be943d45b41e4a42620ac",
      "name": "재능",
      "level": 40,
      "family": [
@@ -1788,11 +1821,11 @@
        ]
       ]
      ],
-     "weight": 800
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements2",
+     "id": "879002bced02cba937a68be405a9656c919cfea4fda4401adefcf03b8ad72d80",
      "name": "적격자",
      "level": 32,
      "family": [
@@ -1810,11 +1843,11 @@
        ]
       ]
      ],
-     "weight": 800
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements1",
+     "id": "78f6a924ac1d56b4595129fa70e1543d1ddc4a6ec4c2184e9e4f2ef835caba99",
      "name": "자격자",
      "level": 24,
      "family": [
@@ -1832,183 +1865,7 @@
        ]
       ]
      ],
-     "weight": 800
-    }
-   ]
-  },
-  {
-   "family": [
-    "AllResistances"
-   ],
-   "template": "모든 원소 저항 +#%",
-   "tiers": [
-    {
-     "tier": 1,
-     "id": "Data\\Mods/AllResistances6",
-     "name": "전체 색",
-     "level": 80,
-     "family": [
-      "AllResistances"
-     ],
-     "tags": [
-      "elemental",
-      "fire",
-      "cold",
-      "lightning",
-      "resistance"
-     ],
-     "text": [
-      "모든 원소 저항 +(17—18)%"
-     ],
-     "ranges": [
-      [
-       [
-        17,
-        18
-       ]
-      ]
-     ],
-     "weight": 800
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/AllResistances5",
-     "name": "무지개",
-     "level": 68,
-     "family": [
-      "AllResistances"
-     ],
-     "tags": [
-      "elemental",
-      "fire",
-      "cold",
-      "lightning",
-      "resistance"
-     ],
-     "text": [
-      "모든 원소 저항 +(15—16)%"
-     ],
-     "ranges": [
-      [
-       [
-        15,
-        16
-       ]
-      ]
-     ],
-     "weight": 800
-    },
-    {
-     "tier": 3,
-     "id": "Data\\Mods/AllResistances4",
-     "name": "얼룩무늬",
-     "level": 54,
-     "family": [
-      "AllResistances"
-     ],
-     "tags": [
-      "elemental",
-      "fire",
-      "cold",
-      "lightning",
-      "resistance"
-     ],
-     "text": [
-      "모든 원소 저항 +(12—14)%"
-     ],
-     "ranges": [
-      [
-       [
-        12,
-        14
-       ]
-      ]
-     ],
-     "weight": 800
-    },
-    {
-     "tier": 4,
-     "id": "Data\\Mods/AllResistances3",
-     "name": "만화경",
-     "level": 40,
-     "family": [
-      "AllResistances"
-     ],
-     "tags": [
-      "elemental",
-      "fire",
-      "cold",
-      "lightning",
-      "resistance"
-     ],
-     "text": [
-      "모든 원소 저항 +(9—11)%"
-     ],
-     "ranges": [
-      [
-       [
-        9,
-        11
-       ]
-      ]
-     ],
-     "weight": 800
-    },
-    {
-     "tier": 5,
-     "id": "Data\\Mods/AllResistances2",
-     "name": "분광기",
-     "level": 26,
-     "family": [
-      "AllResistances"
-     ],
-     "tags": [
-      "elemental",
-      "fire",
-      "cold",
-      "lightning",
-      "resistance"
-     ],
-     "text": [
-      "모든 원소 저항 +(6—8)%"
-     ],
-     "ranges": [
-      [
-       [
-        6,
-        8
-       ]
-      ]
-     ],
-     "weight": 800
-    },
-    {
-     "tier": 6,
-     "id": "Data\\Mods/AllResistances1",
-     "name": "결정",
-     "level": 12,
-     "family": [
-      "AllResistances"
-     ],
-     "tags": [
-      "elemental",
-      "fire",
-      "cold",
-      "lightning",
-      "resistance"
-     ],
-     "text": [
-      "모든 원소 저항 +(3—5)%"
-     ],
-     "ranges": [
-      [
-       [
-        3,
-        5
-       ]
-      ]
-     ],
-     "weight": 800
+     "weight": 1
     }
    ]
   },
@@ -2020,7 +1877,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/MaximumElementalResistance2",
+     "id": "LZ4ujEwczH6dppHQ4nqpe6MmiiRiuepDf4MF5QnPrSBH4idtZ2S4w==",
      "name": "영속하는 자",
      "level": 81,
      "family": [
@@ -2044,11 +1901,11 @@
        ]
       ]
      ],
-     "weight": 125
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/MaximumElementalResistance1",
+     "id": "LZ4ujEwczH6dppHQ4nqpe6MmiiRiuepDf4MF5QnPrSBH4idtZ2S4A==",
      "name": "불사",
      "level": 75,
      "family": [
@@ -2072,7 +1929,207 @@
        ]
       ]
      ],
-     "weight": 125
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "Dexterity"
+   ],
+   "template": "민첩 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "dc44499f55af3343c028345cbca29672bfbd5d8cd735f7af1cd124f4a21c1350",
+     "name": "유령",
+     "level": 74,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(31—33)"
+     ],
+     "ranges": [
+      [
+       [
+        31,
+        33
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "4a289b532e675eec25dc5b9b12e6c4c482cac312884e64d35ac90bf3088a310b",
+     "name": "재규어",
+     "level": 66,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(28—30)"
+     ],
+     "ranges": [
+      [
+       [
+        28,
+        30
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 3,
+     "id": "LZ4ujEwczH6dppHQ4DupfOEnSygn7Q=",
+     "name": "표범",
+     "level": 55,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(25—27)"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        27
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 4,
+     "id": "2ec315ebfc56d97648ee83e379d9e0a2bd3b2d76f4fc83921d4c13fdfcbbd8f4",
+     "name": "흑표",
+     "level": 44,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(21—24)"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        24
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 5,
+     "id": "LZ4ujEwczH6dppHQ4DupfOEnSygn7Y=",
+     "name": "매",
+     "level": 33,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(17—20)"
+     ],
+     "ranges": [
+      [
+       [
+        17,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 6,
+     "id": "LZ4ujEwczH6dppHQ4DupfOEnSygn7E=",
+     "name": "여우",
+     "level": 22,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(13—16)"
+     ],
+     "ranges": [
+      [
+       [
+        13,
+        16
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 7,
+     "id": "a422764b462cf20509355696c3f424040312c44bac2aad19568d2951e25f7bd8",
+     "name": "스라소니",
+     "level": 11,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(9—12)"
+     ],
+     "ranges": [
+      [
+       [
+        9,
+        12
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 8,
+     "id": "06afdec229d8ad8e4b8e44ca7ea93e722ff023a20d6fcb5d20aa7cdc96c3a3c8",
+     "name": "몽구스",
+     "level": 1,
+     "family": [
+      "Dexterity"
+     ],
+     "tags": [
+      "attribute"
+     ],
+     "text": [
+      "민첩 +(5—8)"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        8
+       ]
+      ]
+     ],
+     "weight": 1
     }
    ]
   },
@@ -2084,7 +2141,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/ArmourAppliesToElementalDamage6",
+     "id": "a13817164c02953ce25b388aa77263f7b3f281cee1722fd1de8dabfe1c33d7e0",
      "name": "열 차단",
      "level": 81,
      "family": [
@@ -2105,11 +2162,11 @@
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/ArmourAppliesToElementalDamage5",
+     "id": "137da2924b3658839bffd0703c2d781c9e3782f146cd1a3ec1de65e9328ca332",
      "name": "모피",
      "level": 66,
      "family": [
@@ -2130,11 +2187,11 @@
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/ArmourAppliesToElementalDamage4",
+     "id": "81e434cfbe1dacb5276b6dd9a9282ce8af50869c1199d7db6d4047ac2d677b20",
      "name": "속",
      "level": 48,
      "family": [
@@ -2155,11 +2212,11 @@
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/ArmourAppliesToElementalDamage3",
+     "id": "3d3521eae595c4d3904bef52be01b72ca1819c27f44932495d803072c30a8813",
      "name": "안감",
      "level": 36,
      "family": [
@@ -2180,11 +2237,11 @@
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/ArmourAppliesToElementalDamage2",
+     "id": "LZ4ujEwczH6dppHQ4X5sOiUnQSklu6tDeMsGb0ZPqqNAoidt7qWvOWpJuI=",
      "name": "칼집",
      "level": 16,
      "family": [
@@ -2205,11 +2262,11 @@
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/ArmourAppliesToElementalDamage1",
+     "id": "8c9cf46af743d4efb5ec9baf71329f24f186a2e838e276c27538efbc6990c41c",
      "name": "덮개",
      "level": 1,
      "family": [
@@ -2230,7 +2287,7 @@
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     }
    ]
   },
@@ -2242,7 +2299,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LightningResist8",
+     "id": "5e9a516b1f0db3af9793f3ac86f75680b21fbe35e9846387bb6234e6153febf6",
      "name": "에피즈",
      "level": 82,
      "family": [
@@ -2264,11 +2321,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LightningResist7",
+     "id": "20f1222a92c2166c2e335e06c37d131ed7290a80d5b888cd32367a65ae1eac9b",
      "name": "번개",
      "level": 71,
      "family": [
@@ -2290,11 +2347,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LightningResist6",
+     "id": "023ecebcca7960fc6eecba66b238e13fd8e0fcff22d5543ce3630ec447f5e0a6",
      "name": "큰 소용돌이",
      "level": 60,
      "family": [
@@ -2316,11 +2373,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LightningResist5",
+     "id": "9f9135939dbce706df3af3ab29f8968e53033c90c1a629c679e5bd80932b22fe",
      "name": "폭풍",
      "level": 49,
      "family": [
@@ -2342,11 +2399,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LightningResist4",
+     "id": "54e8f0b5874211fced2da08b17dff42cc3463052f3dd56a203713bad6b17b27d",
      "name": "뇌운",
      "level": 37,
      "family": [
@@ -2368,11 +2425,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LightningResist3",
+     "id": "kLAss=",
      "name": "태풍",
      "level": 25,
      "family": [
@@ -2394,11 +2451,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/LightningResist2",
+     "id": "bccd80faac706bd76553ccfc1ea85bc2196e08fdee245f81939518d27731d617",
      "name": "돌풍",
      "level": 13,
      "family": [
@@ -2420,11 +2477,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/LightningResist1",
+     "id": "2e85abd0c46a52f8ed3f02bb69f4a45e42134647757bdeab6635980f7c2d4f74",
      "name": "구름",
      "level": 1,
      "family": [
@@ -2446,7 +2503,7 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     }
    ]
   },
@@ -2458,7 +2515,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/MaximumLightningResist3",
+     "id": "LZ4ujEwczH6dppHQ4nqpe6MmiiYj+WsHP4RGJ8nPrSBH4jP",
      "name": "피뢰침",
      "level": 81,
      "family": [
@@ -2480,11 +2537,11 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/MaximumLightningResist2___",
+     "id": "LZ4ujEwczH6dppHQ4nqpe6MmiiYj+WsHP4RGJ8nPrSBH4jOhKGo",
      "name": "감전 방지",
      "level": 75,
      "family": [
@@ -2506,11 +2563,11 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/MaximumLightningResist1",
+     "id": "8badaa55e9a9d8779a6b28fcd9920b27c459c232291621a4242cc40d42392941",
      "name": "저해",
      "level": 68,
      "family": [
@@ -2532,253 +2589,30 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     }
    ]
   },
   {
    "family": [
-    "EnergyShieldRegeneration"
+    "IncreasedCastSpeed"
    ],
-   "template": "에너지 보호막 재충전 속도 #% 증가",
+   "template": "시전 속도 #% 증가",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/EnergyShieldRechargeRate6",
-     "name": "확산",
-     "level": 81,
+     "id": "Y=",
+     "name": "재능",
+     "level": 1,
      "family": [
-      "EnergyShieldRegeneration"
+      "IncreasedCastSpeed"
      ],
      "tags": [
-      "energy_shield"
+      "caster",
+      "speed"
      ],
      "text": [
-      "에너지 보호막 재충전 속도 (24—27)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        24,
-        27
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/EnergyShieldRechargeRate5______",
-     "name": "열의",
-     "level": 66,
-     "family": [
-      "EnergyShieldRegeneration"
-     ],
-     "tags": [
-      "energy_shield"
-     ],
-     "text": [
-      "에너지 보호막 재충전 속도 (20—23)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        20,
-        23
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 3,
-     "id": "Data\\Mods/EnergyShieldRechargeRate4",
-     "name": "완충",
-     "level": 48,
-     "family": [
-      "EnergyShieldRegeneration"
-     ],
-     "tags": [
-      "energy_shield"
-     ],
-     "text": [
-      "에너지 보호막 재충전 속도 (16—19)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        16,
-        19
-       ]
-      ]
-     ],
-     "weight": 500
-    }
-   ]
-  },
-  {
-   "family": [
-    "Intelligence"
-   ],
-   "template": "지능 +#",
-   "tiers": [
-    {
-     "tier": 1,
-     "id": "Data\\Mods/Intelligence8",
-     "name": "거장",
-     "level": 74,
-     "family": [
-      "Intelligence"
-     ],
-     "tags": [
-      "attribute"
-     ],
-     "text": [
-      "지능 +(31—33)"
-     ],
-     "ranges": [
-      [
-       [
-        31,
-        33
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/Intelligence7",
-     "name": "학자",
-     "level": 66,
-     "family": [
-      "Intelligence"
-     ],
-     "tags": [
-      "attribute"
-     ],
-     "text": [
-      "지능 +(28—30)"
-     ],
-     "ranges": [
-      [
-       [
-        28,
-        30
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 3,
-     "id": "Data\\Mods/Intelligence6",
-     "name": "현자",
-     "level": 55,
-     "family": [
-      "Intelligence"
-     ],
-     "tags": [
-      "attribute"
-     ],
-     "text": [
-      "지능 +(25—27)"
-     ],
-     "ranges": [
-      [
-       [
-        25,
-        27
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 4,
-     "id": "Data\\Mods/Intelligence5",
-     "name": "철학자",
-     "level": 44,
-     "family": [
-      "Intelligence"
-     ],
-     "tags": [
-      "attribute"
-     ],
-     "text": [
-      "지능 +(21—24)"
-     ],
-     "ranges": [
-      [
-       [
-        21,
-        24
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 5,
-     "id": "Data\\Mods/Intelligence4",
-     "name": "점술가",
-     "level": 33,
-     "family": [
-      "Intelligence"
-     ],
-     "tags": [
-      "attribute"
-     ],
-     "text": [
-      "지능 +(17—20)"
-     ],
-     "ranges": [
-      [
-       [
-        17,
-        20
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 6,
-     "id": "Data\\Mods/Intelligence3",
-     "name": "영재",
-     "level": 22,
-     "family": [
-      "Intelligence"
-     ],
-     "tags": [
-      "attribute"
-     ],
-     "text": [
-      "지능 +(13—16)"
-     ],
-     "ranges": [
-      [
-       [
-        13,
-        16
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 7,
-     "id": "Data\\Mods/Intelligence2",
-     "name": "학생",
-     "level": 11,
-     "family": [
-      "Intelligence"
-     ],
-     "tags": [
-      "attribute"
-     ],
-     "text": [
-      "지능 +(9—12)"
+      "시전 속도 (9—12)% 증가"
      ],
      "ranges": [
       [
@@ -2788,31 +2622,7 @@
        ]
       ]
      ],
-     "weight": 500
-    },
-    {
-     "tier": 8,
-     "id": "Data\\Mods/Intelligence1",
-     "name": "제자",
-     "level": 1,
-     "family": [
-      "Intelligence"
-     ],
-     "tags": [
-      "attribute"
-     ],
-     "text": [
-      "지능 +(5—8)"
-     ],
-     "ranges": [
-      [
-       [
-        5,
-        8
-       ]
-      ]
-     ],
-     "weight": 500
+     "weight": 1
     }
    ]
   },
@@ -2824,7 +2634,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/ChaosResist6",
+     "id": "969c70e67b5fcab1d8faea8dafe28a967b292fde9875b3739a09a113144bbb52",
      "name": "바메스",
      "level": 81,
      "family": [
@@ -2845,11 +2655,11 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/ChaosResist5",
+     "id": "cd03a9096ba9aec2ec843b2d2552b9acc5dd9f418695c6bc143d540e9037b76b",
      "name": "유배자",
      "level": 68,
      "family": [
@@ -2870,11 +2680,11 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/ChaosResist4",
+     "id": "0ce26284449edf0a9cd32f96bd772a62b10db274c9a3c164f5baacc60ca67fc9",
      "name": "축출",
      "level": 56,
      "family": [
@@ -2895,11 +2705,11 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/ChaosResist3",
+     "id": "bcd51554c0a5fe001eb3a77d58c31ac0d497538b3fdf639572a4e63c975d3ba5",
      "name": "퇴거",
      "level": 44,
      "family": [
@@ -2920,11 +2730,11 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/ChaosResist2",
+     "id": "9a54c05aea55c067558b0488e6c19e3b836b907078c664b6b183fd9b3b2b2b39",
      "name": "추방",
      "level": 30,
      "family": [
@@ -2945,11 +2755,11 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/ChaosResist1",
+     "id": "9d38cf04df67f688d955a145b3386cc2f72edc9490113286d84993aa1ce9c7d7",
      "name": "상실",
      "level": 16,
      "family": [
@@ -2970,7 +2780,7 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     }
    ]
   },
@@ -2982,32 +2792,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/MaximumChaosResist3",
-     "name": "조화",
-     "level": 81,
-     "family": [
-      "MaximumChaosResistance"
-     ],
-     "tags": [
-      "chaos",
-      "resistance"
-     ],
-     "text": [
-      "카오스 저항 최대치 +3%"
-     ],
-     "ranges": [
-      [
-       [
-        3,
-        3
-       ]
-      ]
-     ],
-     "weight": 125
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/MaximumChaosResist2_",
+     "id": "W3",
      "name": "화합",
      "level": 75,
      "family": [
@@ -3028,32 +2813,140 @@
        ]
       ]
      ],
-     "weight": 125
-    },
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "ReducedExtraDamageFromCrits"
+   ],
+   "template": "플레이어에 대한 명중의 치명타 피해 보너스 #% 감소",
+   "tiers": [
     {
-     "tier": 3,
-     "id": "Data\\Mods/MaximumChaosResist1",
-     "name": "규칙성",
-     "level": 68,
+     "tier": 1,
+     "id": "qZeDorE=",
+     "name": "보루",
+     "level": 81,
      "family": [
-      "MaximumChaosResistance"
+      "ReducedExtraDamageFromCrits"
      ],
      "tags": [
-      "chaos",
-      "resistance"
+      "damage",
+      "critical"
      ],
      "text": [
-      "카오스 저항 최대치 +1%"
+      "플레이어에 대한 명중의 치명타 피해 보너스 (48—54)% 감소"
      ],
      "ranges": [
       [
        [
-        1,
-        1
+        48,
+        54
        ]
       ]
      ],
-     "weight": 125
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "qZeDorCRHA==",
+     "name": "장애물",
+     "level": 69,
+     "family": [
+      "ReducedExtraDamageFromCrits"
+     ],
+     "tags": [
+      "damage",
+      "critical"
+     ],
+     "text": [
+      "플레이어에 대한 명중의 치명타 피해 보너스 (42—47)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        42,
+        47
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 3,
+     "id": "qZeDorc=",
+     "name": "방해",
+     "level": 58,
+     "family": [
+      "ReducedExtraDamageFromCrits"
+     ],
+     "tags": [
+      "damage",
+      "critical"
+     ],
+     "text": [
+      "플레이어에 대한 명중의 치명타 피해 보너스 (35—41)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        35,
+        41
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 4,
+     "id": "qZeDoraRHA==",
+     "name": "감쇠",
+     "level": 45,
+     "family": [
+      "ReducedExtraDamageFromCrits"
+     ],
+     "tags": [
+      "damage",
+      "critical"
+     ],
+     "text": [
+      "플레이어에 대한 명중의 치명타 피해 보너스 (28—34)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        28,
+        34
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 5,
+     "id": "qZeDorWRHI8=",
+     "name": "둔화",
+     "level": 33,
+     "family": [
+      "ReducedExtraDamageFromCrits"
+     ],
+     "tags": [
+      "damage",
+      "critical"
+     ],
+     "text": [
+      "플레이어에 대한 명중의 치명타 피해 보너스 (21—27)% 감소"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        27
+       ]
+      ]
+     ],
+     "weight": 1
     }
    ]
   },
@@ -3065,7 +2958,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/FireResist8",
+     "id": "ca1c64808a1766ce722e35919dba4449fe009e0085a4e49610616d299310ce31",
      "name": "체오쉬",
      "level": 82,
      "family": [
@@ -3087,11 +2980,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/FireResist7",
+     "id": "9b222f1886df93f10a43b457ac1ba19975a95626da90077f7c3ecfec96837495",
      "name": "마그마",
      "level": 71,
      "family": [
@@ -3113,11 +3006,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/FireResist6",
+     "id": "111e40d9547a8ef0e72557234dd6213f017a8663761c7d69c6ce476243117e5a",
      "name": "화산",
      "level": 60,
      "family": [
@@ -3139,11 +3032,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/FireResist5",
+     "id": "0e2e590a48b4ade37e94c3366a252c49de139b2b30884a73028bce588890fcb7",
      "name": "용광로",
      "level": 48,
      "family": [
@@ -3165,11 +3058,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/FireResist4",
+     "id": "10ab35d43c2125fcbbe6f87790ba2efc1dc79a1c2506c9b1fd3a420bb1f82f20",
      "name": "가마",
      "level": 36,
      "family": [
@@ -3191,11 +3084,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/FireResist3",
+     "id": "1dc59464b7d9151a09a24d277f4d086ac562761fb1defa08896d37050ab1661f",
      "name": "비룡",
      "level": 24,
      "family": [
@@ -3217,11 +3110,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/FireResist2",
+     "id": "00081c48eb6f7c4fb0d2839d92ec2955a1a1026384cc05ad72aa663c427a2544",
      "name": "불도마뱀",
      "level": 12,
      "family": [
@@ -3243,11 +3136,11 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/FireResist1",
+     "id": "e1c8df75fb872db6fba5ad35c85ed84b5184f0b2e660133644efcec350b857ec",
      "name": "새끼용",
      "level": 1,
      "family": [
@@ -3269,7 +3162,7 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     }
    ]
   },
@@ -3281,7 +3174,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/MaximumFireResist3",
+     "id": "f8858d3f4c92b7f741bdea0ce6dcbc528f5e5a71cce0425bac239f9a2d5c8181",
      "name": "태양 폭풍",
      "level": 81,
      "family": [
@@ -3303,11 +3196,11 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/MaximumFireResist2_",
+     "id": "ChOvULH4sBaZg=",
      "name": "녹아내린 핵",
      "level": 75,
      "family": [
@@ -3329,11 +3222,11 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/MaximumFireResist1",
+     "id": "ChOvULH4sBag==",
      "name": "산불",
      "level": 68,
      "family": [
@@ -3355,7 +3248,159 @@
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "EvasionAppliesToDeflection"
+   ],
+   "template": "회피의 #%와 동일한 튕겨내기 평점 획득",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "a830d24d63e9ca6cdb4ce295c092adbf53c3f30ddae9a198d0472eab3e2a8928",
+     "name": "왜곡",
+     "level": 81,
+     "family": [
+      "EvasionAppliesToDeflection"
+     ],
+     "tags": [
+      "evasion"
+     ],
+     "text": [
+      "회피의 (24—26)%와 동일한 튕겨내기 평점 획득"
+     ],
+     "ranges": [
+      [
+       [
+        24,
+        26
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "487905b7b3bf3c5d384dae1a6a13bf3ad139cd4c9f3538e29c805f3858824a4b",
+     "name": "요곡",
+     "level": 66,
+     "family": [
+      "EvasionAppliesToDeflection"
+     ],
+     "tags": [
+      "evasion"
+     ],
+     "text": [
+      "회피의 (21—23)%와 동일한 튕겨내기 평점 획득"
+     ],
+     "ranges": [
+      [
+       [
+        21,
+        23
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 3,
+     "id": "LZ4ujEwczH6dppHQ4H9vPSIgCuTlOOqHOM8E54ZPqScBZOS7w==",
+     "name": "우회",
+     "level": 48,
+     "family": [
+      "EvasionAppliesToDeflection"
+     ],
+     "tags": [
+      "evasion"
+     ],
+     "text": [
+      "회피의 (18—20)%와 동일한 튕겨내기 평점 획득"
+     ],
+     "ranges": [
+      [
+       [
+        18,
+        20
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 4,
+     "id": "1d9ef80b82f69836246a7a692a11f8f450bb4be02c5c861f37b752d233010503",
+     "name": "만곡",
+     "level": 36,
+     "family": [
+      "EvasionAppliesToDeflection"
+     ],
+     "tags": [
+      "evasion"
+     ],
+     "text": [
+      "회피의 (15—17)%와 동일한 튕겨내기 평점 획득"
+     ],
+     "ranges": [
+      [
+       [
+        15,
+        17
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 5,
+     "id": "LZ4ujEwczH6dppHQ4H9vPSIgCuTlOOqHOM8E54ZPqScBZOS6Q==",
+     "name": "굴곡",
+     "level": 16,
+     "family": [
+      "EvasionAppliesToDeflection"
+     ],
+     "tags": [
+      "evasion"
+     ],
+     "text": [
+      "회피의 (12—14)%와 동일한 튕겨내기 평점 획득"
+     ],
+     "ranges": [
+      [
+       [
+        12,
+        14
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 6,
+     "id": "01d376135faf3b589858ff49f688886d76bafb692fa6052f8d11f49e9218fdf8",
+     "name": "튕겨내기",
+     "level": 1,
+     "family": [
+      "EvasionAppliesToDeflection"
+     ],
+     "tags": [
+      "evasion"
+     ],
+     "text": [
+      "회피의 (8—11)%와 동일한 튕겨내기 평점 획득"
+     ],
+     "ranges": [
+      [
+       [
+        8,
+        11
+       ]
+      ]
+     ],
+     "weight": 1
     }
    ]
   },
@@ -3367,7 +3412,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/Strength8",
+     "id": "9721f514532df0e4d2a0909dcb1e7ced588f6757fcbff4ab285a0684833c3fb9",
      "name": "거신",
      "level": 74,
      "family": [
@@ -3387,11 +3432,11 @@
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/Strength7",
+     "id": "35912aa5b1f917437f690619e9196eb5e39b1160fb1549bfb2d90ecf92d3657d",
      "name": "레비아탄",
      "level": 66,
      "family": [
@@ -3411,11 +3456,11 @@
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/Strength6",
+     "id": "077a134731dd39cef1c2f79666989887467864d70b81b877c353d93cd1d484bd",
      "name": "골리앗",
      "level": 55,
      "family": [
@@ -3435,11 +3480,11 @@
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/Strength5",
+     "id": "88edba41670117457cd494e749587deeb139ce7f2e4c31c06f5fafe89726a1cb",
      "name": "고릴라",
      "level": 44,
      "family": [
@@ -3459,11 +3504,11 @@
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/Strength4",
+     "id": "r+KPiDG80g==",
      "name": "사자",
      "level": 33,
      "family": [
@@ -3483,11 +3528,11 @@
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/Strength3",
+     "id": "r+KPiDG81Q==",
      "name": "곰",
      "level": 22,
      "family": [
@@ -3507,11 +3552,11 @@
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/Strength2",
+     "id": "r+KPiDG81A==",
      "name": "씨름꾼",
      "level": 11,
      "family": [
@@ -3531,11 +3576,11 @@
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/Strength1",
+     "id": "93c101ad921e44feec4a740d95e75bb4ce58248350ba3dbbc10e2b4aa73403ee",
      "name": "짐승",
      "level": 1,
      "family": [
@@ -3555,7 +3600,7 @@
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     }
    ]
   }

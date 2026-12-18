@@ -5,7 +5,7 @@
  "url": "https://poe2db.tw/kr/Quivers#ModifiersCalc",
  "source": "https://poe2db.tw/kr/Modifiers",
  "license": "CC BY-NC-SA 3.0 (poe2db.tw)",
- "fetched_at": "2026-12-01T12:28:34.719Z",
+ "fetched_at": "2026-12-18T05:47:52.813Z",
  "prefix": [
   {
    "family": [
@@ -15,38 +15,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/AddedColdDamage9",
-     "name": "얼음 무덤의",
-     "level": 75,
-     "family": [
-      "ColdDamage"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "cold",
-      "attack"
-     ],
-     "text": [
-      "공격 시 냉기 피해 (21—24)~(32—37) 추가"
-     ],
-     "ranges": [
-      [
-       [
-        21,
-        24
-       ],
-       [
-        32,
-        37
-       ]
-      ]
-     ],
-     "weight": 200
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/AddedColdDamage8",
+     "id": "7a4a9ff32f0d2690eb9dc0ea935b7948ced0c3b138e616f0a29f1ac8fc336a61",
      "name": "극지의",
      "level": 65,
      "family": [
@@ -76,8 +45,8 @@
      "weight": 300
     },
     {
-     "tier": 3,
-     "id": "Data\\Mods/AddedColdDamage7",
+     "tier": 2,
+     "id": "d84eeabd6cae3959b84afd2aa4c73e9a493f1d9183f153b538df93f5f5cafb6b",
      "name": "빙하의",
      "level": 60,
      "family": [
@@ -107,8 +76,8 @@
      "weight": 400
     },
     {
-     "tier": 4,
-     "id": "Data\\Mods/AddedColdDamage6",
+     "tier": 3,
+     "id": "bf3e22741bc4fd1c15a3bc0d503c7c1d99df6d347f560c274cfd56ed2e6e6fff",
      "name": "얼어붙은",
      "level": 54,
      "family": [
@@ -138,8 +107,8 @@
      "weight": 500
     },
     {
-     "tier": 5,
-     "id": "Data\\Mods/AddedColdDamage5",
+     "tier": 4,
+     "id": "68c234dc07de3367650dc73d8b18888e1975797716d7485b4b8289b0cd1910ce",
      "name": "동결의",
      "level": 46,
      "family": [
@@ -169,8 +138,8 @@
      "weight": 500
     },
     {
-     "tier": 6,
-     "id": "Data\\Mods/AddedColdDamage4",
+     "tier": 5,
+     "id": "LZ4ujEwczH6dppHQ4XvueKFrCq4gsalBfEfE8w=",
      "name": "차디찬",
      "level": 33,
      "family": [
@@ -200,8 +169,8 @@
      "weight": 500
     },
     {
-     "tier": 7,
-     "id": "Data\\Mods/AddedColdDamage3",
+     "tier": 6,
+     "id": "LZ4ujEwczH6dppHQ4XvueKFrCq4gsalBfEfE8s=",
      "name": "얼음 같은",
      "level": 16,
      "family": [
@@ -231,8 +200,8 @@
      "weight": 500
     },
     {
-     "tier": 8,
-     "id": "Data\\Mods/AddedColdDamage2",
+     "tier": 7,
+     "id": "LZ4ujEwczH6dppHQ4XvueKFrCq4gsalBfEfE8o=",
      "name": "냉각된",
      "level": 8,
      "family": [
@@ -262,8 +231,8 @@
      "weight": 500
     },
     {
-     "tier": 9,
-     "id": "Data\\Mods/AddedColdDamage1",
+     "tier": 8,
+     "id": "4b88cbf35df1b73082376442149c3684d09480206042d19637ac95c31b564b59",
      "name": "서리 내린",
      "level": 1,
      "family": [
@@ -302,7 +271,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/AddedPhysicalDamage9",
+     "id": "97eb168a75d2abaac5659ac3c9c38a021746b7126e8ed3168ae2d8d59fd4b23d",
      "name": "빛을 뿜는",
      "level": 75,
      "family": [
@@ -332,7 +301,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/AddedPhysicalDamage8",
+     "id": "717eb2d29ea3dc97c2fcee0cede1a807fc99dbfda529c086d6079d35869ece7c",
      "name": "단조한",
      "level": 65,
      "family": [
@@ -362,7 +331,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/AddedPhysicalDamage7",
+     "id": "59a1de2d8b09a7179540ccf24858a27c666dfe9a7a92d6cbf3055f662b454b42",
      "name": "날이 선",
      "level": 60,
      "family": [
@@ -392,7 +361,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/AddedPhysicalDamage6",
+     "id": "bc04ab5fc370f541d7e42ce8ef713e1677f182a21d0878e18f21b28e36b47922",
      "name": "담금질한",
      "level": 54,
      "family": [
@@ -422,7 +391,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/AddedPhysicalDamage5",
+     "id": "4fff6b4823d8cc7a635873ab2573caaa24edb53c04011e1e03c70c50fd7f6141",
      "name": "번뜩이는",
      "level": 46,
      "family": [
@@ -452,7 +421,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/AddedPhysicalDamage4",
+     "id": "d0f1f5002984058139725630c584045a2138f37507bfa8e5f5af33b21e120ae7",
      "name": "연마한",
      "level": 33,
      "family": [
@@ -482,7 +451,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/AddedPhysicalDamage3",
+     "id": "0cf74b34b34c4887bb733b791d8ccaf49b72cda78bb74c4e2c2d7479ed31998f",
      "name": "광택 나는",
      "level": 16,
      "family": [
@@ -512,7 +481,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/AddedPhysicalDamage2",
+     "id": "fbe1b3b295f03e7040d8333829c8d1c86e03687f088650231effbc2550aee12f",
      "name": "윤이 나는",
      "level": 8,
      "family": [
@@ -542,7 +511,7 @@
     },
     {
      "tier": 9,
-     "id": "Data\\Mods/AddedPhysicalDamage1",
+     "id": "8f1399c9a780601bcfc761a1342642cb3b4b5af254d407f3dea70283c69e98e2",
      "name": "미광의",
      "level": 1,
      "family": [
@@ -580,38 +549,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/AddedLightningDamage9",
-     "name": "전기 처형의",
-     "level": 75,
-     "family": [
-      "LightningDamage"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "lightning",
-      "attack"
-     ],
-     "text": [
-      "공격 시 번개 피해 (1—4)~(60—71) 추가"
-     ],
-     "ranges": [
-      [
-       [
-        1,
-        4
-       ],
-       [
-        60,
-        71
-       ]
-      ]
-     ],
-     "weight": 200
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/AddedLightningDamage8",
+     "id": "1d584bb0d2e3f701b697fa1fbe533c93dc3516013a05b2f2e2a2a4ba177f0210",
      "name": "방전의",
      "level": 65,
      "family": [
@@ -641,8 +579,8 @@
      "weight": 300
     },
     {
-     "tier": 3,
-     "id": "Data\\Mods/AddedLightningDamage7",
+     "tier": 2,
+     "id": "9b320e78c85b6057604a30689e85cb4d7da4831c7ce67acd55f4bb4a9df76360",
      "name": "감전의",
      "level": 60,
      "family": [
@@ -672,8 +610,8 @@
      "weight": 400
     },
     {
-     "tier": 4,
-     "id": "Data\\Mods/AddedLightningDamage6",
+     "tier": 3,
+     "id": "85f2c874c30fdc5b0ee5c412173df490c9558ea7d70558a0b883cfeae7619a34",
      "name": "전호의",
      "level": 54,
      "family": [
@@ -703,8 +641,8 @@
      "weight": 500
     },
     {
-     "tier": 5,
-     "id": "Data\\Mods/AddedLightningDamage5",
+     "tier": 4,
+     "id": "LZ4ujEwczH6dppHQ4XvueKFoyyzjvaqAf4fMpkYOqCNWQ==",
      "name": "전기불꽃의",
      "level": 46,
      "family": [
@@ -734,8 +672,8 @@
      "weight": 500
     },
     {
-     "tier": 6,
-     "id": "Data\\Mods/AddedLightningDamage4",
+     "tier": 5,
+     "id": "5694efe62421b723f0c5099320aef8546325a3c9ac9bae1186ed0f453a3b6d0e",
      "name": "치직대는",
      "level": 33,
      "family": [
@@ -765,8 +703,8 @@
      "weight": 500
     },
     {
-     "tier": 7,
-     "id": "Data\\Mods/AddedLightningDamage3",
+     "tier": 6,
+     "id": "9264f7ff95fe7a83787ba7e52b1d21f6d1cd9202dc5a70c49256ef50993ebfff",
      "name": "타닥대는",
      "level": 16,
      "family": [
@@ -796,8 +734,8 @@
      "weight": 500
     },
     {
-     "tier": 8,
-     "id": "Data\\Mods/AddedLightningDamage2",
+     "tier": 7,
+     "id": "LZ4ujEwczH6dppHQ4XvueKFoyyzjvaqAf4fMpkYOqCNXg==",
      "name": "웅웅대는",
      "level": 8,
      "family": [
@@ -827,8 +765,8 @@
      "weight": 500
     },
     {
-     "tier": 9,
-     "id": "Data\\Mods/AddedLightningDamage1",
+     "tier": 8,
+     "id": "2d2e278c7a52142140e569ae4425763a011b2a395ec02e52677ed8bb2c4a49ed",
      "name": "윙윙대는",
      "level": 1,
      "family": [
@@ -867,38 +805,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/AddedFireDamage9",
-     "name": "화장하는",
-     "level": 75,
-     "family": [
-      "FireDamage"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "fire",
-      "attack"
-     ],
-     "text": [
-      "공격 시 화염 피해 (25—29)~(37—45) 추가"
-     ],
-     "ranges": [
-      [
-       [
-        25,
-        29
-       ],
-       [
-        37,
-        45
-       ]
-      ]
-     ],
-     "weight": 200
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/AddedFireDamage8",
+     "id": "ec0c6768ae7400231c385d675cec28c3b966c947fc243388a1fb0bd3daceaa8c",
      "name": "폭발하는",
      "level": 65,
      "family": [
@@ -928,8 +835,8 @@
      "weight": 300
     },
     {
-     "tier": 3,
-     "id": "Data\\Mods/AddedFireDamage7",
+     "tier": 2,
+     "id": "f0be60d16fb7823bd627f022806eb0daab3805cfe3e74ef9ad60094f038b92f7",
      "name": "소각하는",
      "level": 60,
      "family": [
@@ -959,8 +866,8 @@
      "weight": 400
     },
     {
-     "tier": 4,
-     "id": "Data\\Mods/AddedFireDamage6",
+     "tier": 3,
+     "id": "LZ4ujEwczH6dppHQ4XvueKFqSymg8alBfEfE84=",
      "name": "작열하는",
      "level": 54,
      "family": [
@@ -990,8 +897,8 @@
      "weight": 500
     },
     {
-     "tier": 5,
-     "id": "Data\\Mods/AddedFireDamage5",
+     "tier": 4,
+     "id": "97f1a58c83a748d0a6902a0e515cb418ef5dc16517c8b07ce04f4378f89f3e3c",
      "name": "불을 뿜는",
      "level": 46,
      "family": [
@@ -1021,8 +928,8 @@
      "weight": 500
     },
     {
-     "tier": 6,
-     "id": "Data\\Mods/AddedFireDamage4",
+     "tier": 5,
+     "id": "63d2c86ba0df8b80e02bf500d09378e42fbb9658d190881b98de4881f9e10eb5",
      "name": "불타는",
      "level": 33,
      "family": [
@@ -1052,8 +959,8 @@
      "weight": 500
     },
     {
-     "tier": 7,
-     "id": "Data\\Mods/AddedFireDamage3",
+     "tier": 6,
+     "id": "LZ4ujEwczH6dppHQ4XvueKFqSymg8alBfEfE8s=",
      "name": "연기 나는",
      "level": 16,
      "family": [
@@ -1083,8 +990,8 @@
      "weight": 500
     },
     {
-     "tier": 8,
-     "id": "Data\\Mods/AddedFireDamage2",
+     "tier": 7,
+     "id": "LZ4ujEwczH6dppHQ4XvueKFqSymg8alBfEfE8o=",
      "name": "그을린",
      "level": 8,
      "family": [
@@ -1114,8 +1021,8 @@
      "weight": 500
     },
     {
-     "tier": 9,
-     "id": "Data\\Mods/AddedFireDamage1",
+     "tier": 8,
+     "id": "16d7ce21313438ce2b5ae1c85c379476388cafa184d87c98bed620efcb6cd081",
      "name": "달궈진",
      "level": 1,
      "family": [
@@ -1154,7 +1061,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/IncreasedAccuracy9",
+     "id": "d25baedebd024004f098997b87dd510432b6ed568f28691066bfa4416a10e366",
      "name": "아마존의",
      "level": 76,
      "family": [
@@ -1178,7 +1085,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/IncreasedAccuracy8",
+     "id": "cd0405bf1accf5acd108e98c3d09ad9fbf5631c8f9a723d0762df58227246701",
      "name": "레인저의",
      "level": 67,
      "family": [
@@ -1202,7 +1109,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/IncreasedAccuracy7",
+     "id": "b3531b5ff6fdbf5a54f46d6b39524746be79433e5398dac49360086a964fce5f",
      "name": "사냥꾼의",
      "level": 58,
      "family": [
@@ -1226,7 +1133,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/IncreasedAccuracy6",
+     "id": "312a1b8537e0667c83dd204aac39c03f6c8432938b0ac50df3faeb23b232982f",
      "name": "안정적인",
      "level": 48,
      "family": [
@@ -1250,7 +1157,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/IncreasedAccuracy5",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgsOnC+UKF5sMbg==",
      "name": "일관된",
      "level": 36,
      "family": [
@@ -1274,7 +1181,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/IncreasedAccuracy4",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgsOnC+UKF5sMbw==",
      "name": "치밀한",
      "level": 26,
      "family": [
@@ -1298,7 +1205,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/IncreasedAccuracy3",
+     "id": "dc8fc09d24426a6dcddd8541ef0fbf33468d745a44f857dd30bd2ea112a9f5a5",
      "name": "집중",
      "level": 18,
      "family": [
@@ -1322,7 +1229,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/IncreasedAccuracy2",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgsOnC+UKF5sMaQ==",
      "name": "믿음직한",
      "level": 11,
      "family": [
@@ -1346,7 +1253,7 @@
     },
     {
      "tier": 9,
-     "id": "Data\\Mods/IncreasedAccuracy1",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgsOnC+UKF5sMag==",
      "name": "정확한",
      "level": 1,
      "family": [
@@ -1378,7 +1285,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/ProjectileSpeed5",
+     "id": "7211134eed84b23c5c129f1040ccb2c10339ef568164fcf5b2144028462dac9e",
      "name": "가뿐한",
      "level": 82,
      "family": [
@@ -1388,13 +1295,13 @@
       "speed"
      ],
      "text": [
-      "투사체 속도 (42—46)% 증가"
+      "투사체 속도 (36—40)% 증가"
      ],
      "ranges": [
       [
        [
-        42,
-        46
+        36,
+        40
        ]
       ]
      ],
@@ -1402,7 +1309,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/ProjectileSpeed4",
+     "id": "LZ4ujEwczH6dppHQ5T5su2EjDG9iueXGPUdEsw=",
      "name": "날쌘",
      "level": 55,
      "family": [
@@ -1412,13 +1319,13 @@
       "speed"
      ],
      "text": [
-      "투사체 속도 (34—41)% 증가"
+      "투사체 속도 (31—35)% 증가"
      ],
      "ranges": [
       [
        [
-        34,
-        41
+        31,
+        35
        ]
       ]
      ],
@@ -1426,7 +1333,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/ProjectileSpeed3",
+     "id": "LZ4ujEwczH6dppHQ5T5su2EjDG9iueXGPUdEss=",
      "name": "신속한",
      "level": 41,
      "family": [
@@ -1436,13 +1343,13 @@
       "speed"
      ],
      "text": [
-      "투사체 속도 (26—33)% 증가"
+      "투사체 속도 (26—30)% 증가"
      ],
      "ranges": [
       [
        [
         26,
-        33
+        30
        ]
       ]
      ],
@@ -1450,7 +1357,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/ProjectileSpeed2",
+     "id": "LZ4ujEwczH6dppHQ5T5su2EjDG9iueXGPUdEso=",
      "name": "빠른",
      "level": 27,
      "family": [
@@ -1474,7 +1381,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/ProjectileSpeed1",
+     "id": "LZ4ujEwczH6dppHQ5T5su2EjDG9iueXGPUdEsk=",
      "name": "쏜살같은",
      "level": 14,
      "family": [
@@ -1506,7 +1413,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/DamageWithBows6",
+     "id": "172b731ad75bd9df75bb2576417a7c804143aae08e255be0fe426edca6235d39",
      "name": "꿰뚫는",
      "level": 81,
      "family": [
@@ -1516,13 +1423,13 @@
       "damage"
      ],
      "text": [
-      "활 스킬로 주는 피해 (51—59)% 증가"
+      "활 스킬로 주는 피해 (41—45)% 증가"
      ],
      "ranges": [
       [
        [
-        51,
-        59
+        41,
+        45
        ]
       ]
      ],
@@ -1530,7 +1437,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/DamageWithBows5",
+     "id": "b8acb44f57b874af8eecbd5eaf5c3cf7e789d03faf3997fc0bd92ad7c450530b",
      "name": "짓찢는",
      "level": 60,
      "family": [
@@ -1540,13 +1447,13 @@
       "damage"
      ],
      "text": [
-      "활 스킬로 주는 피해 (43—50)% 증가"
+      "활 스킬로 주는 피해 (36—40)% 증가"
      ],
      "ranges": [
       [
        [
-        43,
-        50
+        36,
+        40
        ]
       ]
      ],
@@ -1554,7 +1461,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/DamageWithBows4",
+     "id": "LZ4ujEwczH6dppHQ4DqsOaGihK9kuqGB+cLQg==",
      "name": "날선",
      "level": 46,
      "family": [
@@ -1564,13 +1471,13 @@
       "damage"
      ],
      "text": [
-      "활 스킬로 주는 피해 (37—42)% 증가"
+      "활 스킬로 주는 피해 (31—35)% 증가"
      ],
      "ranges": [
       [
        [
-        37,
-        42
+        31,
+        35
        ]
       ]
      ],
@@ -1578,7 +1485,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/DamageWithBows3",
+     "id": "LZ4ujEwczH6dppHQ4DqsOaGihK9kuqGB+cLRQ==",
      "name": "천공하는",
      "level": 33,
      "family": [
@@ -1588,13 +1495,13 @@
       "damage"
      ],
      "text": [
-      "활 스킬로 주는 피해 (31—36)% 증가"
+      "활 스킬로 주는 피해 (26—30)% 증가"
      ],
      "ranges": [
       [
        [
-        31,
-        36
+        26,
+        30
        ]
       ]
      ],
@@ -1602,7 +1509,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/DamageWithBows2",
+     "id": "LZ4ujEwczH6dppHQ4DqsOaGihK9kuqGB+cLRA==",
      "name": "신랄한",
      "level": 16,
      "family": [
@@ -1612,13 +1519,13 @@
       "damage"
      ],
      "text": [
-      "활 스킬로 주는 피해 (21—30)% 증가"
+      "활 스킬로 주는 피해 (21—25)% 증가"
      ],
      "ranges": [
       [
        [
         21,
-        30
+        25
        ]
       ]
      ],
@@ -1626,7 +1533,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/DamageWithBows1",
+     "id": "0cd0aee08cfc551c9969dd2401567e01ebae19374acd851695057938c1b74f88",
      "name": "격심한",
      "level": 1,
      "family": [
@@ -1660,7 +1567,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/ArrowPierceChance5",
+     "id": "gZGJsQbg==",
      "name": "침투",
      "level": 77,
      "family": [
@@ -1682,7 +1589,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/ArrowPierceChance4",
+     "id": "gZGJsQbw==",
      "name": "꿰기",
      "level": 61,
      "family": [
@@ -1704,7 +1611,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/ArrowPierceChance3",
+     "id": "gZGJsQaA==",
      "name": "구멍",
      "level": 44,
      "family": [
@@ -1726,7 +1633,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/ArrowPierceChance2",
+     "id": "gZGJsQaQ==",
      "name": "굴착",
      "level": 26,
      "family": [
@@ -1748,7 +1655,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/ArrowPierceChance1",
+     "id": "0eb06b6ce90c1fb962f05f5d384ebf984935c86e5535b8cf2282cfe671639880",
      "name": "관통",
      "level": 11,
      "family": [
@@ -1778,7 +1685,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/IncreasedAttackSpeed4",
+     "id": "566cdaef6d00cd2b136f7b753d9002f2a9c3ce70cd291264662b7606d2f3ff2c",
      "name": "명성",
      "level": 60,
      "family": [
@@ -1803,7 +1710,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/IncreasedAttackSpeed3",
+     "id": "98dac68d2541209569997d796d89066cedf06c5e4a78b69d4717bfdea6c255d2",
      "name": "숙련",
      "level": 37,
      "family": [
@@ -1828,7 +1735,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/IncreasedAttackSpeed2",
+     "id": "abd072a304b3d8cb79773fb1d51506f6e9fefbcdebd7a785c758e33f6969788a",
      "name": "쉬움",
      "level": 22,
      "family": [
@@ -1853,7 +1760,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/IncreasedAttackSpeed1",
+     "id": "8936c31e41207fa73c7dc1bf39fcda0aca4b312f96fa36bf375a148159e1e98a",
      "name": "스킬",
      "level": 1,
      "family": [
@@ -1886,7 +1793,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/AttackCriticalStrikeChance6",
+     "id": "450d2591233e0eb77cccf22248f1462321e39e5e22f84d57d2d8b64e7769debc",
      "name": "멸망",
      "level": 72,
      "family": [
@@ -1911,7 +1818,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/AttackCriticalStrikeChance5",
+     "id": "EUJYwHMqyNL5SdtZ2S5A==",
      "name": "폐허",
      "level": 58,
      "family": [
@@ -1936,7 +1843,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/AttackCriticalStrikeChance4",
+     "id": "EUJYwHMqyNL5SdtZ2S5Q==",
      "name": "대재난",
      "level": 44,
      "family": [
@@ -1961,7 +1868,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/AttackCriticalStrikeChance3",
+     "id": "EUJYwHMqyNL5SdtZ2S4g==",
      "name": "재난",
      "level": 30,
      "family": [
@@ -1986,7 +1893,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/AttackCriticalStrikeChance2",
+     "id": "EUJYwHMqyNL5SdtZ2S4w==",
      "name": "혼란",
      "level": 20,
      "family": [
@@ -2011,7 +1918,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/AttackCriticalStrikeChance1",
+     "id": "1be6376f27dd5c49ca8531e7437ad7e0d9b91c7ac8e3598b4440d36352b8dd9e",
      "name": "위험",
      "level": 5,
      "family": [
@@ -2044,7 +1951,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/AttackCriticalStrikeMultiplier6",
+     "id": "1be15e35afe894528bce32ae4474953269de47c6a4686ca04af5daf82b18c0b9",
      "name": "파괴",
      "level": 74,
      "family": [
@@ -2070,7 +1977,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/AttackCriticalStrikeMultiplier5",
+     "id": "ed336f33173ace73baf61a4a862052d5ae90f6a413b38ac355130cba10f53b3a",
      "name": "흉포함",
      "level": 59,
      "family": [
@@ -2096,7 +2003,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/AttackCriticalStrikeMultiplier4",
+     "id": "EUJYwHMqyNIYmQr5eHve2rMeQ=",
      "name": "광분",
      "level": 45,
      "family": [
@@ -2122,7 +2029,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/AttackCriticalStrikeMultiplier3",
+     "id": "71af4abc4b3b88e32ac377a6a3ccec8ea534109020bd8f247781207923e56434",
      "name": "격노",
      "level": 31,
      "family": [
@@ -2148,7 +2055,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/AttackCriticalStrikeMultiplier2",
+     "id": "EUJYwHMqyNIYmQr5eHve2rMeI=",
      "name": "분노",
      "level": 21,
      "family": [
@@ -2174,7 +2081,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/AttackCriticalStrikeMultiplier1",
+     "id": "EUJYwHMqyNIYmQr5eHve2rMeE=",
      "name": "노여움",
      "level": 8,
      "family": [
@@ -2208,7 +2115,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/GlobalProjectileSkillGemLevel1",
+     "id": "11f5520bb407ea6930498ea5e6ae8b0b27bf378d675c402f9bd7dd567510942b",
      "name": "궁수",
      "level": 5,
      "family": [
@@ -2238,7 +2145,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/Dexterity8",
+     "id": "dc44499f55af3343c028345cbca29672bfbd5d8cd735f7af1cd124f4a21c1350",
      "name": "유령",
      "level": 74,
      "family": [
@@ -2262,7 +2169,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/Dexterity7",
+     "id": "4a289b532e675eec25dc5b9b12e6c4c482cac312884e64d35ac90bf3088a310b",
      "name": "재규어",
      "level": 66,
      "family": [
@@ -2286,7 +2193,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/Dexterity6",
+     "id": "LZ4ujEwczH6dppHQ4DupfOEnSygn7Q=",
      "name": "표범",
      "level": 55,
      "family": [
@@ -2310,7 +2217,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/Dexterity5",
+     "id": "2ec315ebfc56d97648ee83e379d9e0a2bd3b2d76f4fc83921d4c13fdfcbbd8f4",
      "name": "흑표",
      "level": 44,
      "family": [
@@ -2334,7 +2241,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/Dexterity4",
+     "id": "LZ4ujEwczH6dppHQ4DupfOEnSygn7Y=",
      "name": "매",
      "level": 33,
      "family": [
@@ -2358,7 +2265,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/Dexterity3",
+     "id": "LZ4ujEwczH6dppHQ4DupfOEnSygn7E=",
      "name": "여우",
      "level": 22,
      "family": [
@@ -2382,7 +2289,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/Dexterity2",
+     "id": "a422764b462cf20509355696c3f424040312c44bac2aad19568d2951e25f7bd8",
      "name": "스라소니",
      "level": 11,
      "family": [
@@ -2406,7 +2313,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/Dexterity1",
+     "id": "06afdec229d8ad8e4b8e44ca7ea93e722ff023a20d6fcb5d20aa7cdc96c3a3c8",
      "name": "몽구스",
      "level": 1,
      "family": [
@@ -2438,7 +2345,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath6",
+     "id": "29e7f4312fc4068ef815297568fc89878b2c2d0a28d7c05457b42de4293c022a",
      "name": "착취",
      "level": 56,
      "family": [
@@ -2462,7 +2369,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath5",
+     "id": "730b23194b64679d7afbf53c6d614204a1e37795f80aff1a02f83064a4bd99fb",
      "name": "소모",
      "level": 45,
      "family": [
@@ -2486,7 +2393,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath4",
+     "id": "740c2c945ab97c194cc295d5be1bb604a5312d4c8be2282d8a40d7de3e9d1ab3",
      "name": "에움",
      "level": 34,
      "family": [
@@ -2510,7 +2417,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath3",
+     "id": "075699643b862b13f76c9882faf9cc4e4eaff70f43f7070dfba2fc3b843dbbcf",
      "name": "주입",
      "level": 23,
      "family": [
@@ -2534,7 +2441,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath2",
+     "id": "0ef615b53c43426475910797eced1ed314ef904929fbb3724b05b88bfc97cef1",
      "name": "삼투",
      "level": 12,
      "family": [
@@ -2558,7 +2465,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath1",
+     "id": "LZ4ujEwczH6dppHQ4nqs+amjiy6g+aCGv8VM5YQNr6sCZ2Is88=",
      "name": "흡수",
      "level": 1,
      "family": [
@@ -2590,7 +2497,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath6",
+     "id": "c6354448250171ddac286063a9c0826c037a8425425e5c14c0a76fb135108331",
      "name": "기백",
      "level": 55,
      "family": [
@@ -2614,7 +2521,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath5",
+     "id": "10c379587181f2117b772725d63f246991400618177899c3166d05cf64d78f0a",
      "name": "격파",
      "level": 44,
      "family": [
@@ -2638,7 +2545,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath4",
+     "id": "251157568786b25a2f98b6ba9523791a1de35e10210221aef216f3f17d202f94",
      "name": "정복",
      "level": 33,
      "family": [
@@ -2662,7 +2569,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath3",
+     "id": "285506f2297315c5a6eee1431e1bc21dde911b23f7480b771ad563259b10a9e7",
      "name": "대성공",
      "level": 22,
      "family": [
@@ -2686,7 +2593,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath2",
+     "id": "401c80cebf423fd1511ab045c288f9070b8c9094d80d903bd8ae3496e0c03ff9",
      "name": "승리",
      "level": 11,
      "family": [
@@ -2710,7 +2617,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath1",
+     "id": "820959238574c7c3198181c6f8f999256e5fe073935ac88ef119f15ebf6491ae",
      "name": "성공",
      "level": 1,
      "family": [
@@ -2738,11 +2645,11 @@
    "family": [
     "AdditionalArrows"
    ],
-   "template": "추가 화살을 발사할 초과 확률 +#%",
+   "template": "활 공격 시 추가 투사체를 발사할 초과 확률 +#%",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/AdditionalArrowChanceQuiver2",
+     "id": "9849febdfea83955a0d39fe8484ffb3a854c18251a10601bf84ae85924f431ef",
      "name": "파편화",
      "level": 80,
      "family": [
@@ -2752,7 +2659,7 @@
       "attack"
      ],
      "text": [
-      "추가 화살을 발사할 초과 확률 +(41—60)%"
+      "활 공격 시 추가 투사체를 발사할 초과 확률 +(41—60)%"
      ],
      "ranges": [
       [
@@ -2766,7 +2673,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/AdditionalArrowChanceQuiver1",
+     "id": "19e0ac83ce050d930fc11b4bb99d7856b8fe3cf30c3d8df10ace5cd64145661a",
      "name": "잉여",
      "level": 46,
      "family": [
@@ -2776,7 +2683,7 @@
       "attack"
      ],
      "text": [
-      "추가 화살을 발사할 초과 확률 +(25—40)%"
+      "활 공격 시 추가 투사체를 발사할 초과 확률 +(25—40)%"
      ],
      "ranges": [
       [

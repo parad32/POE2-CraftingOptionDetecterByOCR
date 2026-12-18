@@ -5,7 +5,7 @@
  "url": "https://poe2db.tw/kr/Talismans#ModifiersCalc",
  "source": "https://poe2db.tw/kr/Modifiers",
  "license": "CC BY-NC-SA 3.0 (poe2db.tw)",
- "fetched_at": "2026-12-01T12:28:34.719Z",
+ "fetched_at": "2026-12-18T05:47:52.813Z",
  "prefix": [
   {
    "family": [
@@ -15,7 +15,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/WeaponElementalDamageOnTwohandWeapon6",
+     "id": "95671138f88b08e5d5c6a01ca167324bab3818517ad5218d88e4ce55bdde7225",
      "name": "파괴적인",
      "level": 81,
      "family": [
@@ -43,7 +43,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/WeaponElementalDamageOnTwohandWeapon5",
+     "id": "cec984d68a220a4b50b673e67873bd7a77b4169fa3f5e61d4f25fba7b9d40b1d",
      "name": "압도하는",
      "level": 60,
      "family": [
@@ -71,7 +71,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/WeaponElementalDamageOnTwohandWeapon4",
+     "id": "17878b36421afee5526bb3fe062ae8e0e1371ee7c158b87983c7af5e19bdb83e",
      "name": "방출된",
      "level": 46,
      "family": [
@@ -99,7 +99,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/WeaponElementalDamageOnTwohandWeapon3",
+     "id": "ce936d5fb43e3b3107afc18c09f69c0c47471ed718961733dbe7fdc080d60a01",
      "name": "강화하는",
      "level": 33,
      "family": [
@@ -127,7 +127,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/WeaponElementalDamageOnTwohandWeapon2____",
+     "id": "0de3c4b08db21fda87ea430d555246f35e33b9f8b1fcd76a5665794bb40dd065",
      "name": "주입하는",
      "level": 16,
      "family": [
@@ -155,7 +155,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/WeaponElementalDamageOnTwohandWeapon1",
+     "id": "db4cecebaeae82dcc5512586c9f9d41d91be1a05c56a2c8348f53f211e22c458",
      "name": "촉진시키는",
      "level": 4,
      "family": [
@@ -191,7 +191,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalAddedColdDamageTwoHand10",
+     "id": "3661c784646d14991cce2e586a680eaf97aea15567865640f8f29215612559d4",
      "name": "결정화하는",
      "level": 81,
      "family": [
@@ -204,17 +204,17 @@
       "attack"
      ],
      "text": [
-      "냉기 피해 (112—124)~(168—189) 추가"
+      "냉기 피해 (102—114)~(154—173) 추가"
      ],
      "ranges": [
       [
        [
-        112,
-        124
+        102,
+        114
        ],
        [
-        168,
-        189
+        154,
+        173
        ]
       ]
      ],
@@ -222,7 +222,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalAddedColdDamageTwoHand9",
+     "id": "wcMpkYOqCNOIuTk5+Ztb0=",
      "name": "얼음 무덤의",
      "level": 75,
      "family": [
@@ -235,17 +235,17 @@
       "attack"
      ],
      "text": [
-      "냉기 피해 (84—107)~(126—161) 추가"
+      "냉기 피해 (77—98)~(115—148) 추가"
      ],
      "ranges": [
       [
        [
-        84,
-        107
+        77,
+        98
        ],
        [
-        126,
-        161
+        115,
+        148
        ]
       ]
      ],
@@ -253,7 +253,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalAddedColdDamageTwoHand8",
+     "id": "6a76700a67e4479d6111386f3cbb29bc9aab0ae2ba1059882cdca3e43305d60a",
      "name": "극지의",
      "level": 65,
      "family": [
@@ -266,17 +266,17 @@
       "attack"
      ],
      "text": [
-      "냉기 피해 (60—80)~(92—121) 추가"
+      "냉기 피해 (55—74)~(84—111) 추가"
      ],
      "ranges": [
       [
        [
-        60,
-        80
+        55,
+        74
        ],
        [
-        92,
-        121
+        84,
+        111
        ]
       ]
      ],
@@ -284,7 +284,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LocalAddedColdDamageTwoHand7",
+     "id": "d2f2db86b753c015a6f39f53fa67b56122caaec3dfa05ec1741d657025760521",
      "name": "빙하의",
      "level": 60,
      "family": [
@@ -297,17 +297,17 @@
       "attack"
      ],
      "text": [
-      "냉기 피해 (46—57)~(70—88) 추가"
+      "냉기 피해 (42—53)~(64—81) 추가"
      ],
      "ranges": [
       [
        [
-        46,
-        57
+        42,
+        53
        ],
        [
-        70,
-        88
+        64,
+        81
        ]
       ]
      ],
@@ -315,7 +315,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LocalAddedColdDamageTwoHand6",
+     "id": "9dd8490cfe9070721c64edc63b9075b04b00051144606b3fda3efdab55768b1f",
      "name": "얼어붙은",
      "level": 54,
      "family": [
@@ -328,17 +328,17 @@
       "attack"
      ],
      "text": [
-      "냉기 피해 (32—43)~(49—66) 추가"
+      "냉기 피해 (29—40)~(45—61) 추가"
      ],
      "ranges": [
       [
        [
-        32,
-        43
+        29,
+        40
        ],
        [
-        49,
-        66
+        45,
+        61
        ]
       ]
      ],
@@ -346,7 +346,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LocalAddedColdDamageTwoHand5",
+     "id": "wcMpkYOqCNOIuTk5+ZtbE=",
      "name": "동결의",
      "level": 46,
      "family": [
@@ -359,17 +359,17 @@
       "attack"
      ],
      "text": [
-      "냉기 피해 (25—30)~(38—46) 추가"
+      "냉기 피해 (23—28)~(35—43) 추가"
      ],
      "ranges": [
       [
        [
-        25,
-        30
+        23,
+        28
        ],
        [
-        38,
-        46
+        35,
+        43
        ]
       ]
      ],
@@ -377,7 +377,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/LocalAddedColdDamageTwoHand4",
+     "id": "wcMpkYOqCNOIuTk5+ZtbA=",
      "name": "차디찬",
      "level": 33,
      "family": [
@@ -390,17 +390,17 @@
       "attack"
      ],
      "text": [
-      "냉기 피해 (16—23)~(25—35) 추가"
+      "냉기 피해 (15—22)~(23—32) 추가"
      ],
      "ranges": [
       [
        [
-        16,
-        23
+        15,
+        22
        ],
        [
-        25,
-        35
+        23,
+        32
        ]
       ]
      ],
@@ -408,7 +408,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/LocalAddedColdDamageTwoHand3",
+     "id": "wcMpkYOqCNOIuTk5+Ztbc=",
      "name": "얼음 같은",
      "level": 16,
      "family": [
@@ -421,17 +421,17 @@
       "attack"
      ],
      "text": [
-      "냉기 피해 (10—14)~(15—23) 추가"
+      "냉기 피해 (9—13)~(14—22) 추가"
      ],
      "ranges": [
       [
        [
-        10,
-        14
+        9,
+        13
        ],
        [
-        15,
-        23
+        14,
+        22
        ]
       ]
      ],
@@ -439,7 +439,7 @@
     },
     {
      "tier": 9,
-     "id": "Data\\Mods/LocalAddedColdDamageTwoHand2",
+     "id": "wcMpkYOqCNOIuTk5+ZtbY=",
      "name": "냉각된",
      "level": 8,
      "family": [
@@ -452,7 +452,7 @@
       "attack"
      ],
      "text": [
-      "냉기 피해 (5—8)~(9—14) 추가"
+      "냉기 피해 (5—8)~(8—13) 추가"
      ],
      "ranges": [
       [
@@ -461,8 +461,8 @@
         8
        ],
        [
-        9,
-        14
+        8,
+        13
        ]
       ]
      ],
@@ -470,7 +470,7 @@
     },
     {
      "tier": 10,
-     "id": "Data\\Mods/LocalAddedColdDamageTwoHand1",
+     "id": "9cffad2a0884b8e975e2f954ac303d835a801079307bc943407a6ee1d827472c",
      "name": "서리 내린",
      "level": 1,
      "family": [
@@ -509,7 +509,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercent8",
+     "id": "a68a04cc16b73866d78b471a95fffbedbe1296856c2d6fa1953cd01f29499110",
      "name": "무자비한",
      "level": 82,
      "family": [
@@ -535,7 +535,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercent7",
+     "id": "1223653d1f5461608be91339a7c430ba9220e92a1727f20186299846b4636890",
      "name": "압제적인",
      "level": 75,
      "family": [
@@ -561,7 +561,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercent6",
+     "id": "aed59877c15c9d46e77ff342978a35b9b396a2fc7059e4327888d353a7bd05dc",
      "name": "잔혹한",
      "level": 60,
      "family": [
@@ -587,7 +587,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercent5",
+     "id": "87640d51644d55ac3e37a60198896cc093bac8a47d7b11656c7e5ac07d2eceeb",
      "name": "피에 목마른",
      "level": 46,
      "family": [
@@ -613,7 +613,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercent4",
+     "id": "0091af16505100f967c35c47bf13ad2b107303df46cc55f211648956c5f8d234",
      "name": "포악한",
      "level": 33,
      "family": [
@@ -639,7 +639,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercent3",
+     "id": "b17240f3b824e82655af3d314423ad0c9daa42f67d934bdc82262af7ada6fb9e",
      "name": "사악한",
      "level": 16,
      "family": [
@@ -665,7 +665,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercent2",
+     "id": "38d165010346f1b1e07ffb033cac5e3ee0f51a037a2d14bc9c522a6fa75d5bf0",
      "name": "톱니의",
      "level": 8,
      "family": [
@@ -691,7 +691,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercent1",
+     "id": "82a100794a3d7ebfe108f38810e8080d30341136fc3a9e03a6c956ca09f35e79",
      "name": "무거운",
      "level": 1,
      "family": [
@@ -725,7 +725,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercentAndAccuracyRating8",
+     "id": "731792543dd8c29fc69fdfbf0c7a1cb538cc11bd72e60120089cd685f6d813ac",
      "name": "독재자의",
      "level": 81,
      "family": [
@@ -758,7 +758,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercentAndAccuracyRating7",
+     "id": "a91a161d5276a515b15bd01fbe3219d528ee30533c08b443da0183fe14739d18",
      "name": "황제의",
      "level": 70,
      "family": [
@@ -791,7 +791,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercentAndAccuracyRating6",
+     "id": "f42cb3ea220a482e99ff0561ebcbb068cc1c7a9a355b78de0973c88f0c882f5e",
      "name": "정복자의",
      "level": 65,
      "family": [
@@ -824,7 +824,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercentAndAccuracyRating5",
+     "id": "ff5d73ff32d0fb3e91a15870018ce620a1066d3af1783ccd6999383d0fe2183f",
      "name": "용사의",
      "level": 54,
      "family": [
@@ -857,7 +857,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercentAndAccuracyRating4",
+     "id": "d4d13140f6e8359ee7ccc9a16f668164e9602d2f06f73584dbe2c944a9dcb05c",
      "name": "용병의",
      "level": 38,
      "family": [
@@ -890,7 +890,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercentAndAccuracyRating3",
+     "id": "d200ec2b69e63999fd4829d940a0d7fd28bb425bc3356e0e52a9b41552821580",
      "name": "강탈자의",
      "level": 23,
      "family": [
@@ -923,7 +923,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercentAndAccuracyRating2",
+     "id": "e91f412deaf11389ebe3ff45b6ab8956493c7cd0270827e52be61e4c074b1f01",
      "name": "숙련공의",
      "level": 14,
      "family": [
@@ -956,7 +956,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/LocalIncreasedPhysicalDamagePercentAndAccuracyRating1",
+     "id": "6b446bc2ddad3c5c36a2c8905c775c7c45b6537b251c5a5eb83a3cfb1c31f7a8",
      "name": "종자의",
      "level": 8,
      "family": [
@@ -997,7 +997,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalAddedPhysicalDamageTwoHand9",
+     "id": "19dbfa846ffcde4e1b6fa60bbae2739e00252e0a7aaf017bc5b346f1162f2b7a",
      "name": "빛을 뿜는",
      "level": 75,
      "family": [
@@ -1009,17 +1009,17 @@
       "attack"
      ],
      "text": [
-      "물리 피해 (37—55)~(63—94) 추가"
+      "물리 피해 (34—51)~(58—86) 추가"
      ],
      "ranges": [
       [
        [
-        37,
-        55
+        34,
+        51
        ],
        [
-        63,
-        94
+        58,
+        86
        ]
       ]
      ],
@@ -1027,7 +1027,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalAddedPhysicalDamageTwoHand8",
+     "id": "669c6b73301500646ab2cbe6a988194200c45bc0a90a7dca8a55fd5474eac878",
      "name": "단조한",
      "level": 65,
      "family": [
@@ -1039,17 +1039,17 @@
       "attack"
      ],
      "text": [
-      "물리 피해 (29—44)~(50—75) 추가"
+      "물리 피해 (27—41)~(46—69) 추가"
      ],
      "ranges": [
       [
        [
-        29,
-        44
+        27,
+        41
        ],
        [
-        50,
-        75
+        46,
+        69
        ]
       ]
      ],
@@ -1057,7 +1057,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalAddedPhysicalDamageTwoHand7",
+     "id": "f65d224152ae84275a50149b4311c270e1ac09856c1c1aefb4f41e42ec2b59e2",
      "name": "날이 선",
      "level": 60,
      "family": [
@@ -1069,17 +1069,17 @@
       "attack"
      ],
      "text": [
-      "물리 피해 (23—35)~(39—59) 추가"
+      "물리 피해 (21—32)~(36—54) 추가"
      ],
      "ranges": [
       [
        [
-        23,
-        35
+        21,
+        32
        ],
        [
-        39,
-        59
+        36,
+        54
        ]
       ]
      ],
@@ -1087,7 +1087,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LocalAddedPhysicalDamageTwoHand6",
+     "id": "156e9d061e0596b501996fefba7533b6198139178fda757bdfb153cf35131677",
      "name": "담금질한",
      "level": 54,
      "family": [
@@ -1099,17 +1099,17 @@
       "attack"
      ],
      "text": [
-      "물리 피해 (19—29)~(33—49) 추가"
+      "물리 피해 (17—27)~(30—45) 추가"
      ],
      "ranges": [
       [
        [
-        19,
-        29
+        17,
+        27
        ],
        [
-        33,
-        49
+        30,
+        45
        ]
       ]
      ],
@@ -1117,7 +1117,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LocalAddedPhysicalDamageTwoHand5",
+     "id": "a747204a25f29df68e142edefe7efda05833a06bb94f1109a52e456f98ddc970",
      "name": "번뜩이는",
      "level": 46,
      "family": [
@@ -1129,17 +1129,17 @@
       "attack"
      ],
      "text": [
-      "물리 피해 (14—21)~(25—37) 추가"
+      "물리 피해 (13—20)~(23—34) 추가"
      ],
      "ranges": [
       [
        [
-        14,
-        21
+        13,
+        20
        ],
        [
-        25,
-        37
+        23,
+        34
        ]
       ]
      ],
@@ -1147,7 +1147,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LocalAddedPhysicalDamageTwoHand4",
+     "id": "28734c184d96586e409ae0e074d8d6e9024c8560b9100e188ef1fd499999642f",
      "name": "연마한",
      "level": 33,
      "family": [
@@ -1159,17 +1159,17 @@
       "attack"
      ],
      "text": [
-      "물리 피해 (11—17)~(20—30) 추가"
+      "물리 피해 (10—16)~(18—28) 추가"
      ],
      "ranges": [
       [
        [
-        11,
-        17
+        10,
+        16
        ],
        [
-        20,
-        30
+        18,
+        28
        ]
       ]
      ],
@@ -1177,7 +1177,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/LocalAddedPhysicalDamageTwoHand3",
+     "id": "ef0bd42be9926ef440e5d5354ba2e15a1c2e48e466c635364b42c45efd89f16c",
      "name": "광택 나는",
      "level": 16,
      "family": [
@@ -1189,17 +1189,17 @@
       "attack"
      ],
      "text": [
-      "물리 피해 (8—12)~(15—22) 추가"
+      "물리 피해 (7—11)~(14—21) 추가"
      ],
      "ranges": [
       [
        [
-        8,
-        12
+        7,
+        11
        ],
        [
-        15,
-        22
+        14,
+        21
        ]
       ]
      ],
@@ -1207,7 +1207,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/LocalAddedPhysicalDamageTwoHand2",
+     "id": "61d070a1afd0ad4925b518d3d334927d2d093f788fe15601222b92e1284e4ec0",
      "name": "윤이 나는",
      "level": 8,
      "family": [
@@ -1219,7 +1219,7 @@
       "attack"
      ],
      "text": [
-      "물리 피해 (5—8)~(10—15) 추가"
+      "물리 피해 (5—8)~(9—14) 추가"
      ],
      "ranges": [
       [
@@ -1228,8 +1228,8 @@
         8
        ],
        [
-        10,
-        15
+        9,
+        14
        ]
       ]
      ],
@@ -1237,7 +1237,7 @@
     },
     {
      "tier": 9,
-     "id": "Data\\Mods/LocalAddedPhysicalDamageTwoHand1",
+     "id": "4e86d2267f82f61f85a7caf43989301949d5be8313fe27a79a3a9883a791eaf1",
      "name": "미광의",
      "level": 1,
      "family": [
@@ -1275,7 +1275,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalAddedLightningDamageTwoHand10",
+     "id": "8ccf04efea9f779259b742f4f64230743c18dedd0560778e02ff8af49ac91c9d",
      "name": "증발의",
      "level": 81,
      "family": [
@@ -1288,17 +1288,17 @@
       "attack"
      ],
      "text": [
-      "번개 피해 (1—19)~(310—358) 추가"
+      "번개 피해 (1—18)~(283—328) 추가"
      ],
      "ranges": [
       [
        [
         1,
-        19
+        18
        ],
        [
-        310,
-        358
+        283,
+        328
        ]
       ]
      ],
@@ -1306,7 +1306,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalAddedLightningDamageTwoHand9",
+     "id": "9a08db0fe052b66f3c1adc9f81e9f579d7d66d918e2a9cd6348c3b612d2c5237",
      "name": "전기 처형의",
      "level": 75,
      "family": [
@@ -1319,17 +1319,17 @@
       "attack"
      ],
      "text": [
-      "번개 피해 (1—16)~(239—300) 추가"
+      "번개 피해 (1—15)~(219—275) 추가"
      ],
      "ranges": [
       [
        [
         1,
-        16
+        15
        ],
        [
-        239,
-        300
+        219,
+        275
        ]
       ]
      ],
@@ -1337,7 +1337,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalAddedLightningDamageTwoHand8",
+     "id": "4c7839a2b7e8ea497a90cac547ee14f0eda9ec376a871899c4ca476c88081fb4",
      "name": "방전의",
      "level": 65,
      "family": [
@@ -1350,17 +1350,17 @@
       "attack"
      ],
      "text": [
-      "번개 피해 (1—13)~(168—231) 추가"
+      "번개 피해 (1—12)~(154—212) 추가"
      ],
      "ranges": [
       [
        [
         1,
-        13
+        12
        ],
        [
-        168,
-        231
+        154,
+        212
        ]
       ]
      ],
@@ -1368,7 +1368,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LocalAddedLightningDamageTwoHand7",
+     "id": "eb394b417fba764fadf76297e67273a511933ff80bb5fb6e9e0dff60c5a6f5e3",
      "name": "감전의",
      "level": 60,
      "family": [
@@ -1381,7 +1381,7 @@
       "attack"
      ],
      "text": [
-      "번개 피해 (1—8)~(128—162) 추가"
+      "번개 피해 (1—8)~(117—149) 추가"
      ],
      "ranges": [
       [
@@ -1390,8 +1390,8 @@
         8
        ],
        [
-        128,
-        162
+        117,
+        149
        ]
       ]
      ],
@@ -1399,7 +1399,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LocalAddedLightningDamageTwoHand6",
+     "id": "e26482efe3b24c273566136dc8f72915f11a4e238bf7ae246119a9461b76dc50",
      "name": "전호의",
      "level": 54,
      "family": [
@@ -1412,7 +1412,7 @@
       "attack"
      ],
      "text": [
-      "번개 피해 (1—6)~(93—122) 추가"
+      "번개 피해 (1—6)~(85—112) 추가"
      ],
      "ranges": [
       [
@@ -1421,8 +1421,8 @@
         6
        ],
        [
-        93,
-        122
+        85,
+        112
        ]
       ]
      ],
@@ -1430,7 +1430,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LocalAddedLightningDamageTwoHand5",
+     "id": "1a6121da5d0d717b12c74c3364e52ce96da93797eda60d58d769189bddb36995",
      "name": "전기불꽃의",
      "level": 46,
      "family": [
@@ -1443,7 +1443,7 @@
       "attack"
      ],
      "text": [
-      "번개 피해 (1—4)~(80—88) 추가"
+      "번개 피해 (1—4)~(73—81) 추가"
      ],
      "ranges": [
       [
@@ -1452,8 +1452,8 @@
         4
        ],
        [
-        80,
-        88
+        73,
+        81
        ]
       ]
      ],
@@ -1461,7 +1461,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/LocalAddedLightningDamageTwoHand4",
+     "id": "410fd4b8bb1d8f517e624c1a878874895711c58249926b564c230dfe915e63d9",
      "name": "치직대는",
      "level": 33,
      "family": [
@@ -1474,7 +1474,7 @@
       "attack"
      ],
      "text": [
-      "번개 피해 (1—4)~(53—76) 추가"
+      "번개 피해 (1—4)~(48—70) 추가"
      ],
      "ranges": [
       [
@@ -1483,8 +1483,8 @@
         4
        ],
        [
-        53,
-        76
+        48,
+        70
        ]
       ]
      ],
@@ -1492,7 +1492,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/LocalAddedLightningDamageTwoHand3",
+     "id": "a966ac55e6627ebf3e28389aa3f8f5cd4594968c6053cab46dffad051289daac",
      "name": "타닥대는",
      "level": 16,
      "family": [
@@ -1505,7 +1505,7 @@
       "attack"
      ],
      "text": [
-      "번개 피해 (1—3)~(31—43) 추가"
+      "번개 피해 (1—3)~(28—40) 추가"
      ],
      "ranges": [
       [
@@ -1514,8 +1514,8 @@
         3
        ],
        [
-        31,
-        43
+        28,
+        40
        ]
       ]
      ],
@@ -1523,7 +1523,7 @@
     },
     {
      "tier": 9,
-     "id": "Data\\Mods/LocalAddedLightningDamageTwoHand2",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNriGwg+aIAfcQApYcNaCsDZGdvJujpuuGIr4XGQ==",
      "name": "웅웅대는",
      "level": 8,
      "family": [
@@ -1536,7 +1536,7 @@
       "attack"
      ],
      "text": [
-      "번개 피해 (1—2)~(19—27) 추가"
+      "번개 피해 (1—2)~(17—25) 추가"
      ],
      "ranges": [
       [
@@ -1545,8 +1545,8 @@
         2
        ],
        [
-        19,
-        27
+        17,
+        25
        ]
       ]
      ],
@@ -1554,7 +1554,7 @@
     },
     {
      "tier": 10,
-     "id": "Data\\Mods/LocalAddedLightningDamageTwoHand1_",
+     "id": "6ca66c0067c31ad021934f14fb94687837095514b2989d1647075f73982d972b",
      "name": "윙윙대는",
      "level": 1,
      "family": [
@@ -1567,7 +1567,7 @@
       "attack"
      ],
      "text": [
-      "번개 피해 1~(7—10) 추가"
+      "번개 피해 1~(6—10) 추가"
      ],
      "ranges": [
       [
@@ -1576,7 +1576,7 @@
         1
        ],
        [
-        7,
+        6,
         10
        ]
       ]
@@ -1593,7 +1593,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalIncreasedAccuracy9_",
+     "id": "2121b7e941536e07cd1c3a93a2cb8b0236b72d692c7b0ed0b00fc73e200362f8",
      "name": "아마존의",
      "level": 76,
      "family": [
@@ -1617,7 +1617,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalIncreasedAccuracy8",
+     "id": "UcN5sWLrWJD4XE",
      "name": "레인저의",
      "level": 67,
      "family": [
@@ -1641,7 +1641,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalIncreasedAccuracy7",
+     "id": "UcN5sWLrWJD4XL",
      "name": "사냥꾼의",
      "level": 58,
      "family": [
@@ -1665,7 +1665,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LocalIncreasedAccuracy6",
+     "id": "3b666766c80e829c98a71c15d794be35864e1856b8c376543c3778ffdca647ba",
      "name": "안정적인",
      "level": 48,
      "family": [
@@ -1689,7 +1689,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LocalIncreasedAccuracy5",
+     "id": "ee36e6d29e9727b1d2b35aac3abeb07af43d44d8f93c3bf7138df74ceee351f1",
      "name": "일관된",
      "level": 36,
      "family": [
@@ -1713,7 +1713,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LocalIncreasedAccuracy4",
+     "id": "4f9ce157c78160c701f63ce3b0bf914db26d23dfa3dbee366c7d694deb5dc979",
      "name": "치밀한",
      "level": 26,
      "family": [
@@ -1737,7 +1737,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/LocalIncreasedAccuracy3",
+     "id": "UcN5sWLrWJD4XP",
      "name": "집중",
      "level": 18,
      "family": [
@@ -1761,7 +1761,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/LocalIncreasedAccuracy2",
+     "id": "UcN5sWLrWJD4XO",
      "name": "믿음직한",
      "level": 13,
      "family": [
@@ -1785,7 +1785,7 @@
     },
     {
      "tier": 9,
-     "id": "Data\\Mods/LocalIncreasedAccuracy1",
+     "id": "bfb7ce7abac4e1d5dabb6f4a9fd69da052d7124803997fa4baf63d87a063f3b6",
      "name": "정확한",
      "level": 8,
      "family": [
@@ -1817,7 +1817,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalAddedFireDamageTwoHand10",
+     "id": "75a00cf850bcb4a50d99a7b902a4d429d845fe083c591e0e802685003cb6b3a3",
      "name": "탄화한",
      "level": 81,
      "family": [
@@ -1830,17 +1830,17 @@
       "attack"
      ],
      "text": [
-      "화염 피해 (135—156)~(205—236) 추가"
+      "화염 피해 (123—143)~(187—216) 추가"
      ],
      "ranges": [
       [
        [
-        135,
-        156
+        123,
+        143
        ],
        [
-        205,
-        236
+        187,
+        216
        ]
       ]
      ],
@@ -1848,7 +1848,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalAddedFireDamageTwoHand9",
+     "id": "ede403bc49ec1c9f1bac2157372d6d8900915f3f543265022d1c3f5c2a4c1152",
      "name": "화장하는",
      "level": 75,
      "family": [
@@ -1861,17 +1861,17 @@
       "attack"
      ],
      "text": [
-      "화염 피해 (102—130)~(155—198) 추가"
+      "화염 피해 (93—119)~(142—182) 추가"
      ],
      "ranges": [
       [
        [
-        102,
-        130
+        93,
+        119
        ],
        [
-        155,
-        198
+        142,
+        182
        ]
       ]
      ],
@@ -1879,7 +1879,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalAddedFireDamageTwoHand8_",
+     "id": "9adacbb02516bdab7bcb6514bcff254d6127084a82618afd70f27b6ebf26a9ec",
      "name": "폭발하는",
      "level": 65,
      "family": [
@@ -1892,17 +1892,17 @@
       "attack"
      ],
      "text": [
-      "화염 피해 (73—97)~(112—149) 추가"
+      "화염 피해 (67—89)~(102—137) 추가"
      ],
      "ranges": [
       [
        [
-        73,
-        97
+        67,
+        89
        ],
        [
-        112,
-        149
+        102,
+        137
        ]
       ]
      ],
@@ -1910,7 +1910,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LocalAddedFireDamageTwoHand7",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNriGwg+aCAeIdMpkYOqCNOIuTk5+ZtbM=",
      "name": "소각하는",
      "level": 60,
      "family": [
@@ -1923,17 +1923,17 @@
       "attack"
      ],
      "text": [
-      "화염 피해 (56—70)~(84—107) 추가"
+      "화염 피해 (51—64)~(77—98) 추가"
      ],
      "ranges": [
       [
        [
-        56,
-        70
+        51,
+        64
        ],
        [
-        84,
-        107
+        77,
+        98
        ]
       ]
      ],
@@ -1941,7 +1941,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LocalAddedFireDamageTwoHand6",
+     "id": "98378c15381b04ea231bfe5c947f341ab7e18f7d4b2c87b80f94ba85bf32ea8d",
      "name": "작열하는",
      "level": 54,
      "family": [
@@ -1954,17 +1954,17 @@
       "attack"
      ],
      "text": [
-      "화염 피해 (39—53)~(59—80) 추가"
+      "화염 피해 (36—49)~(54—74) 추가"
      ],
      "ranges": [
       [
        [
-        39,
-        53
+        36,
+        49
        ],
        [
-        59,
-        80
+        54,
+        74
        ]
       ]
      ],
@@ -1972,7 +1972,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LocalAddedFireDamageTwoHand5",
+     "id": "3325cb6861d37ea2dbf02c689729339c4c10c356366cf1324a6dd196b328117a",
      "name": "불을 뿜는",
      "level": 46,
      "family": [
@@ -1985,17 +1985,17 @@
       "attack"
      ],
      "text": [
-      "화염 피해 (30—37)~(45—56) 추가"
+      "화염 피해 (27—34)~(41—52) 추가"
      ],
      "ranges": [
       [
        [
-        30,
-        37
+        27,
+        34
        ],
        [
-        45,
-        56
+        41,
+        52
        ]
       ]
      ],
@@ -2003,7 +2003,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/LocalAddedFireDamageTwoHand4",
+     "id": "82cea5c5edad8702dca9a11e9661414eacd1b452677f50708ab7f0567c2e9dec",
      "name": "불타는",
      "level": 33,
      "family": [
@@ -2016,17 +2016,17 @@
       "attack"
      ],
      "text": [
-      "화염 피해 (19—27)~(30—42) 추가"
+      "화염 피해 (17—25)~(27—39) 추가"
      ],
      "ranges": [
       [
        [
-        19,
-        27
+        17,
+        25
        ],
        [
-        30,
-        42
+        27,
+        39
        ]
       ]
      ],
@@ -2034,7 +2034,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/LocalAddedFireDamageTwoHand3",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNriGwg+aCAeIdMpkYOqCNOIuTk5+Ztbc=",
      "name": "연기 나는",
      "level": 16,
      "family": [
@@ -2047,17 +2047,17 @@
       "attack"
      ],
      "text": [
-      "화염 피해 (11—17)~(19—28) 추가"
+      "화염 피해 (10—16)~(17—26) 추가"
      ],
      "ranges": [
       [
        [
-        11,
-        17
+        10,
+        16
        ],
        [
-        19,
-        28
+        17,
+        26
        ]
       ]
      ],
@@ -2065,7 +2065,7 @@
     },
     {
      "tier": 9,
-     "id": "Data\\Mods/LocalAddedFireDamageTwoHand2",
+     "id": "bede178643c545afdb7442357e9602795d956c374284001bec4098b3ba1fb0ae",
      "name": "그을린",
      "level": 8,
      "family": [
@@ -2078,17 +2078,17 @@
       "attack"
      ],
      "text": [
-      "화염 피해 (6—9)~(10—16) 추가"
+      "화염 피해 (5—9)~(9—15) 추가"
      ],
      "ranges": [
       [
        [
-        6,
+        5,
         9
        ],
        [
-        10,
-        16
+        9,
+        15
        ]
       ]
      ],
@@ -2096,7 +2096,7 @@
     },
     {
      "tier": 10,
-     "id": "Data\\Mods/LocalAddedFireDamageTwoHand1",
+     "id": "0a4073b9235b41ed307d99cd0b98ef771d9a0437de20d6e88f9baee9d44016e4",
      "name": "달궈진",
      "level": 1,
      "family": [
@@ -2131,13 +2131,65 @@
  "suffix": [
   {
    "family": [
+    "MaximumRage"
+   ],
+   "template": "격노 최대치 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "12406758051bc03c397b20fb99b5b7d41cd0da228effc08164c5f5c424134128",
+     "name": "광폭화",
+     "level": 75,
+     "family": [
+      "MaximumRage"
+     ],
+     "tags": [],
+     "text": [
+      "격노 최대치 +(13—18)"
+     ],
+     "ranges": [
+      [
+       [
+        13,
+        18
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "8d8de7004f7385c04c2f2c2f6f0cb1716ba58232a87115b79fc112f24d262890",
+     "name": "격노",
+     "level": 55,
+     "family": [
+      "MaximumRage"
+     ],
+     "tags": [],
+     "text": [
+      "격노 최대치 +(8—12)"
+     ],
+     "ranges": [
+      [
+       [
+        8,
+        12
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
     "IncreasedAttackSpeed"
    ],
    "template": "공격 속도 #% 증가",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalIncreasedAttackSpeed8",
+     "id": "222fb4249910527f965167a025876e750f64ad1939de369e8229cc3fe92de827",
      "name": "축제",
      "level": 77,
      "family": [
@@ -2162,7 +2214,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalIncreasedAttackSpeed7",
+     "id": "60dccc137e05753dc81f4dde71c14a5b9b992896b8c2e53813c329c337129ac5",
      "name": "악명",
      "level": 60,
      "family": [
@@ -2187,7 +2239,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalIncreasedAttackSpeed6",
+     "id": "b9962728b7872019ea3726ec18a933d21c762632db075e7c670f7aad80fd159f",
      "name": "명망",
      "level": 45,
      "family": [
@@ -2212,7 +2264,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LocalIncreasedAttackSpeed5",
+     "id": "97edd8fac37973f7437784cff826d623b2127ed2c229b3ddf9c83689e3bfb0a1",
      "name": "갈채",
      "level": 37,
      "family": [
@@ -2237,7 +2289,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LocalIncreasedAttackSpeed4",
+     "id": "4dc3518951ab5b87fc077fcec8b02af77a9f96d322716244d8fbb79ba631b2fb",
      "name": "명성",
      "level": 30,
      "family": [
@@ -2262,7 +2314,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LocalIncreasedAttackSpeed3",
+     "id": "9e028bf65a49da4c91942b2b5097ee1643cf9d32a5c94bc69050948c9e9fd276",
      "name": "숙련",
      "level": 22,
      "family": [
@@ -2287,7 +2339,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/LocalIncreasedAttackSpeed2",
+     "id": "96331dafae1e2e43a96117ba6f7eff0b4642b2f137f776a08db20f566ec56536",
      "name": "쉬움",
      "level": 11,
      "family": [
@@ -2312,7 +2364,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/LocalIncreasedAttackSpeed1",
+     "id": "18e93d629d88f616387557062d70bdb2f097e3cc4f3a19fe3ec7cdf8b11ca960",
      "name": "스킬",
      "level": 1,
      "family": [
@@ -2339,141 +2391,35 @@
   },
   {
    "family": [
-    "StunDurationIncreasePercent"
+    "AdditionalChargeChance"
    ],
-   "template": "기절 지속시간 #% 증가",
+   "template": "권능 충전 획득 시 #% 확률로 권능 충전 #개 추가 획득",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/StunDuration6",
-     "name": "뇌진탕",
-     "level": 71,
+     "id": "f56e0345a9dbd699e78fe3c62ee523a52971d61c874a8a1251427bd2d144bf03",
+     "name": "권능",
+     "level": 50,
      "family": [
-      "StunDurationIncreasePercent"
+      "AdditionalChargeChance"
      ],
      "tags": [],
      "text": [
-      "기절 지속시간 (27—30)% 증가"
+      "권능 충전 획득 시 (30—50)% 확률로 권능 충전 1개 추가 획득"
      ],
      "ranges": [
       [
        [
-        27,
-        30
-       ]
-      ]
-     ],
-     "weight": 1000
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/StunDuration5",
-     "name": "비틀거림",
-     "level": 58,
-     "family": [
-      "StunDurationIncreasePercent"
-     ],
-     "tags": [],
-     "text": [
-      "기절 지속시간 (23—26)% 증가"
-     ],
-     "ranges": [
-      [
+        30,
+        50
+       ],
        [
-        23,
-        26
+        1,
+        1
        ]
       ]
      ],
-     "weight": 1000
-    },
-    {
-     "tier": 3,
-     "id": "Data\\Mods/StunDuration4",
-     "name": "강타",
-     "level": 44,
-     "family": [
-      "StunDurationIncreasePercent"
-     ],
-     "tags": [],
-     "text": [
-      "기절 지속시간 (20—22)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        20,
-        22
-       ]
-      ]
-     ],
-     "weight": 1000
-    },
-    {
-     "tier": 4,
-     "id": "Data\\Mods/StunDuration3",
-     "name": "기절",
-     "level": 30,
-     "family": [
-      "StunDurationIncreasePercent"
-     ],
-     "tags": [],
-     "text": [
-      "기절 지속시간 (17—19)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        17,
-        19
-       ]
-      ]
-     ],
-     "weight": 1000
-    },
-    {
-     "tier": 5,
-     "id": "Data\\Mods/StunDuration2",
-     "name": "혼미",
-     "level": 18,
-     "family": [
-      "StunDurationIncreasePercent"
-     ],
-     "tags": [],
-     "text": [
-      "기절 지속시간 (14—16)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        14,
-        16
-       ]
-      ]
-     ],
-     "weight": 1000
-    },
-    {
-     "tier": 6,
-     "id": "Data\\Mods/StunDuration1",
-     "name": "충격",
-     "level": 5,
-     "family": [
-      "StunDurationIncreasePercent"
-     ],
-     "tags": [],
-     "text": [
-      "기절 지속시간 (11—13)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        11,
-        13
-       ]
-      ]
-     ],
-     "weight": 1000
+     "weight": 1
     }
    ]
   },
@@ -2485,7 +2431,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements5",
+     "id": "264673c2bfb833664694abeeef3d15ac8470689160e4b138ce458cf4ff0a2371",
      "name": "능숙",
      "level": 60,
      "family": [
@@ -2507,7 +2453,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements4",
+     "id": "5f35b5b8950f91068064a233c0f077335a08b1dab1897b1c4a1905af174418c7",
      "name": "실력",
      "level": 52,
      "family": [
@@ -2529,7 +2475,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements3",
+     "id": "cb0e8bd9c661ce097a6ca53f458588c1df13b6da0d2be943d45b41e4a42620ac",
      "name": "재능",
      "level": 40,
      "family": [
@@ -2551,7 +2497,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements2",
+     "id": "879002bced02cba937a68be405a9656c919cfea4fda4401adefcf03b8ad72d80",
      "name": "적격자",
      "level": 32,
      "family": [
@@ -2573,7 +2519,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements1",
+     "id": "78f6a924ac1d56b4595129fa70e1543d1ddc4a6ec4c2184e9e4f2ef835caba99",
      "name": "자격자",
      "level": 24,
      "family": [
@@ -2603,7 +2549,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LifeGainPerTargetLocal4",
+     "id": "d45824ee1237b031270054be1bfb013bb0ab91094285f9a800cf322e3ea3f1cd",
      "name": "자양분",
      "level": 40,
      "family": [
@@ -2628,7 +2574,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LifeGainPerTargetLocal3",
+     "id": "LZ4ujEwczH6dppHQ4jiu+Kmjiy6tue2PPEKEZ0BF6iLDZDP",
      "name": "재성장",
      "level": 30,
      "family": [
@@ -2653,7 +2599,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LifeGainPerTargetLocal2",
+     "id": "LZ4ujEwczH6dppHQ4jiu+Kmjiy6tue2PPEKEZ0BF6iLDZDO",
      "name": "재생",
      "level": 20,
      "family": [
@@ -2678,7 +2624,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LifeGainPerTargetLocal1",
+     "id": "6eddb104e6e0217efb5fe109ba6ae9ebca5c22545f0d80ab7a3c093e9676a266",
      "name": "회춘",
      "level": 8,
      "family": [
@@ -2711,7 +2657,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/GlobalMeleeSkillGemLevelTwoHandWeapon5",
+     "id": "dc5cd6cf98228bb60e4cd84105ef1ae373eec5a4fff24ca5190542f9e24ca21a",
      "name": "전쟁",
      "level": 81,
      "family": [
@@ -2735,7 +2681,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/GlobalMeleeSkillGemLevelTwoHandWeapon4",
+     "id": "e97d1c41be9b4b624e229060cfb7d9b16d8e9f0e7e5ac44e9f5c54943a87a7e1",
      "name": "전투",
      "level": 55,
      "family": [
@@ -2759,7 +2705,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/GlobalMeleeSkillGemLevelTwoHandWeapon3",
+     "id": "d55b1e11209bf433ff2c1b362b1ac6467e397d260bd5de742c408658cadfc647",
      "name": "갈등",
      "level": 36,
      "family": [
@@ -2783,7 +2729,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/GlobalMeleeSkillGemLevelTwoHandWeapon2",
+     "id": "ae1164a91b5acaa858d7555a545afd57deae43cc1f198dc6965ae3c798a79901",
      "name": "결투",
      "level": 18,
      "family": [
@@ -2815,7 +2761,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/ManaLeechLocal5",
+     "id": "38d8fe0f892b5d5bea093855c33eb7eeae2441ce6cd195687b55372354c66655",
      "name": "절박한 자",
      "level": 65,
      "family": [
@@ -2841,7 +2787,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/ManaLeechLocal4",
+     "id": "EUQg==",
      "name": "가뭄",
      "level": 54,
      "family": [
@@ -2867,7 +2813,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/ManaLeechLocal3",
+     "id": "EURQ==",
      "name": "메마름",
      "level": 38,
      "family": [
@@ -2893,7 +2839,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/ManaLeechLocal2",
+     "id": "EURA==",
      "name": "바짝 마른 자",
      "level": 21,
      "family": [
@@ -2927,7 +2873,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LifeLeechLocal5",
+     "id": "1252613b87977afa060d16b6138020d2e263505bb6868530b13a00944ff250c2",
      "name": "뱀파이어",
      "level": 65,
      "family": [
@@ -2953,7 +2899,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LifeLeechLocal4",
+     "id": "f00b9bd12c246999f3578e355fd958943190c60a34eaf474ba2e94df88196ea0",
      "name": "칠성장어",
      "level": 54,
      "family": [
@@ -2979,7 +2925,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LifeLeechLocal3",
+     "id": "9cc50932eb717632e875e4e802ca3857f20694cd136ae93aa84e78b1cf021c2d",
      "name": "빨판상어",
      "level": 38,
      "family": [
@@ -3005,7 +2951,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LifeLeechLocal2",
+     "id": "87dfdd9c70cf4af9038d647750a4eb5b5c3b38423a27a3693220415b14cb9845",
      "name": "메뚜기",
      "level": 21,
      "family": [
@@ -3039,7 +2985,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/StunDamageIncrease6",
+     "id": "34a2bddfd9369b29ccec37d5c6f45a5893cbf44e5d76e4b77aff3b44c2a43754",
      "name": "챔피언",
      "level": 74,
      "family": [
@@ -3061,7 +3007,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/StunDamageIncrease5",
+     "id": "f6d76534238b8a6b16dccb42aa8b3b1916381f2caf75cbef055dcbadaf95ee8e",
      "name": "검투사",
      "level": 58,
      "family": [
@@ -3083,7 +3029,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/StunDamageIncrease4",
+     "id": "4fd4dd6b9311b50aaebb24ca52a4ed9d5274a664a88a2e6a89e0c087f81e9b25",
      "name": "전투원",
      "level": 44,
      "family": [
@@ -3105,7 +3051,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/StunDamageIncrease3",
+     "id": "e9672282da1209aeb14a63c9ade3081539913e64be11bf751f6600f8f678b982",
      "name": "권투선수",
      "level": 30,
      "family": [
@@ -3127,7 +3073,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/StunDamageIncrease2",
+     "id": "qOmljii1geeNBvMKE5kGPvU=",
      "name": "싸움꾼",
      "level": 20,
      "family": [
@@ -3149,7 +3095,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/StunDamageIncrease1",
+     "id": "bd01fb6f71d8956bcbc540ecf22345c1a7c0e7090da33234d6daa84d37b2a158",
      "name": "권투가",
      "level": 5,
      "family": [
@@ -3173,13 +3119,99 @@
   },
   {
    "family": [
+    "AdditionalChargeChance"
+   ],
+   "template": "인내 충전 획득 시 #% 확률로 인내 충전 #개 추가 획득",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "4276720ad05edc9846831d545865eac1d2c2276cc4173831c5dbc1d9a03bf57f",
+     "name": "인내",
+     "level": 50,
+     "family": [
+      "AdditionalChargeChance"
+     ],
+     "tags": [],
+     "text": [
+      "인내 충전 획득 시 (30—50)% 확률로 인내 충전 1개 추가 획득"
+     ],
+     "ranges": [
+      [
+       [
+        30,
+        50
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "GloryGeneration"
+   ],
+   "template": "적 처치 시 영광 # 생성",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "77fc265ea86d07297f1236d0aa81003620dd2f1db52c7bea803af9d066abae05",
+     "name": "챔피언",
+     "level": 75,
+     "family": [
+      "GloryGeneration"
+     ],
+     "tags": [],
+     "text": [
+      "적 처치 시 영광 2 생성"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "ab846a2d561b6b30b2df3825f284330e2cfa03ea89ac888afaf57f08af4d4462",
+     "name": "투기장",
+     "level": 45,
+     "family": [
+      "GloryGeneration"
+     ],
+     "tags": [],
+     "text": [
+      "적 처치 시 영광 1 생성"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
     "LightRadiusAndAccuracy"
    ],
    "template": "정확도 +#|시야 반경 #% 증가",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalLightRadiusAndAccuracy3",
+     "id": "958cca4142aeb20568deff0a482d0854c8778336b9a50d536a151215ed0949d1",
      "name": "광휘",
      "level": 30,
      "family": [
@@ -3210,7 +3242,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalLightRadiusAndAccuracy2",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNoyyzjvaWCfQRA4s0NaOpD5+JqZ+UqLY=",
      "name": "빛",
      "level": 15,
      "family": [
@@ -3241,7 +3273,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalLightRadiusAndAccuracy1",
+     "id": "264eb00722978347ba924f94fb9f6bbbbc1fb84930e3732f13fb1a5c63b5b209",
      "name": "반짝임",
      "level": 8,
      "family": [
@@ -3280,7 +3312,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/Intelligence8",
+     "id": "b1a6ea9326ee9532a1e113df1034c80817396f1a7e807a80b0749eb417623660",
      "name": "거장",
      "level": 74,
      "family": [
@@ -3304,7 +3336,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/Intelligence7",
+     "id": "LZ4ujEwczH6dppHQ43lqeKNgyyzg+ynDac=",
      "name": "학자",
      "level": 66,
      "family": [
@@ -3328,7 +3360,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/Intelligence6",
+     "id": "638fcc92165ace49727023a4b9512a213c0d3a6a580733c3a61050bc3d2844cc",
      "name": "현자",
      "level": 55,
      "family": [
@@ -3352,7 +3384,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/Intelligence5",
+     "id": "LZ4ujEwczH6dppHQ43lqeKNgyyzg+ynDaU=",
      "name": "철학자",
      "level": 44,
      "family": [
@@ -3376,7 +3408,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/Intelligence4",
+     "id": "c673c391fe8cedf3758908cec386c7acad8c103a33c349d940e7eacb74f33495",
      "name": "점술가",
      "level": 33,
      "family": [
@@ -3400,7 +3432,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/Intelligence3",
+     "id": "LZ4ujEwczH6dppHQ43lqeKNgyyzg+ynDaM=",
      "name": "영재",
      "level": 22,
      "family": [
@@ -3424,7 +3456,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/Intelligence2",
+     "id": "ae206e5e2534a464a91709f66e69af071a60c3212c29fda5479e3ad3ce8846eb",
      "name": "학생",
      "level": 11,
      "family": [
@@ -3448,7 +3480,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/Intelligence1",
+     "id": "LZ4ujEwczH6dppHQ43lqeKNgyyzg+ynDaE=",
      "name": "제자",
      "level": 1,
      "family": [
@@ -3480,7 +3512,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath8",
+     "id": "4fc7825455dd5d0cf8895e24ec9f654414aa726fd526aa4b69646d9a7b24dd74",
      "name": "동화",
      "level": 78,
      "family": [
@@ -3504,7 +3536,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath7",
+     "id": "38569ae9055df10b7ed6dbe376aa05f510947d0a9ee096c80aa53ec1f5f825c7",
      "name": "포식",
      "level": 67,
      "family": [
@@ -3528,7 +3560,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath6",
+     "id": "29e7f4312fc4068ef815297568fc89878b2c2d0a28d7c05457b42de4293c022a",
      "name": "착취",
      "level": 56,
      "family": [
@@ -3552,7 +3584,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath5",
+     "id": "730b23194b64679d7afbf53c6d614204a1e37795f80aff1a02f83064a4bd99fb",
      "name": "소모",
      "level": 45,
      "family": [
@@ -3576,7 +3608,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath4",
+     "id": "740c2c945ab97c194cc295d5be1bb604a5312d4c8be2282d8a40d7de3e9d1ab3",
      "name": "에움",
      "level": 34,
      "family": [
@@ -3600,7 +3632,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath3",
+     "id": "075699643b862b13f76c9882faf9cc4e4eaff70f43f7070dfba2fc3b843dbbcf",
      "name": "주입",
      "level": 23,
      "family": [
@@ -3624,7 +3656,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath2",
+     "id": "0ef615b53c43426475910797eced1ed314ef904929fbb3724b05b88bfc97cef1",
      "name": "삼투",
      "level": 12,
      "family": [
@@ -3648,7 +3680,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath1",
+     "id": "LZ4ujEwczH6dppHQ4nqs+amjiy6g+aCGv8VM5YQNr6sCZ2Is88=",
      "name": "흡수",
      "level": 1,
      "family": [
@@ -3680,7 +3712,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath8",
+     "id": "0ffd725496780e353f10398938758eb8b6b6a93486d9012cc9ffa233d9135918",
      "name": "전설",
      "level": 77,
      "family": [
@@ -3704,7 +3736,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath7",
+     "id": "f690f8f874d768cefeec799314f8a47a21945ecaf8d1dbd5eec37d9631ee2973",
      "name": "영광",
      "level": 66,
      "family": [
@@ -3728,7 +3760,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath6",
+     "id": "c6354448250171ddac286063a9c0826c037a8425425e5c14c0a76fb135108331",
      "name": "기백",
      "level": 55,
      "family": [
@@ -3752,7 +3784,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath5",
+     "id": "10c379587181f2117b772725d63f246991400618177899c3166d05cf64d78f0a",
      "name": "격파",
      "level": 44,
      "family": [
@@ -3776,7 +3808,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath4",
+     "id": "251157568786b25a2f98b6ba9523791a1de35e10210221aef216f3f17d202f94",
      "name": "정복",
      "level": 33,
      "family": [
@@ -3800,7 +3832,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath3",
+     "id": "285506f2297315c5a6eee1431e1bc21dde911b23f7480b771ad563259b10a9e7",
      "name": "대성공",
      "level": 22,
      "family": [
@@ -3824,7 +3856,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath2",
+     "id": "401c80cebf423fd1511ab045c288f9070b8c9094d80d903bd8ae3496e0c03ff9",
      "name": "승리",
      "level": 11,
      "family": [
@@ -3848,7 +3880,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath1",
+     "id": "820959238574c7c3198181c6f8f999256e5fe073935ac88ef119f15ebf6491ae",
      "name": "성공",
      "level": 1,
      "family": [
@@ -3880,7 +3912,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalCriticalMultiplier6",
+     "id": "cec4bb4e7645dc6914f9ea2b5cd51464930d563bba727bf6e8cd936a5ca44abd",
      "name": "파괴",
      "level": 73,
      "family": [
@@ -3906,7 +3938,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalCriticalMultiplier5",
+     "id": "14e80232be76bdce21ed9f141796961f2d02ca0627509a95a1ecbcdc7f9cc5b4",
      "name": "흉포함",
      "level": 59,
      "family": [
@@ -3932,7 +3964,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalCriticalMultiplier4",
+     "id": "b0995949b04843feca43ef57f51df81ad522abe2b83fbfe977514bed69062aa3",
      "name": "광분",
      "level": 44,
      "family": [
@@ -3958,7 +3990,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LocalCriticalMultiplier3",
+     "id": "LZ4ujEwczH6dppHQ4jkvuaNrDe9kuunCfw1A5QBMreEBZmO6A==",
      "name": "격노",
      "level": 30,
      "family": [
@@ -3984,7 +4016,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LocalCriticalMultiplier2",
+     "id": "0f3c0631248a062f7fd46b69b7a1f8041f8b0b584820b30256afd4a3cc8103b3",
      "name": "분노",
      "level": 21,
      "family": [
@@ -4010,7 +4042,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LocalCriticalMultiplier1",
+     "id": "891bf68240b7dcaec0e22c911907b7446c499905eaa2b4d1b7bed20a4545b198",
      "name": "노여움",
      "level": 8,
      "family": [
@@ -4040,11 +4072,11 @@
    "family": [
     "CriticalStrikeChanceIncrease"
    ],
-   "template": "치명타 확률 +#%",
+   "template": "치명타 확률 #% 증가",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LocalCriticalStrikeChance6",
+     "id": "418691ae178e3fe4b8632991c990a48a33701143301de30c6b76edfe44deca4f",
      "name": "멸망",
      "level": 73,
      "family": [
@@ -4055,21 +4087,21 @@
       "critical"
      ],
      "text": [
-      "치명타 확률 +(4.41—5)%"
+      "치명타 확률 (57—66)% 증가"
      ],
      "ranges": [
       [
        [
-        4.41,
-        5
+        57,
+        66
        ]
       ]
      ],
-     "weight": 125
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LocalCriticalStrikeChance5",
+     "id": "64622a3d1f6488af53f4a3ca10a934adf3cb54751e3a5c80539deee9e8c29a8e",
      "name": "폐허",
      "level": 59,
      "family": [
@@ -4080,21 +4112,21 @@
       "critical"
      ],
      "text": [
-      "치명타 확률 +(3.81—4.4)%"
+      "치명타 확률 (47—56)% 증가"
      ],
      "ranges": [
       [
        [
-        3.81,
-        4.4
+        47,
+        56
        ]
       ]
      ],
-     "weight": 250
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LocalCriticalStrikeChance4",
+     "id": "6fa5d38913fecaec0f2b55c41211986a04a66db4f8739b23a044eb0e45a764d2",
      "name": "대재난",
      "level": 44,
      "family": [
@@ -4105,21 +4137,21 @@
       "critical"
      ],
      "text": [
-      "치명타 확률 +(3.11—3.8)%"
+      "치명타 확률 (37—46)% 증가"
      ],
      "ranges": [
       [
        [
-        3.11,
-        3.8
+        37,
+        46
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LocalCriticalStrikeChance3",
+     "id": "43e606697bf0895263dca7003b87011522d21d776c8bae43a80a9bb4ebcc5fb9",
      "name": "재난",
      "level": 30,
      "family": [
@@ -4130,21 +4162,21 @@
       "critical"
      ],
      "text": [
-      "치명타 확률 +(2.11—2.7)%"
+      "치명타 확률 (27—36)% 증가"
      ],
      "ranges": [
       [
        [
-        2.11,
-        2.7
+        27,
+        36
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LocalCriticalStrikeChance2",
+     "id": "e123ade97a88b814ed997853b7c226e7312fc319993561c136ff2429f938a7e5",
      "name": "혼란",
      "level": 20,
      "family": [
@@ -4155,21 +4187,21 @@
       "critical"
      ],
      "text": [
-      "치명타 확률 +(1.51—2.1)%"
+      "치명타 확률 (17—26)% 증가"
      ],
      "ranges": [
       [
        [
-        1.51,
-        2.1
+        17,
+        26
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LocalCriticalStrikeChance1",
+     "id": "90b639dd7d11637063e56b6a23ee31b76e8875ab606f9ef65eabb21a8736f316",
      "name": "위험",
      "level": 1,
      "family": [
@@ -4180,17 +4212,101 @@
       "critical"
      ],
      "text": [
-      "치명타 확률 +(1.01—1.5)%"
+      "치명타 확률 (10—16)% 증가"
      ],
      "ranges": [
       [
        [
-        1.01,
-        1.5
+        10,
+        16
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "WarcriesExertAnAdditionalAttack"
+   ],
+   "template": "함성이 공격 #회 추가로 강화",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "aad77e30a3aca3f35bd39506225973cb485eecf63a492590316c7ffa4c3740aa",
+     "name": "포효",
+     "level": 45,
+     "family": [
+      "WarcriesExertAnAdditionalAttack"
+     ],
+     "tags": [
+      "attack"
+     ],
+     "text": [
+      "함성이 공격 1회 추가로 강화"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "DruidShapeshiftEffect"
+   ],
+   "template": "형태 변환 형상으로 받는 보너스 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "LZ4ujEwczH6dppHQ4D5qO6FvC21lue3APkeAr0TPaKLGM4=",
+     "name": "에조미어",
+     "level": 75,
+     "family": [
+      "DruidShapeshiftEffect"
+     ],
+     "tags": [],
+     "text": [
+      "형태 변환 형상으로 받는 보너스 (20—30)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        20,
+        30
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "LZ4ujEwczH6dppHQ4D5qO6FvC21lue3APkeAr0TPaKLGM0=",
+     "name": "가죽모",
+     "level": 55,
+     "family": [
+      "DruidShapeshiftEffect"
+     ],
+     "tags": [],
+     "text": [
+      "형태 변환 형상으로 받는 보너스 (10—19)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        19
+       ]
+      ]
+     ],
+     "weight": 1
     }
    ]
   },
@@ -4202,7 +4318,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/Strength8",
+     "id": "9721f514532df0e4d2a0909dcb1e7ced588f6757fcbff4ab285a0684833c3fb9",
      "name": "거신",
      "level": 74,
      "family": [
@@ -4226,7 +4342,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/Strength7",
+     "id": "35912aa5b1f917437f690619e9196eb5e39b1160fb1549bfb2d90ecf92d3657d",
      "name": "레비아탄",
      "level": 66,
      "family": [
@@ -4250,7 +4366,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/Strength6",
+     "id": "077a134731dd39cef1c2f79666989887467864d70b81b877c353d93cd1d484bd",
      "name": "골리앗",
      "level": 55,
      "family": [
@@ -4274,7 +4390,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/Strength5",
+     "id": "88edba41670117457cd494e749587deeb139ce7f2e4c31c06f5fafe89726a1cb",
      "name": "고릴라",
      "level": 44,
      "family": [
@@ -4298,7 +4414,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/Strength4",
+     "id": "r+KPiDG80g==",
      "name": "사자",
      "level": 33,
      "family": [
@@ -4322,7 +4438,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/Strength3",
+     "id": "r+KPiDG81Q==",
      "name": "곰",
      "level": 22,
      "family": [
@@ -4346,7 +4462,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/Strength2",
+     "id": "r+KPiDG81A==",
      "name": "씨름꾼",
      "level": 11,
      "family": [
@@ -4370,7 +4486,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/Strength1",
+     "id": "93c101ad921e44feec4a740d95e75bb4ce58248350ba3dbbc10e2b4aa73403ee",
      "name": "짐승",
      "level": 1,
      "family": [

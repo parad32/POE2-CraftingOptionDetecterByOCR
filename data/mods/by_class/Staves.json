@@ -5,224 +5,8 @@
  "url": "https://poe2db.tw/kr/Staves#ModifiersCalc",
  "source": "https://poe2db.tw/kr/Modifiers",
  "license": "CC BY-NC-SA 3.0 (poe2db.tw)",
- "fetched_at": "2026-12-01T12:28:34.719Z",
+ "fetched_at": "2026-12-18T05:47:52.813Z",
  "prefix": [
-  {
-   "family": [
-    "WeaponDamageTypePrefix"
-   ],
-   "template": "냉기 피해 #% 증가",
-   "tiers": [
-    {
-     "tier": 1,
-     "id": "Data\\Mods/ColdDamagePrefixOnTwoHandWeapon8",
-     "name": "동결술사의",
-     "level": 81,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "cold"
-     ],
-     "text": [
-      "냉기 피해 (209—238)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        209,
-        238
-       ]
-      ]
-     ],
-     "weight": 50
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/ColdDamagePrefixOnTwoHandWeapon7",
-     "name": "결정체의",
-     "level": 70,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "cold"
-     ],
-     "text": [
-      "냉기 피해 (189—208)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        189,
-        208
-       ]
-      ]
-     ],
-     "weight": 100
-    },
-    {
-     "tier": 3,
-     "id": "Data\\Mods/ColdDamagePrefixOnTwoHandWeapon6",
-     "name": "한기의",
-     "level": 60,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "cold"
-     ],
-     "text": [
-      "냉기 피해 (149—188)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        149,
-        188
-       ]
-      ]
-     ],
-     "weight": 200
-    },
-    {
-     "tier": 4,
-     "id": "Data\\Mods/ColdDamagePrefixOnTwoHandWeapon5_",
-     "name": "우박의",
-     "level": 46,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "cold"
-     ],
-     "text": [
-      "냉기 피해 (129—148)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        129,
-        148
-       ]
-      ]
-     ],
-     "weight": 300
-    },
-    {
-     "tier": 5,
-     "id": "Data\\Mods/ColdDamagePrefixOnTwoHandWeapon4_",
-     "name": "눈 덮인",
-     "level": 33,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "cold"
-     ],
-     "text": [
-      "냉기 피해 (109—128)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        109,
-        128
-       ]
-      ]
-     ],
-     "weight": 400
-    },
-    {
-     "tier": 6,
-     "id": "Data\\Mods/ColdDamagePrefixOnTwoHandWeapon3",
-     "name": "높은 산의",
-     "level": 16,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "cold"
-     ],
-     "text": [
-      "냉기 피해 (89—108)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        89,
-        108
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 7,
-     "id": "Data\\Mods/ColdDamagePrefixOnTwoHandWeapon2",
-     "name": "통렬한",
-     "level": 8,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "cold"
-     ],
-     "text": [
-      "냉기 피해 (69—88)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        69,
-        88
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 8,
-     "id": "Data\\Mods/ColdDamagePrefixOnTwoHandWeapon1",
-     "name": "쓰라린",
-     "level": 2,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "cold"
-     ],
-     "text": [
-      "냉기 피해 (50—68)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        50,
-        68
-       ]
-      ]
-     ],
-     "weight": 500
-    }
-   ]
-  },
   {
    "family": [
     "IncreasedMana"
@@ -231,7 +15,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/IncreasedManaTwoHandWeapon11",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgs+lBvEsAZc9OqmMO5mdq5GZ4LU=",
      "name": "파란색",
      "level": 70,
      "family": [
@@ -255,7 +39,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/IncreasedManaTwoHandWeapon10",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgs+lBvEsAZc9OqmMO5mdq5GZ4LQ=",
      "name": "쪽빛",
      "level": 65,
      "family": [
@@ -279,7 +63,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/IncreasedManaTwoHandWeapon9",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgs+lBvEsAZc9OqmMO5mdq5GZ6A==",
      "name": "연철청색",
      "level": 60,
      "family": [
@@ -303,7 +87,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/IncreasedManaTwoHandWeapon8_",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgs+lBvEsAZc9OqmMO5mdq5GZ6ds=",
      "name": "용담색",
      "level": 54,
      "family": [
@@ -327,7 +111,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/IncreasedManaTwoHandWeapon7",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgs+lBvEsAZc9OqmMO5mdq5GZ5g==",
      "name": "오팔색",
      "level": 46,
      "family": [
@@ -351,7 +135,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/IncreasedManaTwoHandWeapon6",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgs+lBvEsAZc9OqmMO5mdq5GZ5w==",
      "name": "물색",
      "level": 38,
      "family": [
@@ -375,7 +159,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/IncreasedManaTwoHandWeapon5",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgs+lBvEsAZc9OqmMO5mdq5GZ5A==",
      "name": "진청색",
      "level": 33,
      "family": [
@@ -399,7 +183,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/IncreasedManaTwoHandWeapon4",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgs+lBvEsAZc9OqmMO5mdq5GZ5Q==",
      "name": "사파이어",
      "level": 25,
      "family": [
@@ -423,7 +207,7 @@
     },
     {
      "tier": 9,
-     "id": "Data\\Mods/IncreasedManaTwoHandWeapon3_",
+     "id": "3b99eed4792e01f43b79018f41398c3697c13cdbe022b992f28357a746771c4b",
      "name": "담청색",
      "level": 16,
      "family": [
@@ -447,7 +231,7 @@
     },
     {
      "tier": 10,
-     "id": "Data\\Mods/IncreasedManaTwoHandWeapon2_",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgs+lBvEsAZc9OqmMO5mdq5GZ49s=",
      "name": "코발트색",
      "level": 6,
      "family": [
@@ -471,7 +255,7 @@
     },
     {
      "tier": 11,
-     "id": "Data\\Mods/IncreasedManaTwoHandWeapon1",
+     "id": "c98f70e81f8ef21c22cda3dd3badd7dbf3b8dd406b2c4ca25f95a148032e7817",
      "name": "녹주색",
      "level": 1,
      "family": [
@@ -497,425 +281,814 @@
   },
   {
    "family": [
-    "WeaponDamageTypePrefix"
+    "IncreaseSocketedGemLevel"
    ],
-   "template": "번개 피해 #% 증가",
+   "template": "모든 냉기 주문 스킬 레벨 +#",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LightningDamagePrefixOnTwoHandWeapon8",
-     "name": "전기술사의",
-     "level": 81,
+     "id": "bc66b1e29b8a4f19d20d521e1599d61e23cf5767f9ee65d0c1e4d1e9988f9bee",
+     "name": "겨울의",
+     "level": 78,
      "family": [
-      "WeaponDamageTypePrefix"
+      "IncreaseSocketedGemLevel"
      ],
      "tags": [
-      "damage",
       "elemental",
-      "lightning"
+      "cold",
+      "caster",
+      "gem"
      ],
      "text": [
-      "번개 피해 (209—238)% 증가"
+      "모든 냉기 주문 스킬 레벨 +5"
      ],
      "ranges": [
       [
        [
-        209,
-        238
+        5,
+        5
        ]
       ]
      ],
-     "weight": 50
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LightningDamagePrefixOnTwoHandWeapon7",
-     "name": "전리되는",
-     "level": 70,
+     "id": "bd656fd0a2704b4be0f37e41ba3ce236787d18401ffa83f42b77f5c958c3a3bb",
+     "name": "빙하기의",
+     "level": 55,
      "family": [
-      "WeaponDamageTypePrefix"
+      "IncreaseSocketedGemLevel"
      ],
      "tags": [
-      "damage",
       "elemental",
-      "lightning"
+      "cold",
+      "caster",
+      "gem"
      ],
      "text": [
-      "번개 피해 (189—208)% 증가"
+      "모든 냉기 주문 스킬 레벨 +4"
      ],
      "ranges": [
       [
        [
-        189,
-        208
+        4,
+        4
        ]
       ]
      ],
-     "weight": 100
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LightningDamagePrefixOnTwoHandWeapon6",
-     "name": "강타하는",
-     "level": 60,
+     "id": "44d6bdd4452e3a18e5a948a606307c72613cb2a4c01e8cb02eca1a82317f5ccf",
+     "name": "동상 걸린",
+     "level": 36,
      "family": [
-      "WeaponDamageTypePrefix"
+      "IncreaseSocketedGemLevel"
      ],
      "tags": [
-      "damage",
       "elemental",
-      "lightning"
+      "cold",
+      "caster",
+      "gem"
      ],
      "text": [
-      "번개 피해 (149—188)% 증가"
+      "모든 냉기 주문 스킬 레벨 +3"
      ],
      "ranges": [
       [
        [
-        149,
-        188
+        3,
+        3
        ]
       ]
      ],
-     "weight": 200
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LightningDamagePrefixOnTwoHandWeapon5",
-     "name": "타격하는",
-     "level": 46,
+     "id": "ca75abbe34e35916cf2691d6154e807bfdc66ac1f7330b7971b6d5c74a93ccac",
+     "name": "눈 내리는",
+     "level": 18,
      "family": [
-      "WeaponDamageTypePrefix"
+      "IncreaseSocketedGemLevel"
      ],
      "tags": [
-      "damage",
       "elemental",
-      "lightning"
+      "cold",
+      "caster",
+      "gem"
      ],
      "text": [
-      "번개 피해 (129—148)% 증가"
+      "모든 냉기 주문 스킬 레벨 +2"
      ],
      "ranges": [
       [
        [
-        129,
-        148
+        2,
+        2
        ]
       ]
      ],
-     "weight": 300
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LightningDamagePrefixOnTwoHandWeapon4",
-     "name": "세차게 흐르는",
-     "level": 33,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "lightning"
-     ],
-     "text": [
-      "번개 피해 (109—128)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        109,
-        128
-       ]
-      ]
-     ],
-     "weight": 400
-    },
-    {
-     "tier": 6,
-     "id": "Data\\Mods/LightningDamagePrefixOnTwoHandWeapon3",
-     "name": "번갯불의",
-     "level": 16,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "lightning"
-     ],
-     "text": [
-      "번개 피해 (89—108)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        89,
-        108
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 7,
-     "id": "Data\\Mods/LightningDamagePrefixOnTwoHandWeapon2",
-     "name": "쉬쉿대는",
-     "level": 8,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "lightning"
-     ],
-     "text": [
-      "번개 피해 (69—88)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        69,
-        88
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 8,
-     "id": "Data\\Mods/LightningDamagePrefixOnTwoHandWeapon1",
-     "name": "충전된",
+     "id": "9006a8616937d910183214bd578d6795b1ab5256b781606ef7cbbeeb38b5302e",
+     "name": "얼음 같은",
      "level": 2,
      "family": [
-      "WeaponDamageTypePrefix"
+      "IncreaseSocketedGemLevel"
      ],
      "tags": [
-      "damage",
       "elemental",
-      "lightning"
+      "cold",
+      "caster",
+      "gem"
      ],
      "text": [
-      "번개 피해 (50—68)% 증가"
+      "모든 냉기 주문 스킬 레벨 +1"
      ],
      "ranges": [
       [
        [
-        50,
-        68
+        1,
+        1
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
     }
    ]
   },
   {
    "family": [
-    "WeaponDamageTypePrefix"
+    "IncreaseSocketedGemLevel"
    ],
-   "template": "주문 물리 피해 #% 증가",
+   "template": "모든 물리 주문 스킬 레벨 +#",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/PhysicalDamagePrefixOnTwoHandWeapon8",
-     "name": "고문자의",
-     "level": 81,
+     "id": "d6bfb391626367ccad1fa7ef1d306799122933ec59ea54542bdff7783618ef83",
+     "name": "유린",
+     "level": 78,
      "family": [
-      "WeaponDamageTypePrefix"
+      "IncreaseSocketedGemLevel"
      ],
      "tags": [
-      "damage",
-      "physical"
+      "physical",
+      "caster",
+      "gem"
      ],
      "text": [
-      "주문 물리 피해 (209—238)% 증가"
+      "모든 물리 주문 스킬 레벨 +5"
      ],
      "ranges": [
       [
        [
-        209,
-        238
+        5,
+        5
        ]
       ]
      ],
-     "weight": 50
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/PhysicalDamagePrefixOnTwoHandWeapon7",
-     "name": "억압자의",
-     "level": 70,
+     "id": "fe54ab9175495950e8719a7626f127c4c3b0aaf6a2af672cbc294b8e813f1e01",
+     "name": "황폐화하는",
+     "level": 55,
      "family": [
-      "WeaponDamageTypePrefix"
+      "IncreaseSocketedGemLevel"
      ],
      "tags": [
-      "damage",
-      "physical"
+      "physical",
+      "caster",
+      "gem"
      ],
      "text": [
-      "주문 물리 피해 (189—208)% 증가"
+      "모든 물리 주문 스킬 레벨 +4"
      ],
      "ranges": [
       [
        [
-        189,
-        208
+        4,
+        4
        ]
       ]
      ],
-     "weight": 100
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/PhysicalDamagePrefixOnTwoHandWeapon6",
-     "name": "고통스러운",
-     "level": 60,
+     "id": "f1ca2e150f30308dd7a8ead629058ed7eb67342a4bd4cdc5f8a04cac965b794d",
+     "name": "고통을 주는",
+     "level": 36,
      "family": [
-      "WeaponDamageTypePrefix"
+      "IncreaseSocketedGemLevel"
      ],
      "tags": [
-      "damage",
-      "physical"
+      "physical",
+      "caster",
+      "gem"
      ],
      "text": [
-      "주문 물리 피해 (149—188)% 증가"
+      "모든 물리 주문 스킬 레벨 +3"
      ],
      "ranges": [
       [
        [
-        149,
-        188
+        3,
+        3
        ]
       ]
      ],
-     "weight": 200
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/PhysicalDamagePrefixOnTwoHandWeapon5",
-     "name": "무자비한",
-     "level": 46,
+     "id": "cf629e8ecbe769bccd82f3632e00ddc98d5e2580cb4959db5e42190d102bf3fe",
+     "name": "고문하는",
+     "level": 18,
      "family": [
-      "WeaponDamageTypePrefix"
+      "IncreaseSocketedGemLevel"
      ],
      "tags": [
-      "damage",
-      "physical"
+      "physical",
+      "caster",
+      "gem"
      ],
      "text": [
-      "주문 물리 피해 (129—148)% 증가"
+      "모든 물리 주문 스킬 레벨 +2"
      ],
      "ranges": [
       [
        [
-        129,
-        148
+        2,
+        2
        ]
       ]
      ],
-     "weight": 300
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/PhysicalDamagePrefixOnTwoHandWeapon4",
-     "name": "가학적인",
-     "level": 33,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "physical"
-     ],
-     "text": [
-      "주문 물리 피해 (109—128)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        109,
-        128
-       ]
-      ]
-     ],
-     "weight": 400
-    },
-    {
-     "tier": 6,
-     "id": "Data\\Mods/PhysicalDamagePrefixOnTwoHandWeapon3",
-     "name": "복수의",
-     "level": 16,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "physical"
-     ],
-     "text": [
-      "주문 물리 피해 (89—108)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        89,
-        108
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 7,
-     "id": "Data\\Mods/PhysicalDamagePrefixOnTwoHandWeapon2",
-     "name": "용서하지 않는",
-     "level": 8,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "physical"
-     ],
-     "text": [
-      "주문 물리 피해 (69—88)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        69,
-        88
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 8,
-     "id": "Data\\Mods/PhysicalDamagePrefixOnTwoHandWeapon1",
-     "name": "응징하는",
+     "id": "97f145c29d1eb61c5ea55a9552a3a219f3abe140cd4aa5ab338a9ab880032741",
+     "name": "고통스러운",
      "level": 2,
      "family": [
-      "WeaponDamageTypePrefix"
+      "IncreaseSocketedGemLevel"
      ],
      "tags": [
-      "damage",
-      "physical"
+      "physical",
+      "caster",
+      "gem"
      ],
      "text": [
-      "주문 물리 피해 (50—68)% 증가"
+      "모든 물리 주문 스킬 레벨 +1"
      ],
      "ranges": [
       [
        [
-        50,
-        68
+        1,
+        1
        ]
       ]
      ],
-     "weight": 500
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreaseSocketedGemLevel"
+   ],
+   "template": "모든 번개 주문 스킬 레벨 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "0c096d712a120291f5ef5a27e7f0480db410c2a20ad9cc31c332193990113764",
+     "name": "천둥 같은",
+     "level": 78,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 번개 주문 스킬 레벨 +5"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        5
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "3fff2a39d69d7a73d55219179a4cace9041be5610a373aa50931b61c5b527907",
+     "name": "몰아치는",
+     "level": 55,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 번개 주문 스킬 레벨 +4"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        4
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 3,
+     "id": "d08b3cdc3b1da231352a643cfd70063c1b95ca84a46fc693891286768f609de8",
+     "name": "전기의",
+     "level": 36,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 번개 주문 스킬 레벨 +3"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        3
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 4,
+     "id": "TMjs=",
+     "name": "정전기의",
+     "level": 18,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 번개 주문 스킬 레벨 +2"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 5,
+     "id": "655a4c5ecb0b0c23d436fd7b999e94d306a119c3b578cf2692a041f886c41f51",
+     "name": "전기불꽃의",
+     "level": 2,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "elemental",
+      "lightning",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 번개 주문 스킬 레벨 +1"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreaseSocketedGemLevel"
+   ],
+   "template": "모든 주문 스킬 레벨 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "03217cbdb27e1446db11738cbd242f0d801f922bd395796ba2ab58a32de2ed50",
+     "name": "악령술사의",
+     "level": 78,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 주문 스킬 레벨 +4"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        4
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "59abc76b1f040a1fa5c6dd6d1a6684609f725a6a498cef195861b94930bfd6d5",
+     "name": "기원사의",
+     "level": 55,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 주문 스킬 레벨 +3"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        3
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 3,
+     "id": "3c367d6342c28b355b02f4a9f419ebeeb11a41f2bf0621f853a394a3a0725939",
+     "name": "마법부여사의",
+     "level": 33,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 주문 스킬 레벨 +2"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 4,
+     "id": "56d1ea494b3cb3a51ecb142259fe269debbe2b3e937848d18b3924f8e6b38495",
+     "name": "마법사의",
+     "level": 5,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 주문 스킬 레벨 +1"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreaseSocketedGemLevel"
+   ],
+   "template": "모든 카오스 주문 스킬 레벨 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "88180a9e8243a828cfd58676f2202182face0562bb6edb506fd68cc730ba3ff6",
+     "name": "종말적인",
+     "level": 78,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "chaos",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 카오스 주문 스킬 레벨 +5"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        5
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "LZ4ujEwczH6dppHQ4PnsuWAgwa8h+23O+AdGpQyPqqbIJmKvpKjpuuGIr4XfIPpACdbLh2maa5i6Q==",
+     "name": "절멸의",
+     "level": 55,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "chaos",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 카오스 주문 스킬 레벨 +4"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        4
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 3,
+     "id": "2ccc3f1e59fb44c3b9699d150c0e84911c1a49f07fd510a1cfe8b0cbc73bed01",
+     "name": "대재앙의",
+     "level": 36,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "chaos",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 카오스 주문 스킬 레벨 +3"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        3
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 4,
+     "id": "LZ4ujEwczH6dppHQ4PnsuWAgwa8h+23O+AdGpQyPqqbIJmKvpKjpuuGIr4XfIPpACdbLh2maa5i7w==",
+     "name": "파탄의",
+     "level": 18,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "chaos",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 카오스 주문 스킬 레벨 +2"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 5,
+     "id": "LZ4ujEwczH6dppHQ4PnsuWAgwa8h+23O+AdGpQyPqqbIJmKvpKjpuuGIr4XfIPpACdbLh2maa5i7A==",
+     "name": "혼돈의",
+     "level": 2,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "chaos",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 카오스 주문 스킬 레벨 +1"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreaseSocketedGemLevel"
+   ],
+   "template": "모든 화염 주문 스킬 레벨 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "a0c804da43edfd6881a4be4cb31eebff0ac3a51263396b140a797d4122e81a89",
+     "name": "지옥불의",
+     "level": 78,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 화염 주문 스킬 레벨 +5"
+     ],
+     "ranges": [
+      [
+       [
+        5,
+        5
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "c499d6c95c072b68b34f59c7188da91172021f9e7ebb4f5dff398596becf9e34",
+     "name": "제물의",
+     "level": 55,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 화염 주문 스킬 레벨 +4"
+     ],
+     "ranges": [
+      [
+       [
+        4,
+        4
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 3,
+     "id": "7cc27bfb3caacbcc9c75a8dfa793ab03d2b938ad63a786830e3a70737244fe6b",
+     "name": "맹렬한",
+     "level": 36,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 화염 주문 스킬 레벨 +3"
+     ],
+     "ranges": [
+      [
+       [
+        3,
+        3
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 4,
+     "id": "654fadc2dc39fd41f2942b7b722ea0db5c9f30d399ccb3ea7b5e254113526ab4",
+     "name": "이글거리는",
+     "level": 18,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 화염 주문 스킬 레벨 +2"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 5,
+     "id": "838d3b6a2d5b1165e3c68a5fe305169544757c2c742f01e8548a6d8919a75019",
+     "name": "작열하는",
+     "level": 2,
+     "family": [
+      "IncreaseSocketedGemLevel"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "caster",
+      "gem"
+     ],
+     "text": [
+      "모든 화염 주문 스킬 레벨 +1"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "weight": 1
     }
    ]
   },
@@ -923,207 +1096,183 @@
    "family": [
     "WeaponCasterDamagePrefix"
    ],
-   "template": "주문 피해 #% 증가",
+   "template": "주문 피해 #% 증폭",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/SpellDamageOnTwoHandWeapon8",
+     "id": "51103deec90da80ec3218c9dae63691540d9190e9d24f286cd5f22cba8cd03b3",
      "name": "룬의",
      "level": 80,
      "family": [
       "WeaponCasterDamagePrefix"
      ],
-     "tags": [
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (209—238)% 증가"
+      "주문 피해 (88—99)% 증폭"
      ],
      "ranges": [
       [
        [
-        209,
-        238
+        88,
+        99
        ]
       ]
      ],
-     "weight": 50
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/SpellDamageOnTwoHandWeapon7",
+     "id": "bddcfca675ee546a405309786d280542826edbc7c75bdd8d584b75251dd1eb5b",
      "name": "상형 문자의",
      "level": 70,
      "family": [
       "WeaponCasterDamagePrefix"
      ],
-     "tags": [
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (189—208)% 증가"
+      "주문 피해 (77—87)% 증폭"
      ],
      "ranges": [
       [
        [
-        189,
-        208
+        77,
+        87
        ]
       ]
      ],
-     "weight": 100
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/SpellDamageOnTwoHandWeapon6",
+     "id": "0a86f1197bd3b9e1e2339d3772992ddef93b5ee5e336d51a50cfe71dc41f3f0b",
      "name": "주문술사의",
      "level": 60,
      "family": [
       "WeaponCasterDamagePrefix"
      ],
-     "tags": [
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (149—188)% 증가"
+      "주문 피해 (67—76)% 증폭"
      ],
      "ranges": [
       [
        [
-        149,
-        188
+        67,
+        76
        ]
       ]
      ],
-     "weight": 200
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/SpellDamageOnTwoHandWeapon5",
+     "id": "69c5fe0d6d4c2cc0f72880d5d55b528f860936f7ea2d9daf833c4bc1c52a6eb7",
      "name": "오컬티스트의",
      "level": 46,
      "family": [
       "WeaponCasterDamagePrefix"
      ],
-     "tags": [
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (129—148)% 증가"
+      "주문 피해 (58—66)% 증폭"
      ],
      "ranges": [
       [
        [
-        129,
-        148
+        58,
+        66
        ]
       ]
      ],
-     "weight": 400
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/SpellDamageOnTwoHandWeapon4",
+     "id": "7533ed6952eeaeb0bec014ddf7c5b888dca6c428e7ff8886883910337a333e8f",
      "name": "교수의",
      "level": 33,
      "family": [
       "WeaponCasterDamagePrefix"
      ],
-     "tags": [
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (109—128)% 증가"
+      "주문 피해 (51—57)% 증폭"
      ],
      "ranges": [
       [
        [
-        109,
-        128
+        51,
+        57
        ]
       ]
      ],
-     "weight": 600
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/SpellDamageOnTwoHandWeapon3",
+     "id": "0c7ac9d952c1447472fd65fbf923606c481a25ad12811468b0c4538bddff1133",
      "name": "학자의",
      "level": 16,
      "family": [
       "WeaponCasterDamagePrefix"
      ],
-     "tags": [
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (89—108)% 증가"
+      "주문 피해 (44—50)% 증폭"
      ],
      "ranges": [
       [
        [
-        89,
-        108
+        44,
+        50
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/SpellDamageOnTwoHandWeapon2",
+     "id": "eb90594d0049222010ee6f4754341b4ad487e647bb263261485bef84cb096251",
      "name": "숙련자의",
      "level": 8,
      "family": [
       "WeaponCasterDamagePrefix"
      ],
-     "tags": [
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (69—88)% 증가"
+      "주문 피해 (38—43)% 증폭"
      ],
      "ranges": [
       [
        [
-        69,
-        88
+        38,
+        43
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/SpellDamageOnTwoHandWeapon1",
+     "id": "5a925017efbc64d69188689d1fd1ad70159a6dd1715d3f252a20f7009a97aaf7",
      "name": "수습생의",
      "level": 1,
      "family": [
       "WeaponCasterDamagePrefix"
      ],
-     "tags": [
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (50—68)% 증가"
+      "주문 피해 (32—37)% 증폭"
      ],
      "ranges": [
       [
        [
-        50,
-        68
+        32,
+        37
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     }
    ]
   },
@@ -1131,30 +1280,26 @@
    "family": [
     "SpellDamageAndMana"
    ],
-   "template": "주문 피해 #% 증가|마나 최대치 +#",
+   "template": "주문 피해 #% 증폭|마나 최대치 +#",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/SpellDamageAndManaOnTwoHandWeapon7",
+     "id": "444496b4cbd88ba472d2cd7e459cc7740be93c51df77bd4fb0e14d607dcd5d5e",
      "name": "리치의",
      "level": 79,
      "family": [
       "SpellDamageAndMana"
      ],
-     "tags": [
-      "mana",
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (89—98)% 증가",
+      "주문 피해 (35—40)% 증폭",
       "마나 최대치 +(83—90)"
      ],
      "ranges": [
       [
        [
-        89,
-        98
+        35,
+        40
        ]
       ],
       [
@@ -1164,30 +1309,26 @@
        ]
       ]
      ],
-     "weight": 100
+     "weight": 1
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/SpellDamageAndManaOnTwoHandWeapon6",
+     "id": "LZ4ujEwczH6dppHQ4nkr+KynyC4isalBfEfE7kbP4qJAp2ztaqAvsyvLbQkTof4HyYD",
      "name": "대마법사의",
      "level": 63,
      "family": [
       "SpellDamageAndMana"
      ],
-     "tags": [
-      "mana",
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (79—88)% 증가",
+      "주문 피해 (31—34)% 증폭",
       "마나 최대치 +(75—82)"
      ],
      "ranges": [
       [
        [
-        79,
-        88
+        31,
+        34
        ]
       ],
       [
@@ -1197,30 +1338,26 @@
        ]
       ]
      ],
-     "weight": 200
+     "weight": 1
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/SpellDamageAndManaOnTwoHandWeapon5",
+     "id": "LZ4ujEwczH6dppHQ4nkr+KynyC4isalBfEfE7kbP4qJAp2ztaqAvsyvLbQkTof4HyYA",
      "name": "마법사의",
      "level": 48,
      "family": [
       "SpellDamageAndMana"
      ],
-     "tags": [
-      "mana",
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (69—78)% 증가",
+      "주문 피해 (26—30)% 증폭",
       "마나 최대치 +(67—74)"
      ],
      "ranges": [
       [
        [
-        69,
-        78
+        26,
+        30
        ]
       ],
       [
@@ -1230,30 +1367,26 @@
        ]
       ]
      ],
-     "weight": 400
+     "weight": 1
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/SpellDamageAndManaOnTwoHandWeapon4",
+     "id": "LZ4ujEwczH6dppHQ4nkr+KynyC4isalBfEfE7kbP4qJAp2ztaqAvsyvLbQkTof4HyYB",
      "name": "흑마법사의",
      "level": 38,
      "family": [
       "SpellDamageAndMana"
      ],
-     "tags": [
-      "mana",
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (59—68)% 증가",
+      "주문 피해 (22—25)% 증폭",
       "마나 최대치 +(57—66)"
      ],
      "ranges": [
       [
        [
-        59,
-        68
+        22,
+        25
        ]
       ],
       [
@@ -1263,30 +1396,26 @@
        ]
       ]
      ],
-     "weight": 600
+     "weight": 1
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/SpellDamageAndManaOnTwoHandWeapon3",
+     "id": "d3e29cf7c0706a64974c036f3bc37f1e4fef427e7635870d03417d417363c4a6",
      "name": "마술사의",
      "level": 23,
      "family": [
       "SpellDamageAndMana"
      ],
-     "tags": [
-      "mana",
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (49—58)% 증가",
+      "주문 피해 (19—21)% 증폭",
       "마나 최대치 +(49—56)"
      ],
      "ranges": [
       [
        [
-        49,
-        58
+        19,
+        21
        ]
       ],
       [
@@ -1296,30 +1425,26 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/SpellDamageAndManaOnTwoHandWeapon2",
+     "id": "LZ4ujEwczH6dppHQ4nkr+KynyC4isalBfEfE7kbP4qJAp2ztaqAvsyvLbQkTof4HyYH",
      "name": "요술사의",
      "level": 11,
      "family": [
       "SpellDamageAndMana"
      ],
-     "tags": [
-      "mana",
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (39—48)% 증가",
+      "주문 피해 (15—18)% 증폭",
       "마나 최대치 +(41—48)"
      ],
      "ranges": [
       [
        [
-        39,
-        48
+        15,
+        18
        ]
       ],
       [
@@ -1329,30 +1454,26 @@
        ]
       ]
      ],
-     "weight": 1000
+     "weight": 1
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/SpellDamageAndManaOnTwoHandWeapon1",
+     "id": "82e45967395bc306077f6eeddd216cea99c739938c969e9a8b4ba1ab6bd4ea27",
      "name": "시전자의",
      "level": 2,
      "family": [
       "SpellDamageAndMana"
      ],
-     "tags": [
-      "mana",
-      "damage",
-      "caster"
-     ],
+     "tags": [],
      "text": [
-      "주문 피해 (30—38)% 증가",
+      "주문 피해 (11—14)% 증폭",
       "마나 최대치 +(34—40)"
      ],
      "ranges": [
       [
        [
-        30,
-        38
+        11,
+        14
        ]
       ],
       [
@@ -1362,215 +1483,7 @@
        ]
       ]
      ],
-     "weight": 1000
-    }
-   ]
-  },
-  {
-   "family": [
-    "WeaponDamageTypePrefix"
-   ],
-   "template": "카오스 피해 #% 증가",
-   "tiers": [
-    {
-     "tier": 1,
-     "id": "Data\\Mods/ChaosDamagePrefixOnTwoHandWeapon8",
-     "name": "심술궂은",
-     "level": 81,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "chaos"
-     ],
-     "text": [
-      "카오스 피해 (209—238)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        209,
-        238
-       ]
-      ]
-     ],
-     "weight": 50
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/ChaosDamagePrefixOnTwoHandWeapon7",
-     "name": "뒤틀린",
-     "level": 70,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "chaos"
-     ],
-     "text": [
-      "카오스 피해 (189—208)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        189,
-        208
-       ]
-      ]
-     ],
-     "weight": 100
-    },
-    {
-     "tier": 3,
-     "id": "Data\\Mods/ChaosDamagePrefixOnTwoHandWeapon6",
-     "name": "끔찍한",
-     "level": 60,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "chaos"
-     ],
-     "text": [
-      "카오스 피해 (149—188)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        149,
-        188
-       ]
-      ]
-     ],
-     "weight": 200
-    },
-    {
-     "tier": 4,
-     "id": "Data\\Mods/ChaosDamagePrefixOnTwoHandWeapon5",
-     "name": "불길한",
-     "level": 46,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "chaos"
-     ],
-     "text": [
-      "카오스 피해 (129—148)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        129,
-        148
-       ]
-      ]
-     ],
-     "weight": 300
-    },
-    {
-     "tier": 5,
-     "id": "Data\\Mods/ChaosDamagePrefixOnTwoHandWeapon4",
-     "name": "음침한",
-     "level": 33,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "chaos"
-     ],
-     "text": [
-      "카오스 피해 (109—128)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        109,
-        128
-       ]
-      ]
-     ],
-     "weight": 400
-    },
-    {
-     "tier": 6,
-     "id": "Data\\Mods/ChaosDamagePrefixOnTwoHandWeapon3",
-     "name": "흐릿한",
-     "level": 16,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "chaos"
-     ],
-     "text": [
-      "카오스 피해 (89—108)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        89,
-        108
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 7,
-     "id": "Data\\Mods/ChaosDamagePrefixOnTwoHandWeapon2",
-     "name": "더럽혀진",
-     "level": 8,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "chaos"
-     ],
-     "text": [
-      "카오스 피해 (69—88)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        69,
-        88
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 8,
-     "id": "Data\\Mods/ChaosDamagePrefixOnTwoHandWeapon1",
-     "name": "불순한",
-     "level": 2,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "chaos"
-     ],
-     "text": [
-      "카오스 피해 (50—68)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        50,
-        68
-       ]
-      ]
-     ],
-     "weight": 500
+     "weight": 1
     }
    ]
   },
@@ -1582,7 +1495,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/SpellDamageGainedAsColdTwoHand6",
+     "id": "ERGJ0RGrSrA5CYj4mYmeWgJ+Y=",
      "name": "서리결속",
      "level": 80,
      "family": [
@@ -1608,7 +1521,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/SpellDamageGainedAsColdTwoHand5",
+     "id": "ERGJ0RGrSrA5CYj4mYmeWgJ+U=",
      "name": "무자비",
      "level": 60,
      "family": [
@@ -1634,7 +1547,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/SpellDamageGainedAsColdTwoHand4",
+     "id": "ERGJ0RGrSrA5CYj4mYmeWgJ+Q=",
      "name": "악의적인",
      "level": 46,
      "family": [
@@ -1660,7 +1573,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/SpellDamageGainedAsColdTwoHand3",
+     "id": "ERGJ0RGrSrA5CYj4mYmeWgJ+M=",
      "name": "파멸적인",
      "level": 33,
      "family": [
@@ -1686,7 +1599,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/SpellDamageGainedAsColdTwoHand2",
+     "id": "ERGJ0RGrSrA5CYj4mYmeWgJ+I=",
      "name": "유해한",
      "level": 16,
      "family": [
@@ -1712,7 +1625,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/SpellDamageGainedAsColdTwoHand1",
+     "id": "ERGJ0RGrSrA5CYj4mYmeWgJ+E=",
      "name": "불길한",
      "level": 5,
      "family": [
@@ -1746,7 +1659,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/SpellDamageGainedAsLightningTwoHand6",
+     "id": "ERGJ0RGrSkBZuUr5Cev+OaNL87SojsRg==",
      "name": "폭풍결속",
      "level": 80,
      "family": [
@@ -1772,7 +1685,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/SpellDamageGainedAsLightningTwoHand5",
+     "id": "ERGJ0RGrSkBZuUr5Cev+OaNL87SojsRQ==",
      "name": "짜릿한",
      "level": 60,
      "family": [
@@ -1798,7 +1711,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/SpellDamageGainedAsLightningTwoHand4",
+     "id": "ERGJ0RGrSkBZuUr5Cev+OaNL87SojsRA==",
      "name": "서늘한",
      "level": 46,
      "family": [
@@ -1824,7 +1737,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/SpellDamageGainedAsLightningTwoHand3",
+     "id": "ERGJ0RGrSkBZuUr5Cev+OaNL87SojsQw==",
      "name": "죽음을 부르는",
      "level": 33,
      "family": [
@@ -1850,7 +1763,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/SpellDamageGainedAsLightningTwoHand2",
+     "id": "ERGJ0RGrSkBZuUr5Cev+OaNL87SojsQg==",
      "name": "치명상의",
      "level": 16,
      "family": [
@@ -1876,7 +1789,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/SpellDamageGainedAsLightningTwoHand1",
+     "id": "976be3a0215cfff4f7c0d596f583acf7536424faae48ec38c9f6e471555ed8cc",
      "name": "치명적인",
      "level": 5,
      "family": [
@@ -1910,7 +1823,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/SpellDamageGainedAsFireTwoHand6",
+     "id": "ERGJ0RGrSuBY6Zj4mYmeWgJ+Y=",
      "name": "화염결속",
      "level": 80,
      "family": [
@@ -1936,7 +1849,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/SpellDamageGainedAsFireTwoHand5",
+     "id": "ERGJ0RGrSuBY6Zj4mYmeWgJ+U=",
      "name": "지옥불",
      "level": 60,
      "family": [
@@ -1962,7 +1875,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/SpellDamageGainedAsFireTwoHand4",
+     "id": "ERGJ0RGrSuBY6Zj4mYmeWgJ+Q=",
      "name": "맹신자의",
      "level": 46,
      "family": [
@@ -1988,7 +1901,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/SpellDamageGainedAsFireTwoHand3",
+     "id": "ERGJ0RGrSuBY6Zj4mYmeWgJ+M=",
      "name": "광신도의",
      "level": 33,
      "family": [
@@ -2014,7 +1927,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/SpellDamageGainedAsFireTwoHand2",
+     "id": "ERGJ0RGrSuBY6Zj4mYmeWgJ+I=",
      "name": "간절한",
      "level": 16,
      "family": [
@@ -2040,7 +1953,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/SpellDamageGainedAsFireTwoHand1",
+     "id": "ERGJ0RGrSuBY6Zj4mYmeWgJ+E=",
      "name": "열광하는",
      "level": 5,
      "family": [
@@ -2065,222 +1978,6 @@
      "weight": 500
     }
    ]
-  },
-  {
-   "family": [
-    "WeaponDamageTypePrefix"
-   ],
-   "template": "화염 피해 #% 증가",
-   "tiers": [
-    {
-     "tier": 1,
-     "id": "Data\\Mods/FireDamagePrefixOnTwoHandWeapon8_",
-     "name": "화염술사의",
-     "level": 81,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "fire"
-     ],
-     "text": [
-      "화염 피해 (209—238)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        209,
-        238
-       ]
-      ]
-     ],
-     "weight": 50
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/FireDamagePrefixOnTwoHandWeapon7",
-     "name": "화산의",
-     "level": 70,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "fire"
-     ],
-     "text": [
-      "화염 피해 (189—208)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        189,
-        208
-       ]
-      ]
-     ],
-     "weight": 100
-    },
-    {
-     "tier": 3,
-     "id": "Data\\Mods/FireDamagePrefixOnTwoHandWeapon6",
-     "name": "마그마의",
-     "level": 60,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "fire"
-     ],
-     "text": [
-      "화염 피해 (149—188)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        149,
-        188
-       ]
-      ]
-     ],
-     "weight": 200
-    },
-    {
-     "tier": 4,
-     "id": "Data\\Mods/FireDamagePrefixOnTwoHandWeapon5",
-     "name": "그을린",
-     "level": 46,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "fire"
-     ],
-     "text": [
-      "화염 피해 (129—148)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        129,
-        148
-       ]
-      ]
-     ],
-     "weight": 300
-    },
-    {
-     "tier": 5,
-     "id": "Data\\Mods/FireDamagePrefixOnTwoHandWeapon4",
-     "name": "지지는",
-     "level": 33,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "fire"
-     ],
-     "text": [
-      "화염 피해 (109—128)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        109,
-        128
-       ]
-      ]
-     ],
-     "weight": 400
-    },
-    {
-     "tier": 6,
-     "id": "Data\\Mods/FireDamagePrefixOnTwoHandWeapon3",
-     "name": "물집이 생기는",
-     "level": 16,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "fire"
-     ],
-     "text": [
-      "화염 피해 (89—108)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        89,
-        108
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 7,
-     "id": "Data\\Mods/FireDamagePrefixOnTwoHandWeapon2___",
-     "name": "지글거리는",
-     "level": 8,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "fire"
-     ],
-     "text": [
-      "화염 피해 (69—88)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        69,
-        88
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 8,
-     "id": "Data\\Mods/FireDamagePrefixOnTwoHandWeapon1",
-     "name": "이글거리는",
-     "level": 2,
-     "family": [
-      "WeaponDamageTypePrefix"
-     ],
-     "tags": [
-      "damage",
-      "elemental",
-      "fire"
-     ],
-     "text": [
-      "화염 피해 (50—68)% 증가"
-     ],
-     "ranges": [
-      [
-       [
-        50,
-        68
-       ]
-      ]
-     ],
-     "weight": 500
-    }
-   ]
   }
  ],
  "suffix": [
@@ -2292,7 +1989,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/ShockChanceIncrease5",
+     "id": "5627068900f8615045827ad1195c30f3082e1e8b5191dc533f9652f7f0931e80",
      "name": "벼락불",
      "level": 75,
      "family": [
@@ -2318,7 +2015,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/ShockChanceIncrease4",
+     "id": "LZ4ujEwczH6dppHQ5fjsuSKrC21iOGhIf4bBJ0UKKLc",
      "name": "전압",
      "level": 60,
      "family": [
@@ -2344,7 +2041,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/ShockChanceIncrease3",
+     "id": "LZ4ujEwczH6dppHQ5fjsuSKrC21iOGhIf4bBJ0UKKLb",
      "name": "전기 처형",
      "level": 45,
      "family": [
@@ -2370,7 +2067,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/ShockChanceIncrease2",
+     "id": "LZ4ujEwczH6dppHQ5fjsuSKrC21iOGhIf4bBJ0UKKLa",
      "name": "전류",
      "level": 30,
      "family": [
@@ -2396,7 +2093,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/ShockChanceIncrease1",
+     "id": "LZ4ujEwczH6dppHQ5fjsuSKrC21iOGhIf4bBJ0UKKLZ",
      "name": "감전",
      "level": 15,
      "family": [
@@ -2424,13 +2121,109 @@
   },
   {
    "family": [
+    "AdditionalChargeChance"
+   ],
+   "template": "권능 충전 획득 시 #% 확률로 권능 충전 #개 추가 획득",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "f56e0345a9dbd699e78fe3c62ee523a52971d61c874a8a1251427bd2d144bf03",
+     "name": "권능",
+     "level": 50,
+     "family": [
+      "AdditionalChargeChance"
+     ],
+     "tags": [],
+     "text": [
+      "권능 충전 획득 시 (30—50)% 확률로 권능 충전 1개 추가 획득"
+     ],
+     "ranges": [
+      [
+       [
+        30,
+        50
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "ExposureEffect"
+   ],
+   "template": "노출 효과 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "LZ4ujEwczH6dppHQ4HzreiSmjexo+SiDfMMRA==",
+     "name": "폭풍",
+     "level": 70,
+     "family": [
+      "ExposureEffect"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "cold",
+      "lightning"
+     ],
+     "text": [
+      "노출 효과 (41—55)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        41,
+        55
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "LZ4ujEwczH6dppHQ4HzreiSmjexo+SiDfMMRw==",
+     "name": "거절",
+     "level": 40,
+     "family": [
+      "ExposureEffect"
+     ],
+     "tags": [
+      "elemental",
+      "fire",
+      "cold",
+      "lightning"
+     ],
+     "text": [
+      "노출 효과 (25—40)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        25,
+        40
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
     "LocalAttributeRequirements"
    ],
    "template": "능력치 요구사항 #% 감소",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements5",
+     "id": "264673c2bfb833664694abeeef3d15ac8470689160e4b138ce458cf4ff0a2371",
      "name": "능숙",
      "level": 60,
      "family": [
@@ -2452,7 +2245,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements4",
+     "id": "5f35b5b8950f91068064a233c0f077335a08b1dab1897b1c4a1905af174418c7",
      "name": "실력",
      "level": 52,
      "family": [
@@ -2474,7 +2267,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements3",
+     "id": "cb0e8bd9c661ce097a6ca53f458588c1df13b6da0d2be943d45b41e4a42620ac",
      "name": "재능",
      "level": 40,
      "family": [
@@ -2496,7 +2289,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements2",
+     "id": "879002bced02cba937a68be405a9656c919cfea4fda4401adefcf03b8ad72d80",
      "name": "적격자",
      "level": 32,
      "family": [
@@ -2518,7 +2311,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/ReducedLocalAttributeRequirements1",
+     "id": "78f6a924ac1d56b4595129fa70e1543d1ddc4a6ec4c2184e9e4f2ef835caba99",
      "name": "자격자",
      "level": 24,
      "family": [
@@ -2548,7 +2341,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/FreezeDamageIncrease5",
+     "id": "c65274279d83da200fb06627822069d1c4e3b99bdf0885a8df197254d17e85b4",
      "name": "한기",
      "level": 75,
      "family": [
@@ -2574,7 +2367,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/FreezeDamageIncrease4",
+     "id": "LZ4ujEwczH6dppHQ4L5uOKbigG1i+OjDdkWFYoQOrSNWA==",
      "name": "극북",
      "level": 60,
      "family": [
@@ -2600,7 +2393,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/FreezeDamageIncrease3",
+     "id": "f7ad87bbe20e23f58eac46444472a46e0c03eb4eb113819f9ab6c41942a9aa84",
      "name": "빙하",
      "level": 45,
      "family": [
@@ -2626,7 +2419,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/FreezeDamageIncrease2",
+     "id": "764b6e97747528f1c93ff91b0d810898b880a7f74037e227d85cb339c19c92ed",
      "name": "음산",
      "level": 30,
      "family": [
@@ -2652,7 +2445,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/FreezeDamageIncrease1",
+     "id": "0bcf4b248480d40c03d2966d7ef6df602888515ecd4854fe7137b89538642e3c",
      "name": "동결",
      "level": 15,
      "family": [
@@ -2686,7 +2479,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/ManaRegenerationTwoHand6",
+     "id": "LZ4ujEwczH6dppHQ4nqs+aziiKxiOe2CeQRGZYhLKigDZKY7Q==",
      "name": "열반",
      "level": 79,
      "family": [
@@ -2710,7 +2503,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/ManaRegenerationTwoHand5",
+     "id": "bad9f92dad7ae9a45c42419ef1915de058c39c715d56e12fa8a7d365c27f2a12",
      "name": "환희",
      "level": 55,
      "family": [
@@ -2734,7 +2527,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/ManaRegenerationTwoHand4",
+     "id": "LZ4ujEwczH6dppHQ4nqs+aziiKxiOe2CeQRGZYhLKigDZKY7w==",
      "name": "지복",
      "level": 42,
      "family": [
@@ -2758,7 +2551,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/ManaRegenerationTwoHand3",
+     "id": "e8aa31f2db705f2a21a118569469ca8dc6443180f1095fda5028cbc2644e67c7",
      "name": "원기왕성",
      "level": 29,
      "family": [
@@ -2782,7 +2575,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/ManaRegenerationTwoHand2",
+     "id": "LZ4ujEwczH6dppHQ4nqs+aziiKxiOe2CeQRGZYhLKigDZKY6Q==",
      "name": "기쁨",
      "level": 18,
      "family": [
@@ -2806,7 +2599,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/ManaRegenerationTwoHand1",
+     "id": "LZ4ujEwczH6dppHQ4nqs+aziiKxiOe2CeQRGZYhLKigDZKY6g==",
      "name": "흥분",
      "level": 1,
      "family": [
@@ -2838,7 +2631,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LightRadiusAndManaRegeneration3",
+     "id": "68ef97ddc8d97e78e620f5d35c2093c1cad1ebd3d4582c89d17a7b83ae2ad464",
      "name": "난로",
      "level": 30,
      "family": [
@@ -2869,7 +2662,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LightRadiusAndManaRegeneration2",
+     "id": "e3Kf4cO5kbOpWNC5mSvoyWpe2hLeI=",
      "name": "불쏘시개",
      "level": 15,
      "family": [
@@ -2900,7 +2693,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LightRadiusAndManaRegeneration1",
+     "id": "e3Kf4cO5kbOpWNC5mSvoyWpe2hLeE=",
      "name": "온난",
      "level": 8,
      "family": [
@@ -2933,826 +2726,13 @@
   },
   {
    "family": [
-    "IncreaseSocketedGemLevel"
-   ],
-   "template": "모든 냉기 주문 스킬 레벨 +#",
-   "tiers": [
-    {
-     "tier": 1,
-     "id": "Data\\Mods/GlobalColdSpellGemsLevelTwoHandWeapon5",
-     "name": "동상",
-     "level": 81,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "cold",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 냉기 주문 스킬 레벨 +7"
-     ],
-     "ranges": [
-      [
-       [
-        7,
-        7
-       ]
-      ]
-     ],
-     "weight": 100
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/GlobalColdSpellGemsLevelTwoHandWeapon4",
-     "name": "흰서리",
-     "level": 55,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "cold",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 냉기 주문 스킬 레벨 +(5—6)"
-     ],
-     "ranges": [
-      [
-       [
-        5,
-        6
-       ]
-      ]
-     ],
-     "weight": 250
-    },
-    {
-     "tier": 3,
-     "id": "Data\\Mods/GlobalColdSpellGemsLevelTwoHandWeapon3",
-     "name": "얼음",
-     "level": 36,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "cold",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 냉기 주문 스킬 레벨 +(3—4)"
-     ],
-     "ranges": [
-      [
-       [
-        3,
-        4
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 4,
-     "id": "Data\\Mods/GlobalColdSpellGemsLevelTwoHandWeapon2",
-     "name": "진눈깨비",
-     "level": 18,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "cold",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 냉기 주문 스킬 레벨 +2"
-     ],
-     "ranges": [
-      [
-       [
-        2,
-        2
-       ]
-      ]
-     ],
-     "weight": 750
-    },
-    {
-     "tier": 5,
-     "id": "Data\\Mods/GlobalColdSpellGemsLevelTwoHandWeapon1",
-     "name": "눈",
-     "level": 2,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "cold",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 냉기 주문 스킬 레벨 +1"
-     ],
-     "ranges": [
-      [
-       [
-        1,
-        1
-       ]
-      ]
-     ],
-     "weight": 1000
-    }
-   ]
-  },
-  {
-   "family": [
-    "IncreaseSocketedGemLevel"
-   ],
-   "template": "모든 물리 주문 스킬 레벨 +#",
-   "tiers": [
-    {
-     "tier": 1,
-     "id": "Data\\Mods/GlobalPhysicalSpellGemsLevelTwoHandWeapon5",
-     "name": "슬픔",
-     "level": 81,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "physical",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 물리 주문 스킬 레벨 +7"
-     ],
-     "ranges": [
-      [
-       [
-        7,
-        7
-       ]
-      ]
-     ],
-     "weight": 100
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/GlobalPhysicalSpellGemsLevelTwoHandWeapon4",
-     "name": "황량함",
-     "level": 55,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "physical",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 물리 주문 스킬 레벨 +(5—6)"
-     ],
-     "ranges": [
-      [
-       [
-        5,
-        6
-       ]
-      ]
-     ],
-     "weight": 250
-    },
-    {
-     "tier": 3,
-     "id": "Data\\Mods/GlobalPhysicalSpellGemsLevelTwoHandWeapon3",
-     "name": "고뇌",
-     "level": 36,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "physical",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 물리 주문 스킬 레벨 +(3—4)"
-     ],
-     "ranges": [
-      [
-       [
-        3,
-        4
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 4,
-     "id": "Data\\Mods/GlobalPhysicalSpellGemsLevelTwoHandWeapon2",
-     "name": "고통",
-     "level": 18,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "physical",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 물리 주문 스킬 레벨 +2"
-     ],
-     "ranges": [
-      [
-       [
-        2,
-        2
-       ]
-      ]
-     ],
-     "weight": 750
-    },
-    {
-     "tier": 5,
-     "id": "Data\\Mods/GlobalPhysicalSpellGemsLevelTwoHandWeapon1",
-     "name": "괴로움",
-     "level": 2,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "physical",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 물리 주문 스킬 레벨 +1"
-     ],
-     "ranges": [
-      [
-       [
-        1,
-        1
-       ]
-      ]
-     ],
-     "weight": 1000
-    }
-   ]
-  },
-  {
-   "family": [
-    "IncreaseSocketedGemLevel"
-   ],
-   "template": "모든 번개 주문 스킬 레벨 +#",
-   "tiers": [
-    {
-     "tier": 1,
-     "id": "Data\\Mods/GlobalLightningSpellGemsLevelTwoHandWeapon5",
-     "name": "천둥",
-     "level": 81,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "lightning",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 번개 주문 스킬 레벨 +7"
-     ],
-     "ranges": [
-      [
-       [
-        7,
-        7
-       ]
-      ]
-     ],
-     "weight": 100
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/GlobalLightningSpellGemsLevelTwoHandWeapon4",
-     "name": "전압",
-     "level": 55,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "lightning",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 번개 주문 스킬 레벨 +(5—6)"
-     ],
-     "ranges": [
-      [
-       [
-        5,
-        6
-       ]
-      ]
-     ],
-     "weight": 250
-    },
-    {
-     "tier": 3,
-     "id": "Data\\Mods/GlobalLightningSpellGemsLevelTwoHandWeapon3",
-     "name": "전기",
-     "level": 36,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "lightning",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 번개 주문 스킬 레벨 +(3—4)"
-     ],
-     "ranges": [
-      [
-       [
-        3,
-        4
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 4,
-     "id": "Data\\Mods/GlobalLightningSpellGemsLevelTwoHandWeapon2",
-     "name": "정전기",
-     "level": 18,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "lightning",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 번개 주문 스킬 레벨 +2"
-     ],
-     "ranges": [
-      [
-       [
-        2,
-        2
-       ]
-      ]
-     ],
-     "weight": 750
-    },
-    {
-     "tier": 5,
-     "id": "Data\\Mods/GlobalLightningSpellGemsLevelTwoHandWeapon1",
-     "name": "전기불꽃",
-     "level": 2,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "lightning",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 번개 주문 스킬 레벨 +1"
-     ],
-     "ranges": [
-      [
-       [
-        1,
-        1
-       ]
-      ]
-     ],
-     "weight": 1000
-    }
-   ]
-  },
-  {
-   "family": [
-    "IncreaseSocketedGemLevel"
-   ],
-   "template": "모든 주문 스킬 레벨 +#",
-   "tiers": [
-    {
-     "tier": 1,
-     "id": "Data\\Mods/GlobalSpellGemsLevelTwoHandWeapon4",
-     "name": "악령술사",
-     "level": 78,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 주문 스킬 레벨 +(5—6)"
-     ],
-     "ranges": [
-      [
-       [
-        5,
-        6
-       ]
-      ]
-     ],
-     "weight": 50
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/GlobalSpellGemsLevelTwoHandWeapon3",
-     "name": "기원사",
-     "level": 55,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 주문 스킬 레벨 +4"
-     ],
-     "ranges": [
-      [
-       [
-        4,
-        4
-       ]
-      ]
-     ],
-     "weight": 100
-    },
-    {
-     "tier": 3,
-     "id": "Data\\Mods/GlobalSpellGemsLevelTwoHandWeapon2",
-     "name": "마술사",
-     "level": 25,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 주문 스킬 레벨 +3"
-     ],
-     "ranges": [
-      [
-       [
-        3,
-        3
-       ]
-      ]
-     ],
-     "weight": 150
-    },
-    {
-     "tier": 4,
-     "id": "Data\\Mods/GlobalSpellGemsLevelTwoHandWeapon1",
-     "name": "마법사",
-     "level": 5,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 주문 스킬 레벨 +2"
-     ],
-     "ranges": [
-      [
-       [
-        2,
-        2
-       ]
-      ]
-     ],
-     "weight": 200
-    }
-   ]
-  },
-  {
-   "family": [
-    "IncreaseSocketedGemLevel"
-   ],
-   "template": "모든 카오스 주문 스킬 레벨 +#",
-   "tiers": [
-    {
-     "tier": 1,
-     "id": "Data\\Mods/GlobalChaosSpellGemsLevelTwoHandWeapon5",
-     "name": "아마겟돈",
-     "level": 81,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "chaos",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 카오스 주문 스킬 레벨 +7"
-     ],
-     "ranges": [
-      [
-       [
-        7,
-        7
-       ]
-      ]
-     ],
-     "weight": 100
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/GlobalChaosSpellGemsLevelTwoHandWeapon4",
-     "name": "혼란",
-     "level": 55,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "chaos",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 카오스 주문 스킬 레벨 +(5—6)"
-     ],
-     "ranges": [
-      [
-       [
-        5,
-        6
-       ]
-      ]
-     ],
-     "weight": 250
-    },
-    {
-     "tier": 3,
-     "id": "Data\\Mods/GlobalChaosSpellGemsLevelTwoHandWeapon3",
-     "name": "폐허",
-     "level": 36,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "chaos",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 카오스 주문 스킬 레벨 +(3—4)"
-     ],
-     "ranges": [
-      [
-       [
-        3,
-        4
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 4,
-     "id": "Data\\Mods/GlobalChaosSpellGemsLevelTwoHandWeapon2",
-     "name": "소동",
-     "level": 18,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "chaos",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 카오스 주문 스킬 레벨 +2"
-     ],
-     "ranges": [
-      [
-       [
-        2,
-        2
-       ]
-      ]
-     ],
-     "weight": 750
-    },
-    {
-     "tier": 5,
-     "id": "Data\\Mods/GlobalChaosSpellGemsLevelTwoHandWeapon1",
-     "name": "무정부",
-     "level": 2,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "chaos",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 카오스 주문 스킬 레벨 +1"
-     ],
-     "ranges": [
-      [
-       [
-        1,
-        1
-       ]
-      ]
-     ],
-     "weight": 1000
-    }
-   ]
-  },
-  {
-   "family": [
-    "IncreaseSocketedGemLevel"
-   ],
-   "template": "모든 화염 주문 스킬 레벨 +#",
-   "tiers": [
-    {
-     "tier": 1,
-     "id": "Data\\Mods/GlobalFireSpellGemsLevelTwoHandWeapon5",
-     "name": "지옥불",
-     "level": 81,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "fire",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 화염 주문 스킬 레벨 +7"
-     ],
-     "ranges": [
-      [
-       [
-        7,
-        7
-       ]
-      ]
-     ],
-     "weight": 100
-    },
-    {
-     "tier": 2,
-     "id": "Data\\Mods/GlobalFireSpellGemsLevelTwoHandWeapon4",
-     "name": "제물",
-     "level": 55,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "fire",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 화염 주문 스킬 레벨 +(5—6)"
-     ],
-     "ranges": [
-      [
-       [
-        5,
-        6
-       ]
-      ]
-     ],
-     "weight": 250
-    },
-    {
-     "tier": 3,
-     "id": "Data\\Mods/GlobalFireSpellGemsLevelTwoHandWeapon3",
-     "name": "화염",
-     "level": 36,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "fire",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 화염 주문 스킬 레벨 +(3—4)"
-     ],
-     "ranges": [
-      [
-       [
-        3,
-        4
-       ]
-      ]
-     ],
-     "weight": 500
-    },
-    {
-     "tier": 4,
-     "id": "Data\\Mods/GlobalFireSpellGemsLevelTwoHandWeapon2",
-     "name": "재투성이",
-     "level": 18,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "fire",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 화염 주문 스킬 레벨 +2"
-     ],
-     "ranges": [
-      [
-       [
-        2,
-        2
-       ]
-      ]
-     ],
-     "weight": 750
-    },
-    {
-     "tier": 5,
-     "id": "Data\\Mods/GlobalFireSpellGemsLevelTwoHandWeapon1",
-     "name": "석탄",
-     "level": 2,
-     "family": [
-      "IncreaseSocketedGemLevel"
-     ],
-     "tags": [
-      "elemental",
-      "fire",
-      "caster",
-      "gem"
-     ],
-     "text": [
-      "모든 화염 주문 스킬 레벨 +1"
-     ],
-     "ranges": [
-      [
-       [
-        1,
-        1
-       ]
-      ]
-     ],
-     "weight": 1000
-    }
-   ]
-  },
-  {
-   "family": [
     "IncreasedCastSpeed"
    ],
    "template": "시전 속도 #% 증가",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/IncreasedCastSpeedTwoHand7",
+     "id": "0ba0f57fed68ddfed31da4ebcb17be28d46e72c21faea04c871ce5e92f4b22ed",
      "name": "수완",
      "level": 80,
      "family": [
@@ -3763,13 +2743,13 @@
       "speed"
      ],
      "text": [
-      "시전 속도 (50—52)% 증가"
+      "시전 속도 (43—48)% 증가"
      ],
      "ranges": [
       [
        [
-        50,
-        52
+        43,
+        48
        ]
       ]
      ],
@@ -3777,7 +2757,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/IncreasedCastSpeedTwoHand6",
+     "id": "aa1f0a0644d604d0eee63b715478611c4e14edc7d5ba1ac0ec48971be0432698",
      "name": "요술",
      "level": 70,
      "family": [
@@ -3788,13 +2768,13 @@
       "speed"
      ],
      "text": [
-      "시전 속도 (44—49)% 증가"
+      "시전 속도 (38—42)% 증가"
      ],
      "ranges": [
       [
        [
-        44,
-        49
+        38,
+        42
        ]
       ]
      ],
@@ -3802,7 +2782,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/IncreasedCastSpeedTwoHand5",
+     "id": "63b1cab82403817f8963d8ee8e0301e71146dbac0c1e5f047e868c3aba55fd3f",
      "name": "빠른 손재주",
      "level": 60,
      "family": [
@@ -3813,13 +2793,13 @@
       "speed"
      ],
      "text": [
-      "시전 속도 (38—43)% 증가"
+      "시전 속도 (34—37)% 증가"
      ],
      "ranges": [
       [
        [
-        38,
-        43
+        34,
+        37
        ]
       ]
      ],
@@ -3827,7 +2807,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/IncreasedCastSpeedTwoHand4",
+     "id": "566ee8fe11627aaab884dcfc4c9c644d578478f21f65eba1b114bc62fd310fa7",
      "name": "마술",
      "level": 45,
      "family": [
@@ -3838,13 +2818,13 @@
       "speed"
      ],
      "text": [
-      "시전 속도 (32—37)% 증가"
+      "시전 속도 (29—33)% 증가"
      ],
      "ranges": [
       [
        [
-        32,
-        37
+        29,
+        33
        ]
       ]
      ],
@@ -3852,7 +2832,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/IncreasedCastSpeedTwoHand3",
+     "id": "230a0676c23eb941dbe5ba14ff20a8d382a8894f881734f705a746412d72f8fb",
      "name": "전문 지식",
      "level": 30,
      "family": [
@@ -3863,13 +2843,13 @@
       "speed"
      ],
      "text": [
-      "시전 속도 (26—31)% 증가"
+      "시전 속도 (24—28)% 증가"
      ],
      "ranges": [
       [
        [
-        26,
-        31
+        24,
+        28
        ]
       ]
      ],
@@ -3877,7 +2857,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/IncreasedCastSpeedTwoHand2",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgsGlG+QrBp0QP5OfA7SdtZrF",
      "name": "기민함",
      "level": 15,
      "family": [
@@ -3888,13 +2868,13 @@
       "speed"
      ],
      "text": [
-      "시전 속도 (20—25)% 증가"
+      "시전 속도 (19—23)% 증가"
      ],
      "ranges": [
       [
        [
-        20,
-        25
+        19,
+        23
        ]
       ]
      ],
@@ -3902,7 +2882,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/IncreasedCastSpeedTwoHand1_",
+     "id": "LZ4ujEwczH6dppHQ43lvvWEjjaxgsGlG+QrBp0QP5OfA7SdtZrGjg==",
      "name": "재능",
      "level": 1,
      "family": [
@@ -3913,17 +2893,181 @@
       "speed"
      ],
      "text": [
-      "시전 속도 (14—19)% 증가"
+      "시전 속도 (14—18)% 증가"
      ],
      "ranges": [
       [
        [
         14,
-        19
+        18
        ]
       ]
      ],
      "weight": 1000
+    }
+   ]
+  },
+  {
+   "family": [
+    "ElementalInfusion"
+   ],
+   "template": "원소 주입 수치 최대치 +#",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "8b2a63a39669cac914d21fe7f811e14af9ae85c2cf9565d81c82098e225c827d",
+     "name": "비축",
+     "level": 79,
+     "family": [
+      "ElementalInfusion"
+     ],
+     "tags": [
+      "elemental"
+     ],
+     "text": [
+      "원소 주입 수치 최대치 +2"
+     ],
+     "ranges": [
+      [
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "kXGItE",
+     "name": "수집품",
+     "level": 65,
+     "family": [
+      "ElementalInfusion"
+     ],
+     "tags": [
+      "elemental"
+     ],
+     "text": [
+      "원소 주입 수치 최대치 +1"
+     ],
+     "ranges": [
+      [
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "WitheredEffect"
+   ],
+   "template": "위축 강도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "LZ4ujEwczH6dppHQ5Piqe+EnQCygOenHKI=",
+     "name": "엔트로피",
+     "level": 78,
+     "family": [
+      "WitheredEffect"
+     ],
+     "tags": [
+      "chaos"
+     ],
+     "text": [
+      "위축 강도 (31—37)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        31,
+        37
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "LZ4ujEwczH6dppHQ5Piqe+EnQCygOenHKE=",
+     "name": "소동",
+     "level": 50,
+     "family": [
+      "WitheredEffect"
+     ],
+     "tags": [
+      "chaos"
+     ],
+     "text": [
+      "위축 강도 (19—29)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        19,
+        29
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "IncreasedDecay"
+   ],
+   "template": "유발하는 부패 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "LZ4ujEwczH6dppHQ4DuvuaYqCS9iLA=",
+     "name": "부패",
+     "level": 75,
+     "family": [
+      "IncreasedDecay"
+     ],
+     "tags": [],
+     "text": [
+      "유발하는 부패 (41—57)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        41,
+        57
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "LZ4ujEwczH6dppHQ4DuvuaYqCS9iLM=",
+     "name": "부식",
+     "level": 45,
+     "family": [
+      "IncreasedDecay"
+     ],
+     "tags": [],
+     "text": [
+      "유발하는 부패 (31—37)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        31,
+        37
+       ]
+      ]
+     ],
+     "weight": 1
     }
    ]
   },
@@ -3935,7 +3079,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/IgniteChanceIncrease5",
+     "id": "742103ca19fe4bde3059bb7584fba07cb2549483d5f9e35fc365a1df96ea396e",
      "name": "맹화",
      "level": 75,
      "family": [
@@ -3961,7 +3105,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/IgniteChanceIncrease4",
+     "id": "LZ4ujEwczH6dppHQ43ss+6Viga8h+ynDdkWFYoQOrSNWA==",
      "name": "연소",
      "level": 60,
      "family": [
@@ -3987,7 +3131,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/IgniteChanceIncrease3",
+     "id": "LZ4ujEwczH6dppHQ43ss+6Viga8h+ynDdkWFYoQOrSNXw==",
      "name": "소각",
      "level": 45,
      "family": [
@@ -4013,7 +3157,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/IgniteChanceIncrease2",
+     "id": "LZ4ujEwczH6dppHQ43ss+6Viga8h+ynDdkWFYoQOrSNXg==",
      "name": "작열",
      "level": 30,
      "family": [
@@ -4039,7 +3183,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/IgniteChanceIncrease1",
+     "id": "LZ4ujEwczH6dppHQ43ss+6Viga8h+ynDdkWFYoQOrSNXQ==",
      "name": "점화",
      "level": 15,
      "family": [
@@ -4067,13 +3211,135 @@
   },
   {
    "family": [
+    "CurseEffectiveness"
+   ],
+   "template": "저주 강도 #% 증가",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "62eb4cf21235e306c62313235ff0102129876da98a0177f4ab702ab48eb36a0e",
+     "name": "고뇌",
+     "level": 75,
+     "family": [
+      "CurseEffectiveness"
+     ],
+     "tags": [
+      "caster",
+      "curse"
+     ],
+     "text": [
+      "저주 강도 (19—25)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        19,
+        25
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "50287d3be58b0d515f512a32c57ad1aabeb3bc99358d39b4a8fe23a6aad04c43",
+     "name": "고난",
+     "level": 45,
+     "family": [
+      "CurseEffectiveness"
+     ],
+     "tags": [
+      "caster",
+      "curse"
+     ],
+     "text": [
+      "저주 강도 (13—18)% 증가"
+     ],
+     "ranges": [
+      [
+       [
+        13,
+        18
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
+    "SpellsFire2AdditionalProjectileChance"
+   ],
+   "template": "주문 스킬이 #%의 확률로 투사체 #개 추가 발사",
+   "tiers": [
+    {
+     "tier": 1,
+     "id": "999c951c3130c202ac923640d38fe970d2b43c9a43906e61110032d514567562",
+     "name": "풍부함",
+     "level": 78,
+     "family": [
+      "SpellsFire2AdditionalProjectileChance"
+     ],
+     "tags": [
+      "caster"
+     ],
+     "text": [
+      "주문 스킬이 (16—20)%의 확률로 투사체 2개 추가 발사"
+     ],
+     "ranges": [
+      [
+       [
+        16,
+        20
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "weight": 1
+    },
+    {
+     "tier": 2,
+     "id": "57fcfe8513aecdcb1f98c1dc1311d0afa889e081cc290f42af438dc5d44002f0",
+     "name": "파편화",
+     "level": 45,
+     "family": [
+      "SpellsFire2AdditionalProjectileChance"
+     ],
+     "tags": [
+      "caster"
+     ],
+     "text": [
+      "주문 스킬이 (10—15)%의 확률로 투사체 2개 추가 발사"
+     ],
+     "ranges": [
+      [
+       [
+        10,
+        15
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "family": [
     "SpellCriticalStrikeChanceIncrease"
    ],
    "template": "주문 치명타 명중 확률 #% 증가",
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/SpellCriticalStrikeChanceTwoHand6",
+     "id": "1c82e5e5b2c307e5d631acbcaf35d9392b6ef233c9e1e6e8ac808567887e7178",
      "name": "멸망",
      "level": 76,
      "family": [
@@ -4098,7 +3364,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/SpellCriticalStrikeChanceTwoHand5",
+     "id": "e076d5fc908f6fa7cbde3c02420baf6a0b53703e29512da4b4c55cc228dfdda5",
      "name": "폐허",
      "level": 59,
      "family": [
@@ -4123,7 +3389,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/SpellCriticalStrikeChanceTwoHand4",
+     "id": "0cefb48de87ea8ea5b07d0439034958da0e2e69cee5363736723ddb41d829b72",
      "name": "대재난",
      "level": 41,
      "family": [
@@ -4148,7 +3414,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/SpellCriticalStrikeChanceTwoHand3",
+     "id": "bca0286f486459570de1ec3227fe74c4bf657c361b7c9a8a739301a54bc8dabe",
      "name": "재난",
      "level": 28,
      "family": [
@@ -4173,7 +3439,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/SpellCriticalStrikeChanceTwoHand2",
+     "id": "LZ4ujEwczH6dppHQ5f7uOuNrDe9kuunCfwrAoocMKKrBJ2SuJujpuuGIr4XGQ==",
      "name": "혼란",
      "level": 21,
      "family": [
@@ -4198,7 +3464,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/SpellCriticalStrikeChanceTwoHand1",
+     "id": "LZ4ujEwczH6dppHQ5f7uOuNrDe9kuunCfwrAoocMKKrBJ2SuJujpuuGIr4XGg==",
      "name": "위험",
      "level": 11,
      "family": [
@@ -4231,7 +3497,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/SpellCriticalStrikeMultiplierTwoHand6",
+     "id": "7d34f00a80d084c5b08ffcfc157bd1c77fd849e75afc4110c4b7d77d84a97e14",
      "name": "파괴",
      "level": 73,
      "family": [
@@ -4256,7 +3522,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/SpellCriticalStrikeMultiplierTwoHand5",
+     "id": "LZ4ujEwczH6dppHQ5f7uOuNrDe9kuunCfwrAoocMKKlGZCIso6buOG8F6ccY4fmFH0=",
      "name": "흉포함",
      "level": 59,
      "family": [
@@ -4281,7 +3547,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/SpellCriticalStrikeMultiplierTwoHand4",
+     "id": "LZ4ujEwczH6dppHQ5f7uOuNrDe9kuunCfwrAoocMKKlGZCIso6buOG8F6ccY4fmFHw=",
      "name": "광분",
      "level": 44,
      "family": [
@@ -4306,7 +3572,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/SpellCriticalStrikeMultiplierTwoHand3",
+     "id": "LZ4ujEwczH6dppHQ5f7uOuNrDe9kuunCfwrAoocMKKlGZCIso6buOG8F6ccY4fmFHs=",
      "name": "격노",
      "level": 30,
      "family": [
@@ -4331,7 +3597,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/SpellCriticalStrikeMultiplierTwoHand2",
+     "id": "LZ4ujEwczH6dppHQ5f7uOuNrDe9kuunCfwrAoocMKKlGZCIso6buOG8F6ccY4fmFHo=",
      "name": "분노",
      "level": 21,
      "family": [
@@ -4356,7 +3622,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/SpellCriticalStrikeMultiplierTwoHand1",
+     "id": "LZ4ujEwczH6dppHQ5f7uOuNrDe9kuunCfwrAoocMKKlGZCIso6buOG8F6ccY4fmFHk=",
      "name": "노여움",
      "level": 8,
      "family": [
@@ -4389,7 +3655,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/Intelligence8",
+     "id": "b1a6ea9326ee9532a1e113df1034c80817396f1a7e807a80b0749eb417623660",
      "name": "거장",
      "level": 74,
      "family": [
@@ -4413,7 +3679,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/Intelligence7",
+     "id": "LZ4ujEwczH6dppHQ43lqeKNgyyzg+ynDac=",
      "name": "학자",
      "level": 66,
      "family": [
@@ -4437,7 +3703,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/Intelligence6",
+     "id": "638fcc92165ace49727023a4b9512a213c0d3a6a580733c3a61050bc3d2844cc",
      "name": "현자",
      "level": 55,
      "family": [
@@ -4461,7 +3727,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/Intelligence5",
+     "id": "LZ4ujEwczH6dppHQ43lqeKNgyyzg+ynDaU=",
      "name": "철학자",
      "level": 44,
      "family": [
@@ -4485,7 +3751,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/Intelligence4",
+     "id": "c673c391fe8cedf3758908cec386c7acad8c103a33c349d940e7eacb74f33495",
      "name": "점술가",
      "level": 33,
      "family": [
@@ -4509,7 +3775,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/Intelligence3",
+     "id": "LZ4ujEwczH6dppHQ43lqeKNgyyzg+ynDaM=",
      "name": "영재",
      "level": 22,
      "family": [
@@ -4533,7 +3799,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/Intelligence2",
+     "id": "ae206e5e2534a464a91709f66e69af071a60c3212c29fda5479e3ad3ce8846eb",
      "name": "학생",
      "level": 11,
      "family": [
@@ -4557,7 +3823,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/Intelligence1",
+     "id": "LZ4ujEwczH6dppHQ43lqeKNgyyzg+ynDaE=",
      "name": "제자",
      "level": 1,
      "family": [
@@ -4589,7 +3855,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath8",
+     "id": "4fc7825455dd5d0cf8895e24ec9f654414aa726fd526aa4b69646d9a7b24dd74",
      "name": "동화",
      "level": 78,
      "family": [
@@ -4613,7 +3879,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath7",
+     "id": "38569ae9055df10b7ed6dbe376aa05f510947d0a9ee096c80aa53ec1f5f825c7",
      "name": "포식",
      "level": 67,
      "family": [
@@ -4637,7 +3903,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath6",
+     "id": "29e7f4312fc4068ef815297568fc89878b2c2d0a28d7c05457b42de4293c022a",
      "name": "착취",
      "level": 56,
      "family": [
@@ -4661,7 +3927,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath5",
+     "id": "730b23194b64679d7afbf53c6d614204a1e37795f80aff1a02f83064a4bd99fb",
      "name": "소모",
      "level": 45,
      "family": [
@@ -4685,7 +3951,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath4",
+     "id": "740c2c945ab97c194cc295d5be1bb604a5312d4c8be2282d8a40d7de3e9d1ab3",
      "name": "에움",
      "level": 34,
      "family": [
@@ -4709,7 +3975,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath3",
+     "id": "075699643b862b13f76c9882faf9cc4e4eaff70f43f7070dfba2fc3b843dbbcf",
      "name": "주입",
      "level": 23,
      "family": [
@@ -4733,7 +3999,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath2",
+     "id": "0ef615b53c43426475910797eced1ed314ef904929fbb3724b05b88bfc97cef1",
      "name": "삼투",
      "level": 12,
      "family": [
@@ -4757,7 +4023,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/ManaGainedFromEnemyDeath1",
+     "id": "LZ4ujEwczH6dppHQ4nqs+amjiy6g+aCGv8VM5YQNr6sCZ2Is88=",
      "name": "흡수",
      "level": 1,
      "family": [
@@ -4789,7 +4055,7 @@
    "tiers": [
     {
      "tier": 1,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath8",
+     "id": "0ffd725496780e353f10398938758eb8b6b6a93486d9012cc9ffa233d9135918",
      "name": "전설",
      "level": 77,
      "family": [
@@ -4813,7 +4079,7 @@
     },
     {
      "tier": 2,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath7",
+     "id": "f690f8f874d768cefeec799314f8a47a21945ecaf8d1dbd5eec37d9631ee2973",
      "name": "영광",
      "level": 66,
      "family": [
@@ -4837,7 +4103,7 @@
     },
     {
      "tier": 3,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath6",
+     "id": "c6354448250171ddac286063a9c0826c037a8425425e5c14c0a76fb135108331",
      "name": "기백",
      "level": 55,
      "family": [
@@ -4861,7 +4127,7 @@
     },
     {
      "tier": 4,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath5",
+     "id": "10c379587181f2117b772725d63f246991400618177899c3166d05cf64d78f0a",
      "name": "격파",
      "level": 44,
      "family": [
@@ -4885,7 +4151,7 @@
     },
     {
      "tier": 5,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath4",
+     "id": "251157568786b25a2f98b6ba9523791a1de35e10210221aef216f3f17d202f94",
      "name": "정복",
      "level": 33,
      "family": [
@@ -4909,7 +4175,7 @@
     },
     {
      "tier": 6,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath3",
+     "id": "285506f2297315c5a6eee1431e1bc21dde911b23f7480b771ad563259b10a9e7",
      "name": "대성공",
      "level": 22,
      "family": [
@@ -4933,7 +4199,7 @@
     },
     {
      "tier": 7,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath2",
+     "id": "401c80cebf423fd1511ab045c288f9070b8c9094d80d903bd8ae3496e0c03ff9",
      "name": "승리",
      "level": 11,
      "family": [
@@ -4957,7 +4223,7 @@
     },
     {
      "tier": 8,
-     "id": "Data\\Mods/LifeGainedFromEnemyDeath1",
+     "id": "820959238574c7c3198181c6f8f999256e5fe073935ac88ef119f15ebf6491ae",
      "name": "성공",
      "level": 1,
      "family": [
