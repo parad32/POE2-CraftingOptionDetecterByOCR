@@ -81,7 +81,6 @@ class Config:
     mouse_tolerance_px: int = 40
     sound_on_detect: bool = True
     show_overlay: bool = True
-    overlay_in_capture: bool = False  # 감지 영역·격자 표시를 녹화/캡처에도 보이게 (기본: 캡처에서 제외)
     always_on_top: bool = True
     region_section_expanded: bool = True  # 매크로 탭 '감지 영역' 펼침 상태
     detect_section_expanded: bool = True  # 매크로 탭 '감지 상태' 펼침 상태
