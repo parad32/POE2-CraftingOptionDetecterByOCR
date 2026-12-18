@@ -313,6 +313,12 @@ powershell -ExecutionPolicy Bypass -File installer\build.ps1          # 설치�
    ```
    테스트 → 빌드 → 태그 → 푸시 → GitHub Release 생성(설치파일 + `.sha256`)까지 자동으로 진행합니다.
 
+   또는 태그만 푸시해도 됩니다. GitHub Actions(`.github/workflows/release.yml`)가 Windows에서 테스트·빌드한 뒤 같은 형식의 릴리즈를 만듭니다.
+   ```powershell
+   git tag -a vX.Y.Z -m "POE2 Craft Macro vX.Y.Z"
+   git push origin vX.Y.Z
+   ```
+
 ### 구조
 
 | 경로 | 내용 |

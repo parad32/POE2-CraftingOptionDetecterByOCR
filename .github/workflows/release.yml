@@ -1,0 +1,44 @@
+# 태그(vX.Y.Z)를 푸시하면 Windows에서 테스트 → 빌드(PyInstaller + Inno Setup) → GitHub Release 생성
+# 로컬의 installer\release.ps1 과 같은 결과물(설치파일 + .sha256, 같은 릴리즈 본문)을 만든다.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "릴리즈할 태그 (예: v1.2.1, 이미 푸시된 태그)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Inno Setup 설치
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+
+      - name: 테스트 + 빌드
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File installer\build.ps1
+
+      - name: GitHub Release 생성
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: powershell -ExecutionPolicy Bypass -File installer\ci_release.ps1
