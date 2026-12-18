@@ -90,10 +90,29 @@ def ring_mask(outer: Region, inner: Region | None) -> np.ndarray:
     return mask
 
 
+LINE_CONTEXT_RATIO = 1.0  # line 모드: 테두리 선 박스 위로 (박스 너비 × 이 값)만큼 더 캡처해 화면 변화 감지에 씀
+
+
+def capture_region(outer: Region, mode: str = "ring") -> Region:
+    """실제로 캡처할 영역.
+
+    line 모드의 박스는 테두리 선만 덮어서, 클릭해도 박스 안은 거의 바뀌지 않는다.
+    그러면 '클릭 후 화면 갱신 대기'가 매번 최대 대기시간까지 늘어져 느려지므로,
+    박스 위쪽(아이템 그림 부분)까지 함께 캡처해 화면 변화 감지에만 쓴다. 판정은 박스 부분만.
+    """
+    if mode != "line":
+        return outer
+    up = min(outer.y, int(round(outer.w * LINE_CONTEXT_RATIO)))
+    return Region(outer.x, outer.y - up, outer.w, outer.h + up)
+
+
 def detect_mask(outer: Region, inner: Region | None, mode: str = "ring") -> np.ndarray:
-    """감지 모드에 맞는 측정 마스크. line = 박스 전체, ring = 액자 띠."""
+    """감지 모드에 맞는 측정 마스크 (capture_region 크기). line = 박스 부분 전체, ring = 액자 띠."""
     if mode == "line":
-        return np.ones((outer.h, outer.w), dtype=bool)
+        cap = capture_region(outer, mode)
+        mask = np.zeros((cap.h, cap.w), dtype=bool)
+        mask[outer.y - cap.y:, :] = True
+        return mask
     return ring_mask(outer, inner)
 
 
@@ -111,10 +130,14 @@ def line_strength(val: np.ndarray, mask: np.ndarray) -> float:
     v = val[mask]
     if v.size == 0:
         return 0.0
-    h, w = mask.shape
-    k = max(1, min(v.size, max(w, h)))
+    k = max(1, min(v.size, _line_length(mask)))
     top = np.partition(v, v.size - k)[v.size - k:]
     return float(top.mean()) / 255.0
+
+
+def _line_length(mask: np.ndarray) -> int:
+    """측정 영역(True)의 긴 변 길이 = 테두리 선 길이."""
+    return max(int(np.any(mask, axis=1).sum()), int(np.any(mask, axis=0).sum()))
 
 
 def analyze(frame_bgr: np.ndarray, mask: np.ndarray | None = None, mode: str = "ring") -> Metrics:
@@ -143,8 +166,7 @@ def frame_stats(frame_bgr: np.ndarray, mask: np.ndarray) -> dict[str, float]:
     v, s, hh = val[mask], sat[mask], hue[mask]
     if v.size == 0:
         return {}
-    h, w = mask.shape
-    k = max(1, min(v.size, max(w, h)))
+    k = max(1, min(v.size, _line_length(mask)))
     idx = np.argpartition(v, v.size - k)[v.size - k:]
     return {
         "line": line_strength(val, mask),

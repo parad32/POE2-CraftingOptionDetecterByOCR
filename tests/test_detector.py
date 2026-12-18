@@ -105,9 +105,16 @@ def test_frame_changed(lit_frame, unlit_frame):
 
 # ---- 2026-12: 테두리 선 방식 / 밝은 테두리 픽셀 ----
 def test_line_mode_measures_whole_box():
-    from poe2macro.detector import detect_mask
-    m = detect_mask(Region(0, 0, 40, 10), None, "line")
-    assert m.shape == (10, 40) and m.all()
+    from poe2macro.detector import capture_region, detect_mask
+    box = Region(100, 500, 40, 10)
+    cap = capture_region(box, "line")
+    assert cap == Region(100, 460, 40, 50)  # 위로 박스 너비만큼 더 캡처 (화면 변화 감지용)
+    m = detect_mask(box, None, "line")
+    assert m.shape == (50, 40)
+    assert m[40:].all() and not m[:40].any()  # 판정은 박스 부분만
+    # 화면 위쪽 끝이면 캡처를 잘라서 처리
+    assert capture_region(Region(0, 5, 40, 10), "line") == Region(0, 0, 40, 15)
+    assert capture_region(box, "ring") == box
     assert detect_mask(Region(0, 0, 40, 40), None, "ring").sum() < 40 * 40
 
 
@@ -139,7 +146,7 @@ def test_v2_config_keeps_ring_mode_and_resets_calibration():
 def test_new_config_defaults_to_line_mode():
     cfg = Config.from_dict(Config().to_dict())
     assert cfg.detect_mode == "line"
-    assert cfg.confirm_ms == 600
+    assert cfg.confirm_ms == 200
 
 
 def test_start_requires_unlit_calibration():
@@ -174,3 +181,14 @@ def test_frame_stats_keys():
     st = frame_stats(_line_box(188), np.ones((23, 120), bool))
     assert st["line"] == pytest.approx(188 / 255, abs=0.01)
     assert st["n120"] == 120 and st["max_v"] == 188
+
+
+def test_line_strength_ignores_context_area():
+    """박스 위쪽(아이템 그림)이 아무리 밝아도 판정은 박스 안의 선 밝기만 본다."""
+    from poe2macro.detector import detect_mask
+    box = Region(0, 120, 120, 23)
+    frame = np.full((143, 120, 3), 27, np.uint8)
+    frame[:120] = 255  # 박스 위쪽: 아주 밝은 아이템 그림
+    frame[120 + 14] = (95, 108, 127)  # 박스 안 깜빡임 선
+    m = analyze(frame, detect_mask(box, None, "line"), "line")
+    assert m.glow_ratio == pytest.approx(127 / 255, abs=0.01)

@@ -20,7 +20,7 @@ from poe2macro.capture import ScreenGrabber
 from poe2macro.config import Config, Region, app_dir
 from poe2macro.batch_engine import POINT_LABELS, BatchProgress, BatchResult, BatchStop
 from poe2macro.controller import BatchController, MacroController
-from poe2macro.detector import Metrics, analyze, detect_mask, frame_stats, is_lit
+from poe2macro.detector import Metrics, analyze, capture_region, detect_mask, frame_stats, is_lit
 from poe2macro.hotkeys import AVAILABLE_KEYS, HotkeyListener, key_label
 from poe2macro.input_sim import paste_at
 from poe2macro.macro_engine import RunResult, StopReason
@@ -354,7 +354,7 @@ class MainWindow(QMainWindow):
         confirm.setSuffix(" ms")
         confirm.setValue(cfg.confirm_ms)
         confirm.setToolTip("테두리가 빛나도 이 시간 동안 계속 빛나야 '옵션 감지'로 멈춥니다.\n"
-                           "화폐를 올려두면 생기는 테두리 깜빡임(밝은 구간 약 0.3~0.5초)을 무시하기 위한 값입니다.\n"
+                           "화폐를 올려두면 생기는 테두리 깜빡임을 한 번 더 걸러내는 안전장치입니다. 테두리 선 방식에서는 깜빡임이 임계값에 닿지 않아 보통 0.2초면 충분합니다.\n"
                            "확인하는 동안에는 클릭하지 않습니다. 0 = 바로 멈춤.")
         confirm.valueChanged.connect(lambda v: self._set_cfg("confirm_ms", v))
         ef.addRow("점등 유지 확인", confirm)
@@ -743,7 +743,7 @@ class MainWindow(QMainWindow):
         self.config.inner = inner if outer else None
         if self._preview_grabber is not None:
             self._preview_grabber.close()
-        self._preview_grabber = ScreenGrabber(outer) if outer else None
+        self._preview_grabber = ScreenGrabber(capture_region(outer, self.config.detect_mode)) if outer else None
         mode = self.config.detect_mode
         self._preview_mask = detect_mask(outer, self.config.inner, mode) if outer else None
         if outer and mode == "line":

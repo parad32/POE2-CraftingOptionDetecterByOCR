@@ -71,7 +71,7 @@ class Config:
     region: Region | None = None  # 바깥 사각형 (캡처 영역)
     inner: Region | None = None  # 안쪽 사각형 (측정 제외). 바깥과 안쪽 사이 '액자' 띠만 측정 (ring 모드)
     detect_mode: str = "line"  # line: 테두리 선에 걸친 박스 하나 전체 측정 / ring: 바깥·안쪽 사이 액자 띠
-    confirm_ms: int = 600  # 점등이 이 시간 동안 유지돼야 감지로 인정 (테두리 깜빡임 무시). 0 = 바로 인정
+    confirm_ms: int = 200  # 점등이 이 시간 동안 유지돼야 감지로 인정 (테두리 깜빡임 무시). 0 = 바로 인정
     detect_version: int = DETECT_VERSION
     click_interval_ms: int = 150
     max_wait_ms: int = 1000

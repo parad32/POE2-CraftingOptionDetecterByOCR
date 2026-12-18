@@ -15,7 +15,7 @@ from poe2macro.batch_engine import POINT_LABELS, BatchEngine, BatchParams, Batch
 from poe2macro.batch_layout import click_points
 from poe2macro.capture import ScreenGrabber
 from poe2macro.config import Config, check_detection_ready
-from poe2macro.detector import Metrics, analyze, detect_mask, frame_changed, is_lit
+from poe2macro.detector import Metrics, analyze, capture_region, detect_mask, frame_changed, is_lit
 from poe2macro.input_sim import Win32Input, cursor_pos
 from poe2macro.macro_engine import EngineParams, MacroEngine, RunResult, StopReason, confirm_lit
 
@@ -51,7 +51,7 @@ def play_item_sound() -> None:
 def make_detector(cfg: Config) -> tuple[ScreenGrabber, Callable[[np.ndarray], tuple[bool, Metrics]]]:
     """감지 영역 캡처기 + 프레임 판정 함수 (매크로·연속 제작 공용)."""
     calibration = cfg.calibration
-    grabber = ScreenGrabber(cfg.region)
+    grabber = ScreenGrabber(capture_region(cfg.region, cfg.detect_mode))
     mask = detect_mask(cfg.region, cfg.inner, cfg.detect_mode)
 
     def detect(frame) -> tuple[bool, Metrics]:
