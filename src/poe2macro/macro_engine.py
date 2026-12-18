@@ -22,6 +22,7 @@ log = logging.getLogger(__name__)
 
 class StopReason(enum.Enum):
     DETECTED = "옵션 감지!"
+    ALREADY_LIT = "시작할 때 이미 빛나고 있음"
     USER = "사용자 정지"
     MAX_CLICKS = "최대 클릭 수 도달"
     MOUSE_MOVED = "마우스 이동으로 정지"
@@ -42,6 +43,8 @@ class EngineParams:
     stop_on_mouse_move: bool = True
     mouse_tolerance_px: int = 40
     poll_s: float = 0.015  # 화면 갱신 확인 주기
+    confirm_s: float = 0.0  # 점등이 이 시간 동안 유지돼야 감지로 인정 (0 = 바로 인정)
+    confirm_poll_s: float = 0.03  # 점등 확인 중 캡처 주기
 
 
 @dataclass
@@ -50,6 +53,30 @@ class RunResult:
     clicks: int
     metrics: Metrics | None
     error: str | None = None
+
+
+def confirm_lit(
+    grab: Callable[[], np.ndarray],
+    detect: Callable[[np.ndarray], tuple[bool, Metrics]],
+    confirm_s: float,
+    poll_s: float,
+    stop_event: threading.Event,
+    clock: Callable[[], float] = time.perf_counter,
+) -> tuple[bool, Metrics | None]:
+    """점등이 confirm_s 동안 계속 유지되는지 확인 (클릭하지 않고 지켜보기만 함).
+
+    테두리 깜빡임(약 1.4초 주기, 밝은 구간 0.3~0.5초)은 중간에 어두워지므로 False.
+    실제 옵션 일치 발광은 계속 밝으므로 True. 정지 요청이 오면 그 시점까지의 결과로 True.
+    """
+    metrics: Metrics | None = None
+    t0 = clock()
+    while clock() - t0 < confirm_s:
+        if stop_event.wait(poll_s):
+            return True, metrics
+        lit, metrics = detect(grab())
+        if not lit:
+            return False, metrics
+    return True, metrics
 
 
 class MacroEngine:
@@ -90,9 +117,19 @@ class MacroEngine:
                 if on_progress:
                     on_progress(clicks, metrics)
 
-                # 2) 감지 → 클릭하지 않고 종료
+                # 2) 감지 → 점등 유지 확인 후 클릭하지 않고 종료 (확인 중에도 클릭하지 않음)
                 if lit:
-                    return RunResult(StopReason.DETECTED, clicks, metrics)
+                    held, m2 = confirm_lit(self._grab, self._detect, params.confirm_s, params.confirm_poll_s,
+                                           stop_event, self._clock)
+                    metrics = m2 or metrics
+                    if held:
+                        if stop_event.is_set():
+                            return RunResult(StopReason.USER, clicks, metrics)
+                        reason = StopReason.DETECTED if clicks else StopReason.ALREADY_LIT
+                        return RunResult(reason, clicks, metrics)
+                    if on_progress:
+                        on_progress(clicks, metrics)
+                    continue  # 깜빡임이었음 → 다시 인식부터
 
                 # 3) 정지 조건 확인
                 if stop_event.is_set():

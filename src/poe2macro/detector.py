@@ -1,5 +1,13 @@
 """아이템 점등(옵션 일치) 감지 — 테두리 발광 방식.
 
+감지 영역 두 가지 (config.detect_mode):
+  - line: 아이템 칸 아래 테두리 선에 걸친 얇은 박스 하나. 박스 전체를 측정한다 (기본).
+  - ring: 바깥/안쪽 사각형 사이의 액자 띠만 측정한다 (이전 방식).
+
+2026-12 게임 업데이트: 제작대에 화폐를 올려두면 테두리 선이 약 1.4초 주기로 어두워졌다 밝아진다.
+이 깜빡임의 가장 밝은 순간도 미점등으로 학습해야 하므로, 기준값은 여러 프레임에서 측정하고
+(미점등 = 최댓값, 점등 = 최솟값) 엔진은 점등이 일정 시간 유지되는지 확인한 뒤 멈춘다.
+
 옵션이 일치하면 아이템 칸 테두리 안쪽에 주황·금색 발광 띠가 생긴다.
 사용자가 지정한 바깥/안쪽 사각형 사이의 '액자' 띠만 측정하므로
 아이템 그림, 클릭 이펙트(아이템 중앙), 마우스 커서는 판정에 영향을 주지 않는다.
@@ -21,6 +29,12 @@ from poe2macro.config import Calibration, Region
 GLOW_HUE_MAX = 30  # 빨강~주황~금색
 GLOW_SAT_MIN = 80
 GLOW_VAL_MIN = 100
+
+# 밝은 테두리 픽셀 조건: 실제 발광은 깜빡임보다 훨씬 밝다 (녹화 측정: 발광 V≈144, 깜빡임 최고 V≈96).
+# 채도가 낮은 베이지·흰빛 발광도 잡도록 채도 상한/색상 조건을 넓게 둔다.
+BRIGHT_VAL_MIN = 120
+BRIGHT_HUE_MAX = 35
+BRIGHT_SAT_MAX = 60  # 이보다 채도가 낮으면 색상과 관계없이 (흰빛) 인정
 
 AUTO_RING_RATIO = 0.08  # 안쪽 사각형이 없을 때 자동 띠 두께 (짧은 변 대비)
 AUTO_RING_MIN = 6
@@ -76,6 +90,13 @@ def ring_mask(outer: Region, inner: Region | None) -> np.ndarray:
     return mask
 
 
+def detect_mask(outer: Region, inner: Region | None, mode: str = "ring") -> np.ndarray:
+    """감지 모드에 맞는 측정 마스크. line = 박스 전체, ring = 액자 띠."""
+    if mode == "line":
+        return np.ones((outer.h, outer.w), dtype=bool)
+    return ring_mask(outer, inner)
+
+
 def auto_mask(shape: tuple[int, ...]) -> np.ndarray:
     h, w = shape[:2]
     return ring_mask(Region(0, 0, w, h), None)
@@ -86,7 +107,9 @@ def analyze(frame_bgr: np.ndarray, mask: np.ndarray | None = None) -> Metrics:
     if mask is None or mask.shape != frame_bgr.shape[:2]:
         mask = auto_mask(frame_bgr.shape)
     hue, sat, val = bgr_to_hsv(frame_bgr)
-    glow = (hue <= GLOW_HUE_MAX) & (sat >= GLOW_SAT_MIN) & (val >= GLOW_VAL_MIN)
+    gold = (hue <= GLOW_HUE_MAX) & (sat >= GLOW_SAT_MIN) & (val >= GLOW_VAL_MIN)
+    bright = (val >= BRIGHT_VAL_MIN) & ((hue <= BRIGHT_HUE_MAX) | (sat <= BRIGHT_SAT_MAX))
+    glow = gold | bright
     n = int(mask.sum())
     if n == 0:
         return Metrics(0.0, 0.0)

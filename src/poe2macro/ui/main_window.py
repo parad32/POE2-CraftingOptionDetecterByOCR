@@ -20,7 +20,7 @@ from poe2macro.capture import ScreenGrabber
 from poe2macro.config import Config, Region, app_dir
 from poe2macro.batch_engine import POINT_LABELS, BatchProgress, BatchResult, BatchStop
 from poe2macro.controller import BatchController, MacroController
-from poe2macro.detector import Metrics, analyze, is_lit, ring_mask
+from poe2macro.detector import Metrics, analyze, detect_mask, is_lit
 from poe2macro.hotkeys import AVAILABLE_KEYS, HotkeyListener, key_label
 from poe2macro.input_sim import paste_at
 from poe2macro.macro_engine import RunResult, StopReason
@@ -39,7 +39,9 @@ from poe2macro.ui.update_ui import UpdateController
 log = logging.getLogger(__name__)
 
 CALIB_COUNTDOWN_S = 3
-MIN_RING_PIXELS = 50  # 액자 띠가 이보다 작으면 측정 불가
+CALIB_SAMPLE_S = 3.0  # 기준 측정 시간 — 테두리 깜빡임(약 1.4초 주기)을 2번 이상 포함하도록
+CALIB_SAMPLE_MS = 40  # 기준 측정 중 캡처 간격
+MIN_LINE_PIXELS = 40  # 테두리 선 박스가 이보다 작으면 측정 불가
 DB_DEFAULT_SIZE = QSize(980, 880)  # 옵션 DB 탭 첫 진입 시 창 크기
 NUDGE_RIGHT = 66  # 감지 영역 방향키와 박스 오른쪽 끝 사이 간격
 UPDATE_CHECK_DELAY_MS = 3000  # 시작 후 업데이트 확인까지 대기 (첫 화면 표시를 방해하지 않도록)
@@ -58,7 +60,6 @@ class MainWindow(QMainWindow):
         self._selector: RegionSelector | None = None
         self._preview_grabber: ScreenGrabber | None = None
         self._preview_mask = None
-        self._pending_inner: Region | None = None
         self._last_tab: int | None = None
         self._compact_size: QSize | None = None  # 옵션 DB 탭에 들어가기 전 창 크기
         self._calib_target: str | None = None
@@ -70,6 +71,10 @@ class MainWindow(QMainWindow):
         self._preview_timer.timeout.connect(self._preview_tick)
         self._calib_timer = QTimer(self, interval=1000)
         self._calib_timer.timeout.connect(self._calib_tick)
+        self._sample_timer = QTimer(self, interval=CALIB_SAMPLE_MS)
+        self._sample_timer.timeout.connect(self._sample_tick)
+        self._samples: list[float] = []
+        self._sample_left = 0
 
         self.setWindowTitle(f"{APP_NAME} v{__version__}")
         self.setMinimumWidth(460)
@@ -235,6 +240,10 @@ class MainWindow(QMainWindow):
         self.calib_lit_btn.clicked.connect(lambda: self._start_calibration("lit"))
         calib_reset = QPushButton("초기화")
         calib_reset.clicked.connect(self._reset_calibration)
+        self.diag_btn = QPushButton("감지 진단 (3초)")
+        self.diag_btn.setToolTip("3초 동안 매 프레임 발광 값을 재서 최소·평균·최대를 보여주고 app.log에 기록합니다.\n"
+                                 "테두리 깜빡임이 얼마나 밝게 잡히는지 확인할 때 쓰세요.")
+        self.diag_btn.clicked.connect(lambda: self._start_calibration("diag"))
         self.detect_box = Section("감지 상태", collapsible=True, expanded=cfg.detect_section_expanded)
         self.detect_box.toggled.connect(lambda v: self._on_section_toggled("detect_section_expanded", v))
         dg = QGridLayout(self.detect_box.body)
@@ -244,6 +253,7 @@ class MainWindow(QMainWindow):
         dg.addWidget(self.calib_unlit_btn, 2, 0)
         dg.addWidget(self.calib_lit_btn, 2, 1)
         dg.addWidget(calib_reset, 2, 2)
+        dg.addWidget(self.diag_btn, 3, 0, 1, 3)
 
         # 게임 검색창 위치 (복사 → 클릭 후 붙여넣기)
         self.search_label = QLabel()
@@ -337,6 +347,16 @@ class MainWindow(QMainWindow):
         ef.setContentsMargins(0, 0, 0, 0)
         ef.addRow("화면 갱신 최대 대기", wait)
         ef.addRow("감지 여유분(민감도)", margin)
+        confirm = QSpinBox()
+        confirm.setRange(0, 2000)
+        confirm.setSingleStep(100)
+        confirm.setSuffix(" ms")
+        confirm.setValue(cfg.confirm_ms)
+        confirm.setToolTip("테두리가 빛나도 이 시간 동안 계속 빛나야 '옵션 감지'로 멈춥니다.\n"
+                           "화폐를 올려두면 생기는 테두리 깜빡임(밝은 구간 약 0.3~0.5초)을 무시하기 위한 값입니다.\n"
+                           "확인하는 동안에는 클릭하지 않습니다. 0 = 바로 멈춤.")
+        confirm.valueChanged.connect(lambda v: self._set_cfg("confirm_ms", v))
+        ef.addRow("점등 유지 확인", confirm)
 
         mouse_stop = QCheckBox("마우스가 움직이면 정지")
         mouse_stop.setChecked(cfg.stop_on_mouse_move)
@@ -666,13 +686,15 @@ class MainWindow(QMainWindow):
 
     # ================================================================ 영역
     def open_region_selector(self) -> None:
-        """1단계: 안쪽 사각형(아이템 그림) 선택 → 2단계: 바깥 사각형(테두리 바깥쪽) 선택."""
+        """아이템 칸 아래 테두리 선에 걸치는 얇은 박스 하나를 선택 (line 모드)."""
         if self._selector is not None or self._any_running():
             return
         self.overlay.hide()
+        previous = self.config.region if self.config.detect_mode == "line" else None
         self._open_selector(
-            "1/2  아이템 그림 부분(테두리 안쪽)을 드래그하세요\n이 부분은 측정에서 제외됩니다  (Esc: 취소)",
-            None, self.config.inner, self._on_inner_selected,
+            "제작대 아이템 칸의 아래쪽 테두리 선에 걸치도록 얇게 드래그하세요\n"
+            "선 위·아래로 조금씩만 걸치면 됩니다. 아이템 그림은 넣지 마세요  (Esc: 취소)",
+            None, previous, self._on_line_selected,
         )
 
     def _open_selector(self, hint: str, must_contain: Region | None, previous: Region | None, on_selected) -> None:
@@ -681,24 +703,14 @@ class MainWindow(QMainWindow):
         self._selector.cancelled.connect(self._on_region_cancelled)
         self._selector.show_selector()
 
-    def _on_inner_selected(self, inner: Region) -> None:
-        self._pending_inner = inner
-        self._open_selector(
-            "2/2  테두리의 바깥쪽을 드래그하세요 (노란 점선을 감싸도록)\n"
-            "두 사각형 사이의 테두리 띠만 측정합니다  (Esc: 취소)",
-            inner, self.config.region, self._on_outer_selected,
-        )
-
-    def _on_outer_selected(self, outer: Region) -> None:
-        inner = self._pending_inner
+    def _on_line_selected(self, box: Region) -> None:
         self._selector = None
-        if int(ring_mask(outer, inner).sum()) < MIN_RING_PIXELS:
+        if box.w * box.h < MIN_LINE_PIXELS:
             self._apply_region(self.config.region, self.config.inner, save=False)
-            QMessageBox.warning(self, "영역 오류",
-                                "바깥 사각형이 안쪽 사각형과 거의 같아 측정할 테두리가 없습니다.\n"
-                                "바깥 사각형을 테두리 바깥쪽까지 더 크게 지정하세요.")
+            QMessageBox.warning(self, "영역 오류", "박스가 너무 작습니다. 테두리 선을 따라 조금 더 길게 드래그하세요.")
             return
-        self._apply_region(outer, inner, save=True)
+        self.config.detect_mode = "line"
+        self._apply_region(box, None, save=True)
         # 영역이 바뀌면 이전 기준값은 의미가 없으므로 초기화
         self._reset_calibration()
 
@@ -731,8 +743,12 @@ class MainWindow(QMainWindow):
         if self._preview_grabber is not None:
             self._preview_grabber.close()
         self._preview_grabber = ScreenGrabber(outer) if outer else None
-        self._preview_mask = ring_mask(outer, self.config.inner) if outer else None
-        if outer:
+        mode = self.config.detect_mode
+        self._preview_mask = detect_mask(outer, self.config.inner, mode) if outer else None
+        if outer and mode == "line":
+            self.region_label.setText(f"테두리 선  X {outer.x}, Y {outer.y}   {outer.w} × {outer.h}")
+            self.region_box.set_summary(f"테두리 선 {outer.w}×{outer.h}")
+        elif outer:
             text = f"바깥  X {outer.x}, Y {outer.y}   {outer.w} × {outer.h}"
             if self.config.inner:
                 i = self.config.inner
@@ -741,7 +757,7 @@ class MainWindow(QMainWindow):
                 text += "\n안쪽  미설정 (가장자리 자동)"
             self.region_label.setText(text)
             inner_text = f"{self.config.inner.w}×{self.config.inner.h}" if self.config.inner else "자동"
-            self.region_box.set_summary(f"바깥 {outer.w}×{outer.h} / 안쪽 {inner_text}")
+            self.region_box.set_summary(f"바깥 {outer.w}×{outer.h} / 안쪽 {inner_text}  (이전 방식 — 영역을 다시 설정하면 테두리 선 방식)")
         else:
             self.region_label.setText("영역이 설정되지 않았습니다")
             self.region_box.set_summary("미설정")
@@ -782,33 +798,68 @@ class MainWindow(QMainWindow):
         self.detect_box.set_summary(f"{m.glow_ratio:.4f} / 임계 {self.config.calibration.threshold():.4f} → {state}")
 
     def _start_calibration(self, target: str) -> None:
+        """target: unlit(미점등 기준) | lit(점등 기준) | diag(진단만)."""
         if self.config.region is None:
             QMessageBox.information(self, "영역 필요", "먼저 감지 영역을 설정하세요.")
             return
+        if self._calib_timer.isActive() or self._sample_timer.isActive():
+            return
         self._calib_target = target
         self._calib_left = CALIB_COUNTDOWN_S
-        self.calib_unlit_btn.setEnabled(False)
-        self.calib_lit_btn.setEnabled(False)
+        self._set_calib_buttons(False)
         self._calib_tick()
         self._calib_timer.start()
 
+    def _set_calib_buttons(self, enabled: bool) -> None:
+        for btn in (self.calib_unlit_btn, self.calib_lit_btn, self.diag_btn):
+            btn.setEnabled(enabled)
+
+    def _calib_name(self) -> str:
+        return {"unlit": "미점등 기준", "lit": "점등 기준", "diag": "감지 진단"}[self._calib_target]
+
     def _calib_tick(self) -> None:
-        name = "미점등" if self._calib_target == "unlit" else "점등"
         if self._calib_left > 0:
-            self.calib_label.setText(f"{self._calib_left}초 후 {name} 상태를 측정합니다.\n게임 화면을 그대로 두세요…")
+            self.calib_label.setText(f"{self._calib_left}초 후 {self._calib_name()} 측정을 시작합니다.\n"
+                                     "화폐를 든 채 아이템 위에 마우스를 올려두세요…")
             self._calib_left -= 1
             return
         self._calib_timer.stop()
-        self.calib_unlit_btn.setEnabled(True)
-        self.calib_lit_btn.setEnabled(True)
+        # 한 프레임이 아니라 CALIB_SAMPLE_S 동안 여러 프레임 측정 (테두리 깜빡임 대응)
+        self._samples = []
+        self._sample_left = int(CALIB_SAMPLE_S * 1000 / CALIB_SAMPLE_MS)
+        self.calib_label.setText(f"{self._calib_name()} 측정 중… ({CALIB_SAMPLE_S:.0f}초)\n게임 화면을 그대로 두세요")
+        self._sample_timer.start()
+
+    def _sample_tick(self) -> None:
         m = self._grab_metrics()
         if m is not None:
-            if self._calib_target == "unlit":
-                self.config.calibration.unlit_ratio = m.glow_ratio
-            else:
-                self.config.calibration.lit_ratio = m.glow_ratio
-            self.schedule_save()
+            self._samples.append(m.glow_ratio)
+        self._sample_left -= 1
+        if self._sample_left > 0:
+            return
+        self._sample_timer.stop()
+        self._set_calib_buttons(True)
+        samples = self._samples
+        if not samples:
+            self._update_calib_label()
+            return
+        lo, hi, avg = min(samples), max(samples), sum(samples) / len(samples)
+        log.info("%s: %d프레임 최소 %.4f 평균 %.4f 최대 %.4f 값=%s", self._calib_name(), len(samples), lo, avg, hi,
+                 " ".join(f"{v:.4f}" for v in samples))
+        stats = f"{len(samples)}프레임  최소 {lo:.4f} / 평균 {avg:.4f} / 최대 {hi:.4f}"
+        if self._calib_target == "diag":
+            c = self.config.calibration
+            over = sum(v > c.threshold() for v in samples)
+            self._update_calib_label()
+            self.calib_label.setText(self.calib_label.text() + f"\n진단  {stats}\n임계값을 넘은 프레임 {over}개")
+            return
+        if self._calib_target == "unlit":
+            self.config.calibration.unlit_ratio = hi  # 깜빡임의 가장 밝은 순간까지 미점등으로
+        else:
+            self.config.calibration.lit_ratio = lo  # 점등 중 가장 어두운 순간도 점등으로
+        self.schedule_save()
         self._update_calib_label()
+        self.calib_label.setText(self.calib_label.text() + f"\n측정  {stats}")
 
     def _reset_calibration(self) -> None:
         self.config.calibration.unlit_ratio = None
@@ -833,7 +884,8 @@ class MainWindow(QMainWindow):
             self.start_macro()
 
     def start_macro(self) -> None:
-        if self._selector is not None or self._calib_timer.isActive() or self._any_running():
+        if (self._selector is not None or self._calib_timer.isActive() or self._sample_timer.isActive()
+                or self._any_running()):
             return
         err = self.controller.start()
         if err:
@@ -866,6 +918,10 @@ class MainWindow(QMainWindow):
             self._set_status("detected", "✔ 옵션 감지! 클릭을 멈췄습니다")
             self.overlay.set_state("detected")
             QApplication.alert(self, 0)
+        elif result.reason is StopReason.ALREADY_LIT:
+            self._set_status("stopped", "⚠ 시작할 때 이미 빛나고 있어 클릭하지 않았습니다 — 이미 원하는 옵션인지, "
+                                        "감지 영역·미점등 기준값이 맞는지 확인하세요")
+            self.overlay.set_state("idle")
         else:
             text = result.reason.value
             if result.error:
@@ -928,7 +984,8 @@ class MainWindow(QMainWindow):
 
     def start_batch(self) -> None:
         """첫 F1/시작: 확인 창 표시 → 한 번 더 누르면 실제 시작."""
-        if self._selector is not None or self._calib_timer.isActive() or self._any_running():
+        if (self._selector is not None or self._calib_timer.isActive() or self._sample_timer.isActive()
+                or self._any_running()):
             return
         if self._batch_confirm is not None:
             self._batch_confirm.accept()

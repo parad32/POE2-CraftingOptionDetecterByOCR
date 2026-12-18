@@ -14,10 +14,10 @@ from PySide6.QtCore import QObject, Signal
 from poe2macro.batch_engine import POINT_LABELS, BatchEngine, BatchParams, BatchStop
 from poe2macro.batch_layout import click_points
 from poe2macro.capture import ScreenGrabber
-from poe2macro.config import Config
-from poe2macro.detector import Metrics, analyze, frame_changed, is_lit, ring_mask
+from poe2macro.config import Config, check_detection_ready
+from poe2macro.detector import Metrics, analyze, detect_mask, frame_changed, is_lit
 from poe2macro.input_sim import Win32Input, cursor_pos
-from poe2macro.macro_engine import EngineParams, MacroEngine, RunResult, StopReason
+from poe2macro.macro_engine import EngineParams, MacroEngine, RunResult, StopReason, confirm_lit
 
 log = logging.getLogger(__name__)
 
@@ -52,7 +52,7 @@ def make_detector(cfg: Config) -> tuple[ScreenGrabber, Callable[[np.ndarray], tu
     """감지 영역 캡처기 + 프레임 판정 함수 (매크로·연속 제작 공용)."""
     calibration = cfg.calibration
     grabber = ScreenGrabber(cfg.region)
-    mask = ring_mask(cfg.region, cfg.inner)
+    mask = detect_mask(cfg.region, cfg.inner, cfg.detect_mode)
 
     def detect(frame) -> tuple[bool, Metrics]:
         m = analyze(frame, mask)
@@ -68,6 +68,7 @@ def engine_params(cfg: Config, max_clicks: int | None) -> EngineParams:
         max_clicks=max_clicks,
         stop_on_mouse_move=cfg.stop_on_mouse_move,
         mouse_tolerance_px=cfg.mouse_tolerance_px,
+        confirm_s=max(0, cfg.confirm_ms) / 1000,
     )
 
 
@@ -91,8 +92,9 @@ class MacroController(QObject):
         if self.running:
             return None
         cfg = self.config
-        if cfg.region is None or not cfg.region.is_valid():
-            return "감지 영역이 설정되지 않았습니다. 먼저 영역을 설정하세요."
+        err = check_detection_ready(cfg)
+        if err:
+            return err
 
         grabber, detect = make_detector(cfg)
         engine = MacroEngine(grabber.grab, detect, frame_changed, Win32Input(), cursor_pos)
@@ -144,8 +146,9 @@ class BatchController(QObject):
 
     def validate(self) -> str | None:
         cfg = self.config
-        if cfg.region is None or not cfg.region.is_valid():
-            return "감지 영역이 없습니다. 매크로 탭에서 제작대 아이템의 감지 영역을 먼저 설정하세요."
+        err = check_detection_ready(cfg)
+        if err:
+            return "매크로 탭에서 먼저 준비하세요 — " + err
         if cfg.batch_grid is None:
             return "보관함 격자 영역을 지정하세요."
         missing = [label for key, label in POINT_LABELS.items() if key not in cfg.batch_points]
@@ -168,8 +171,13 @@ class BatchController(QObject):
         def craft(max_clicks: int, stop: threading.Event, on_clicks) -> RunResult:
             return macro.run(engine_params(cfg, max_clicks), stop, lambda c, _m: on_clicks(c))
 
+        confirm_s = max(0, cfg.confirm_ms) / 1000
+
         def lit_now() -> bool:
-            return detect(grabber.grab())[0]
+            # 테두리 깜빡임을 '이미 옵션 있음'으로 착각해 건너뛰지 않도록 점등 유지까지 확인
+            if not detect(grabber.grab())[0]:
+                return False
+            return confirm_lit(grabber.grab, detect, confirm_s, 0.03, self._stop)[0]
 
         engine = BatchEngine(inputs, cursor_pos, lit_now, craft)
         params = BatchParams(
@@ -213,4 +221,4 @@ class BatchController(QObject):
             self._thread.join(timeout=3)
 
 
-__all__ = ["BatchController", "MacroController", "RunResult", "StopReason", "play_detect_sound"]
+__all__ = ["BatchController", "MacroController", "RunResult", "StopReason", "check_detection_ready", "play_detect_sound"]

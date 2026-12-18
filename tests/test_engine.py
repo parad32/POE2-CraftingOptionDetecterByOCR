@@ -99,7 +99,7 @@ def test_lag_does_not_cause_extra_click(lag):
 def test_already_lit_never_clicks():
     game = FakeGame([LIT])
     result = run(game)
-    assert result.reason is StopReason.DETECTED
+    assert result.reason is StopReason.ALREADY_LIT  # 클릭 0회 점등 = 성공이 아니라 확인 필요
     assert result.clicks == 0
     assert game.events == ["shift_down", f"grab:{LIT}", "shift_up"]
 
@@ -179,3 +179,65 @@ def test_error_releases_shift():
     result = run(game)
     assert result.reason is StopReason.ERROR
     assert game.events[-1] == "shift_up"
+
+
+# ---- 2026-12 테두리 깜빡임 대응: 점등 유지 확인 ----
+class ScriptedScreen:
+    """캡처할 때마다 정해진 순서로 화면을 돌려주는 가짜 화면 (클릭과 무관하게 깜빡임을 흉내)."""
+
+    def __init__(self, values: list[int]):
+        self.values = list(values)
+        self.events: list[str] = []
+        self.cursor = (100, 100)
+
+    def grab(self) -> np.ndarray:
+        v = self.values.pop(0) if len(self.values) > 1 else self.values[0]
+        self.events.append(f"grab:{v}")
+        return frame(v)
+
+    def shift_down(self):
+        pass
+
+    def shift_up(self):
+        pass
+
+    def left_click(self):
+        self.events.append("click")
+
+
+CONFIRM = EngineParams(click_interval_s=0.001, max_wait_s=0.002, poll_s=0.001,
+                       confirm_s=0.05, confirm_poll_s=0.001, max_clicks=20)
+
+
+def run_scripted(values: list[int], params: EngineParams = CONFIRM):
+    screen = ScriptedScreen(values)
+    engine = MacroEngine(screen.grab, detect, lambda a, b: True, screen, lambda: screen.cursor)
+    return engine.run(params, threading.Event()), screen
+
+
+def test_pulse_is_ignored_and_clicking_continues():
+    """잠깐 밝아졌다가 어두워지는 깜빡임은 감지로 보지 않고 계속 클릭한다."""
+    result, screen = run_scripted([10, LIT, LIT, 10, 10, 10])
+    assert result.reason is StopReason.MAX_CLICKS
+    assert screen.events.count("click") == 20
+
+
+def test_steady_glow_is_detected_without_clicking_during_confirm():
+    result, screen = run_scripted([10, LIT])  # 클릭 1회 뒤 계속 빛남
+    assert result.reason is StopReason.DETECTED
+    assert result.clicks == 1
+    first_lit = screen.events.index(f"grab:{LIT}")
+    assert "click" not in screen.events[first_lit:]  # 확인하는 동안 클릭 없음
+
+
+def test_already_lit_with_confirm():
+    result, screen = run_scripted([LIT])
+    assert result.reason is StopReason.ALREADY_LIT
+    assert "click" not in screen.events
+
+
+def test_confirm_lit_stops_on_dark_frame():
+    from poe2macro.macro_engine import confirm_lit
+    values = iter([LIT, LIT, 10])
+    held, _ = confirm_lit(lambda: frame(next(values)), detect, 1.0, 0.0, threading.Event())
+    assert held is False

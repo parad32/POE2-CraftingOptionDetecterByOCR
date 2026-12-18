@@ -61,13 +61,16 @@ class Calibration:
         return base + self.margin
 
 
-DETECT_VERSION = 2  # 감지 방식이 바뀌면 증가 → 이전 기준값(캘리브레이션) 초기화
+DETECT_VERSION = 3  # 감지 방식이 바뀌면 증가 → 이전 기준값(캘리브레이션) 초기화
+# 3: 밝은 테두리 픽셀 조건 추가, 여러 프레임 기준 측정, 테두리 선(line) 감지 모드 (2026-12 테두리 깜빡임 대응)
 
 
 @dataclass
 class Config:
     region: Region | None = None  # 바깥 사각형 (캡처 영역)
-    inner: Region | None = None  # 안쪽 사각형 (측정 제외). 바깥과 안쪽 사이 '액자' 띠만 측정
+    inner: Region | None = None  # 안쪽 사각형 (측정 제외). 바깥과 안쪽 사이 '액자' 띠만 측정 (ring 모드)
+    detect_mode: str = "line"  # line: 테두리 선에 걸친 박스 하나 전체 측정 / ring: 바깥·안쪽 사이 액자 띠
+    confirm_ms: int = 600  # 점등이 이 시간 동안 유지돼야 감지로 인정 (테두리 깜빡임 무시). 0 = 바로 인정
     detect_version: int = DETECT_VERSION
     click_interval_ms: int = 150
     max_wait_ms: int = 1000
@@ -134,10 +137,15 @@ class Config:
                 cfg.favorites = [RegexFavorite(**f) for f in value or []]
             else:
                 setattr(cfg, key, value)
-        if data.get("detect_version", 1) < DETECT_VERSION:
-            # 이전 감지 방식의 기준값/영역은 의미가 다르므로 초기화
+        version = data.get("detect_version", 1)
+        if version < DETECT_VERSION:
+            # 이전 감지 방식의 기준값은 의미가 다르므로 초기화
             cfg.calibration = Calibration()
-            cfg.inner = None
+            if version < 2:
+                cfg.inner = None
+            if "detect_mode" not in data:
+                # 이전 버전에서 설정한 영역은 액자(ring) 방식으로 그린 것 → 그대로 액자 방식으로 측정
+                cfg.detect_mode = "ring"
             cfg.detect_version = DETECT_VERSION
         return cfg
 
@@ -158,3 +166,13 @@ class Config:
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(self.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
         tmp.replace(path)
+
+
+def check_detection_ready(cfg: Config) -> str | None:
+    """감지 영역·기준값이 준비됐는지. 문제가 있으면 안내 문구."""
+    if cfg.region is None or not cfg.region.is_valid():
+        return "감지 영역이 설정되지 않았습니다. 먼저 영역을 설정하세요."
+    if cfg.calibration.unlit_ratio is None:
+        # 기준값 없이 시작하면 테두리 깜빡임만으로도 바로 '감지'로 멈춘다
+        return "미점등 기준값이 없습니다. 화폐를 든 채 아이템 위에 마우스를 올리고 '미점등 기준 측정'을 먼저 하세요."
+    return None

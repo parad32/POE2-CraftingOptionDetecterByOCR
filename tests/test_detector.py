@@ -101,3 +101,50 @@ def test_frame_changed(lit_frame, unlit_frame):
     assert frame_changed(lit_frame, unlit_frame)
     assert not frame_changed(lit_frame, lit_frame.copy())
     assert frame_changed(lit_frame, lit_frame[:-1])  # 크기가 다르면 변화로 봄
+
+
+# ---- 2026-12: 테두리 선 방식 / 밝은 테두리 픽셀 ----
+def test_line_mode_measures_whole_box():
+    from poe2macro.detector import detect_mask
+    m = detect_mask(Region(0, 0, 40, 10), None, "line")
+    assert m.shape == (10, 40) and m.all()
+    assert detect_mask(Region(0, 0, 40, 40), None, "ring").sum() < 40 * 40
+
+
+def test_bright_beige_line_counts_as_glow():
+    """채도가 낮은 밝은 베이지 발광 선(녹화 측정 V≈144)도 발광 픽셀로 센다."""
+    img = np.full((10, 40, 3), (20, 22, 24), np.uint8)  # 어두운 배경
+    img[4:6] = (150, 170, 190)  # BGR 밝은 베이지 선
+    m = analyze(img, np.ones((10, 40), bool))
+    assert m.glow_ratio == pytest.approx(0.2)
+
+
+def test_dim_pulse_line_is_not_glow():
+    """깜빡임의 밝은 순간(녹화 측정 V≈96)은 밝은 픽셀 조건에 걸리지 않는다."""
+    img = np.full((10, 40, 3), (20, 22, 24), np.uint8)
+    img[4:6] = (70, 85, 96)
+    assert analyze(img, np.ones((10, 40), bool)).glow_ratio == 0.0
+
+
+def test_v2_config_keeps_ring_mode_and_resets_calibration():
+    old = {"detect_version": 2, "region": {"x": 1, "y": 2, "w": 30, "h": 40},
+           "inner": {"x": 5, "y": 6, "w": 20, "h": 30},
+           "calibration": {"unlit_ratio": 0.0, "lit_ratio": 0.1, "margin": 0.01}}
+    cfg = Config.from_dict(old)
+    assert cfg.detect_mode == "ring"
+    assert cfg.inner == Region(5, 6, 20, 30)
+    assert cfg.calibration == Calibration()
+
+
+def test_new_config_defaults_to_line_mode():
+    cfg = Config.from_dict(Config().to_dict())
+    assert cfg.detect_mode == "line"
+    assert cfg.confirm_ms == 600
+
+
+def test_start_requires_unlit_calibration():
+    from poe2macro.config import check_detection_ready
+    cfg = Config(region=Region(0, 0, 40, 10))
+    assert "미점등 기준" in check_detection_ready(cfg)
+    cfg.calibration.unlit_ratio = 0.01
+    assert check_detection_ready(cfg) is None
