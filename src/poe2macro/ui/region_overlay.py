@@ -4,6 +4,7 @@
 - 바깥 선은 바깥 사각형 '바깥'에, 안쪽 선은 안쪽 사각형 '안'(측정 제외 부분)에 그려
   측정하는 액자 띠 위에는 아무것도 그리지 않음
 - 추가로 화면 캡처에서 제외(WDA_EXCLUDEFROMCAPTURE)하여 이중으로 보호
+  (설정 '녹화에도 표시'를 켜면 제외를 풀어 OBS·Game Bar 녹화에도 보이게 함 — 선은 측정 영역 밖이라 감지에는 영향 없음)
 """
 from __future__ import annotations
 
@@ -22,6 +23,30 @@ BORDER = 3
 GAP = 1  # 영역과 테두리 사이 간격
 INNER_LINE = 1
 WDA_EXCLUDEFROMCAPTURE = 0x11
+WDA_NONE = 0x0
+
+
+class CaptureAffinityMixin:
+    """오버레이 창을 화면 캡처(녹화)에 보일지 정한다. 기본은 캡처에서 제외."""
+
+    _capture_visible = False
+    _affinity_applied: bool | None = None
+
+    def set_capture_visible(self, on: bool) -> None:
+        self._capture_visible = on
+        if self.isVisible():
+            self._apply_affinity()
+
+    def _apply_affinity(self) -> None:
+        want = self._capture_visible
+        if self._affinity_applied is want:
+            return
+        try:
+            mode = WDA_NONE if want else WDA_EXCLUDEFROMCAPTURE
+            if ctypes.windll.user32.SetWindowDisplayAffinity(int(self.winId()), mode):
+                self._affinity_applied = want
+        except Exception:
+            log.warning("캡처 표시 설정 실패 (선은 측정 영역 밖에 그려지므로 감지에는 영향 없음)")
 
 COLORS = {
     "idle": QColor(230, 40, 40),
@@ -30,7 +55,7 @@ COLORS = {
 }
 
 
-class RegionOverlay(QWidget):
+class RegionOverlay(CaptureAffinityMixin, QWidget):
     def __init__(self):
         super().__init__(None)
         self.setWindowFlags(
@@ -40,7 +65,6 @@ class RegionOverlay(QWidget):
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setAttribute(Qt.WA_ShowWithoutActivating)
         self._color = COLORS["idle"]
-        self._affinity_set = False
         self._outer: Region | None = None
         self._inner: Region | None = None
 
@@ -59,12 +83,7 @@ class RegionOverlay(QWidget):
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
-        if not self._affinity_set:
-            try:
-                ok = ctypes.windll.user32.SetWindowDisplayAffinity(int(self.winId()), WDA_EXCLUDEFROMCAPTURE)
-                self._affinity_set = bool(ok)
-            except Exception:
-                log.warning("캡처 제외 설정 실패 (선은 측정 영역 밖에 그려지므로 감지에는 영향 없음)")
+        self._apply_affinity()
 
     def paintEvent(self, _event) -> None:
         if self._outer is None:
@@ -85,7 +104,7 @@ class RegionOverlay(QWidget):
             p.drawRect(QRect(ix, iy, self._inner.w - INNER_LINE, self._inner.h - INNER_LINE))
 
 
-class BatchOverlay(QWidget):
+class BatchOverlay(CaptureAffinityMixin, QWidget):
     """연속 제작: 보관함 12x12 격자와 좌표 마커를 표시 (입력 투과·캡처 제외)."""
 
     def __init__(self):
@@ -96,7 +115,6 @@ class BatchOverlay(QWidget):
         )
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setAttribute(Qt.WA_ShowWithoutActivating)
-        self._affinity_set = False
         self._grid: Region | None = None
         self._boxes: list[tuple[int, int, int, int]] = []  # (col, row, w, h)
         self._points: list[tuple[str, int, int]] = []  # (이름, x, y)
@@ -117,12 +135,7 @@ class BatchOverlay(QWidget):
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
-        if not self._affinity_set:
-            try:
-                ok = ctypes.windll.user32.SetWindowDisplayAffinity(int(self.winId()), WDA_EXCLUDEFROMCAPTURE)
-                self._affinity_set = bool(ok)
-            except Exception:
-                log.warning("캡처 제외 설정 실패")
+        self._apply_affinity()
 
     def paintEvent(self, _event) -> None:
         p = QPainter(self)

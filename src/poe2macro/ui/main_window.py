@@ -55,6 +55,8 @@ class MainWindow(QMainWindow):
         self.overlay = RegionOverlay()
         self.batch = BatchController(config, self)
         self.batch_overlay = BatchOverlay()
+        self.overlay.set_capture_visible(config.overlay_in_capture)
+        self.batch_overlay.set_capture_visible(config.overlay_in_capture)
         self._batch_confirm: BatchConfirm | None = None
         self.hotkeys = HotkeyListener(self)
         self._selector: RegionSelector | None = None
@@ -210,6 +212,11 @@ class MainWindow(QMainWindow):
         self.show_overlay = QCheckBox("빨간 테두리 표시")
         self.show_overlay.setChecked(cfg.show_overlay)
         self.show_overlay.toggled.connect(self._on_overlay_toggled)
+        self.overlay_capture = QCheckBox("녹화에도 표시")
+        self.overlay_capture.setToolTip("감지 영역 테두리와 연속 제작 격자를 OBS·Game Bar 등 녹화·캡처에도 보이게 합니다.\n"
+                                        "선은 측정 영역 바깥에 그려져 감지에는 영향이 없습니다. 녹화가 끝나면 꺼두세요.")
+        self.overlay_capture.setChecked(cfg.overlay_in_capture)
+        self.overlay_capture.toggled.connect(self._on_overlay_capture_toggled)
         self.region_box = Section("감지 영역", collapsible=True, expanded=cfg.region_section_expanded)
         self.region_box.toggled.connect(lambda v: self._on_section_toggled("region_section_expanded", v))
         rg = QGridLayout(self.region_box.body)
@@ -223,7 +230,12 @@ class MainWindow(QMainWindow):
         self.region_box.toggled.connect(lambda _v: self._place_region_nudge())
         rg.addWidget(self.region_label, 0, 0, 1, 2)
         rg.addWidget(self.region_btn, 1, 0)
-        rg.addWidget(self.show_overlay, 1, 1)
+        overlay_row = QHBoxLayout()
+        overlay_row.setContentsMargins(0, 0, 0, 0)
+        overlay_row.addWidget(self.show_overlay)
+        overlay_row.addWidget(self.overlay_capture)
+        overlay_row.addStretch(1)
+        rg.addLayout(overlay_row, 1, 1)
         rg.setColumnStretch(1, 1)
         rg.setColumnMinimumWidth(2, self.region_nudge.width() + NUDGE_RIGHT)  # 방향키 자리
 
@@ -766,6 +778,13 @@ class MainWindow(QMainWindow):
         self._on_overlay_toggled(self.show_overlay.isChecked())
         if save:
             self.schedule_save()
+
+    def _on_overlay_capture_toggled(self, on: bool) -> None:
+        self.overlay.set_capture_visible(on)
+        self.batch_overlay.set_capture_visible(on)
+        if self.config.overlay_in_capture != on:
+            self._set_cfg("overlay_in_capture", on)
+        log.info("감지 영역 표시 녹화 %s", "포함" if on else "제외")
 
     def _on_overlay_toggled(self, on: bool) -> None:
         if self.config.show_overlay != on:
