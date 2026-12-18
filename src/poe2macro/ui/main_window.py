@@ -20,7 +20,7 @@ from poe2macro.capture import ScreenGrabber
 from poe2macro.config import Config, Region, app_dir
 from poe2macro.batch_engine import POINT_LABELS, BatchProgress, BatchResult, BatchStop
 from poe2macro.controller import BatchController, MacroController
-from poe2macro.detector import Metrics, analyze, detect_mask, is_lit
+from poe2macro.detector import Metrics, analyze, detect_mask, frame_stats, is_lit
 from poe2macro.hotkeys import AVAILABLE_KEYS, HotkeyListener, key_label
 from poe2macro.input_sim import paste_at
 from poe2macro.macro_engine import RunResult, StopReason
@@ -74,6 +74,7 @@ class MainWindow(QMainWindow):
         self._sample_timer = QTimer(self, interval=CALIB_SAMPLE_MS)
         self._sample_timer.timeout.connect(self._sample_tick)
         self._samples: list[float] = []
+        self._sample_frames: list = []
         self._sample_left = 0
 
         self.setWindowTitle(f"{APP_NAME} v{__version__}")
@@ -776,10 +777,15 @@ class MainWindow(QMainWindow):
 
     # ================================================================ 감지 미리보기 / 캘리브레이션
     def _grab_metrics(self) -> Metrics | None:
+        got = self._grab_frame_metrics()
+        return got[1] if got else None
+
+    def _grab_frame_metrics(self):
         if self._preview_grabber is None:
             return None
         try:
-            return analyze(self._preview_grabber.grab(), self._preview_mask)
+            frame = self._preview_grabber.grab()
+            return frame, analyze(frame, self._preview_mask, self.config.detect_mode)
         except Exception:
             log.exception("미리보기 캡처 실패")
             return None
@@ -826,14 +832,17 @@ class MainWindow(QMainWindow):
         self._calib_timer.stop()
         # 한 프레임이 아니라 CALIB_SAMPLE_S 동안 여러 프레임 측정 (테두리 깜빡임 대응)
         self._samples = []
+        self._sample_frames = []
         self._sample_left = int(CALIB_SAMPLE_S * 1000 / CALIB_SAMPLE_MS)
         self.calib_label.setText(f"{self._calib_name()} 측정 중… ({CALIB_SAMPLE_S:.0f}초)\n게임 화면을 그대로 두세요")
         self._sample_timer.start()
 
     def _sample_tick(self) -> None:
-        m = self._grab_metrics()
-        if m is not None:
+        got = self._grab_frame_metrics()
+        if got is not None:
+            frame, m = got
             self._samples.append(m.glow_ratio)
+            self._sample_frames.append(frame[..., :3].copy())
         self._sample_left -= 1
         if self._sample_left > 0:
             return
@@ -847,6 +856,7 @@ class MainWindow(QMainWindow):
         log.info("%s: %d프레임 최소 %.4f 평균 %.4f 최대 %.4f 값=%s", self._calib_name(), len(samples), lo, avg, hi,
                  " ".join(f"{v:.4f}" for v in samples))
         stats = f"{len(samples)}프레임  최소 {lo:.4f} / 평균 {avg:.4f} / 최대 {hi:.4f}"
+        self._save_diag(self._calib_target, self._sample_frames)
         if self._calib_target == "diag":
             c = self.config.calibration
             over = sum(v > c.threshold() for v in samples)
@@ -860,6 +870,31 @@ class MainWindow(QMainWindow):
         self.schedule_save()
         self._update_calib_label()
         self.calib_label.setText(self.calib_label.text() + f"\n측정  {stats}")
+
+    def _save_diag(self, target: str, frames: list) -> None:
+        """측정한 프레임을 diag 폴더에 저장 (원본 이미지 띠 + 프레임별 상세 수치 CSV) — 기준 튜닝용."""
+        if not frames or self._preview_mask is None:
+            return
+        try:
+            import numpy as np
+            from datetime import datetime
+            from PySide6.QtGui import QImage
+
+            folder = app_dir() / "diag"
+            folder.mkdir(exist_ok=True)
+            stamp = f"{datetime.now():%Y%m%d-%H%M%S}-{target}"
+            strip = np.ascontiguousarray(np.concatenate(frames, axis=0))
+            h, w = strip.shape[:2]
+            QImage(strip.data, w, h, w * 3, QImage.Format_BGR888).save(str(folder / f"{stamp}.png"))
+            rows = [frame_stats(f, self._preview_mask) for f in frames]
+            keys = list(rows[0].keys()) if rows and rows[0] else []
+            lines = ["frame," + ",".join(keys)]
+            lines += [f"{i}," + ",".join(f"{r.get(k, 0):.3f}" for k in keys) for i, r in enumerate(rows)]
+            (folder / f"{stamp}.csv").write_text("\n".join(lines), encoding="utf-8")
+            log.info("진단 저장: %s (.png/.csv, 모드 %s, 박스 %s)", folder / stamp, self.config.detect_mode,
+                     self.config.region)
+        except Exception:
+            log.exception("진단 저장 실패")
 
     def _reset_calibration(self) -> None:
         self.config.calibration.unlit_ratio = None

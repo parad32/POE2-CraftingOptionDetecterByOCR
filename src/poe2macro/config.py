@@ -61,8 +61,9 @@ class Calibration:
         return base + self.margin
 
 
-DETECT_VERSION = 3  # 감지 방식이 바뀌면 증가 → 이전 기준값(캘리브레이션) 초기화
+DETECT_VERSION = 4  # 감지 방식이 바뀌면 증가 → 이전 기준값(캘리브레이션) 초기화
 # 3: 밝은 테두리 픽셀 조건 추가, 여러 프레임 기준 측정, 테두리 선(line) 감지 모드 (2026-12 테두리 깜빡임 대응)
+# 4: line 모드 지표를 '밝은 픽셀 비율' → '가장 밝은 선의 밝기'로 변경
 
 
 @dataclass

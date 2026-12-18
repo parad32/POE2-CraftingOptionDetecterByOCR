@@ -102,21 +102,62 @@ def auto_mask(shape: tuple[int, ...]) -> np.ndarray:
     return ring_mask(Region(0, 0, w, h), None)
 
 
-def analyze(frame_bgr: np.ndarray, mask: np.ndarray | None = None) -> Metrics:
-    """프레임의 액자 띠(mask=True)에서 발광 지표를 계산."""
+def line_strength(val: np.ndarray, mask: np.ndarray) -> float:
+    """테두리 선 방식 지표: 박스 안에서 가장 밝은 픽셀 K개(K = 선 길이)의 평균 밝기 0~1.
+
+    깜빡임 최고점과 실제 발광은 '선 한 줄이 밝다'는 점은 같아서 밝은 픽셀 개수로는 구분되지 않는다
+    (2026-12 실측: 둘 다 2760픽셀 중 128픽셀). 대신 얼마나 밝은지는 다르므로 밝기 자체를 쓴다.
+    """
+    v = val[mask]
+    if v.size == 0:
+        return 0.0
+    h, w = mask.shape
+    k = max(1, min(v.size, max(w, h)))
+    top = np.partition(v, v.size - k)[v.size - k:]
+    return float(top.mean()) / 255.0
+
+
+def analyze(frame_bgr: np.ndarray, mask: np.ndarray | None = None, mode: str = "ring") -> Metrics:
+    """프레임의 측정 영역(mask=True)에서 발광 지표를 계산.
+
+    ring: 액자 띠 중 발광 픽셀 비율. line: 가장 밝은 선의 밝기 (line_strength).
+    """
     if mask is None or mask.shape != frame_bgr.shape[:2]:
-        mask = auto_mask(frame_bgr.shape)
+        mask = np.ones(frame_bgr.shape[:2], bool) if mode == "line" else auto_mask(frame_bgr.shape)
     hue, sat, val = bgr_to_hsv(frame_bgr)
-    gold = (hue <= GLOW_HUE_MAX) & (sat >= GLOW_SAT_MIN) & (val >= GLOW_VAL_MIN)
-    bright = (val >= BRIGHT_VAL_MIN) & ((hue <= BRIGHT_HUE_MAX) | (sat <= BRIGHT_SAT_MAX))
-    glow = gold | bright
     n = int(mask.sum())
     if n == 0:
         return Metrics(0.0, 0.0)
-    return Metrics(
-        glow_ratio=float(glow[mask].sum()) / n,
-        brightness=float(val[mask].mean()) / 255.0,
-    )
+    brightness = float(val[mask].mean()) / 255.0
+    if mode == "line":
+        return Metrics(glow_ratio=line_strength(val, mask), brightness=brightness)
+    gold = (hue <= GLOW_HUE_MAX) & (sat >= GLOW_SAT_MIN) & (val >= GLOW_VAL_MIN)
+    bright = (val >= BRIGHT_VAL_MIN) & ((hue <= BRIGHT_HUE_MAX) | (sat <= BRIGHT_SAT_MAX))
+    glow = gold | bright
+    return Metrics(glow_ratio=float(glow[mask].sum()) / n, brightness=brightness)
+
+
+def frame_stats(frame_bgr: np.ndarray, mask: np.ndarray) -> dict[str, float]:
+    """진단용 상세 수치 (기준을 다듬을 때 쓰는 값들)."""
+    hue, sat, val = bgr_to_hsv(frame_bgr)
+    v, s, hh = val[mask], sat[mask], hue[mask]
+    if v.size == 0:
+        return {}
+    h, w = mask.shape
+    k = max(1, min(v.size, max(w, h)))
+    idx = np.argpartition(v, v.size - k)[v.size - k:]
+    return {
+        "line": line_strength(val, mask),
+        "mean_v": float(v.mean()),
+        "p90_v": float(np.percentile(v, 90)),
+        "p99_v": float(np.percentile(v, 99)),
+        "max_v": float(v.max()),
+        "n120": int((v >= 120).sum()),
+        "n160": int((v >= 160).sum()),
+        "n200": int((v >= 200).sum()),
+        "top_h": float(hh[idx].mean()),
+        "top_s": float(s[idx].mean()),
+    }
 
 
 def is_lit(metrics: Metrics, calibration: Calibration) -> bool:

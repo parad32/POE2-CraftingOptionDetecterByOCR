@@ -148,3 +148,29 @@ def test_start_requires_unlit_calibration():
     assert "미점등 기준" in check_detection_ready(cfg)
     cfg.calibration.unlit_ratio = 0.01
     assert check_detection_ready(cfg) is None
+
+
+# ---- v1.2.2: 테두리 선 방식은 '밝은 픽셀 개수'가 아니라 '가장 밝은 선의 밝기'로 판정 ----
+def _line_box(line_v: int) -> np.ndarray:
+    """23px 높이 박스 가운데에 가로 테두리 선 한 줄 (실측: 깜빡임 최고 V≈127, 점등 V≈188)."""
+    img = np.full((23, 120, 3), 27, np.uint8)
+    img[14] = (int(line_v * 0.75), int(line_v * 0.85), line_v)  # 따뜻한 베이지 (BGR)
+    return img
+
+
+def test_line_strength_separates_pulse_from_glow():
+    pulse = analyze(_line_box(127), None, "line").glow_ratio
+    glow = analyze(_line_box(188), None, "line").glow_ratio
+    # 둘 다 선 한 줄 전체가 밝아 '개수'로는 같지만 밝기는 다르다
+    assert pulse == pytest.approx(127 / 255, abs=0.01)
+    assert glow == pytest.approx(188 / 255, abs=0.01)
+    calib = Calibration(unlit_ratio=pulse, lit_ratio=glow)
+    assert not is_lit(analyze(_line_box(127), None, "line"), calib)
+    assert is_lit(analyze(_line_box(188), None, "line"), calib)
+
+
+def test_frame_stats_keys():
+    from poe2macro.detector import frame_stats
+    st = frame_stats(_line_box(188), np.ones((23, 120), bool))
+    assert st["line"] == pytest.approx(188 / 255, abs=0.01)
+    assert st["n120"] == 120 and st["max_v"] == 188

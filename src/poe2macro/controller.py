@@ -55,7 +55,7 @@ def make_detector(cfg: Config) -> tuple[ScreenGrabber, Callable[[np.ndarray], tu
     mask = detect_mask(cfg.region, cfg.inner, cfg.detect_mode)
 
     def detect(frame) -> tuple[bool, Metrics]:
-        m = analyze(frame, mask)
+        m = analyze(frame, mask, cfg.detect_mode)
         return is_lit(m, calibration), m
 
     return grabber, detect
