@@ -32,6 +32,15 @@ $NotesFile = Join-Path $env:RUNNER_TEMP "release-notes.md"
 [IO.File]::WriteAllText($NotesFile, $Body, (New-Object Text.UTF8Encoding $false))
 
 $Path = "installer\Output\$Setup"
-gh release create $Tag $Path "$Path.sha256" --repo $Repo --title "POE2 Craft Macro $Tag" --notes-file $NotesFile --latest
-if ($LASTEXITCODE -ne 0) { throw "gh release create 실패" }
+gh release view $Tag --repo $Repo *> $null
+if ($LASTEXITCODE -eq 0) {
+    # GitHub 웹에서 릴리즈를 먼저 만든 경우: 설치파일을 올리고 본문·제목을 맞춘다
+    gh release upload $Tag $Path "$Path.sha256" --repo $Repo --clobber
+    if ($LASTEXITCODE -ne 0) { throw "gh release upload 실패" }
+    gh release edit $Tag --repo $Repo --title "POE2 Craft Macro $Tag" --notes-file $NotesFile --draft=false --latest
+    if ($LASTEXITCODE -ne 0) { throw "gh release edit 실패" }
+} else {
+    gh release create $Tag $Path "$Path.sha256" --repo $Repo --title "POE2 Craft Macro $Tag" --notes-file $NotesFile --latest
+    if ($LASTEXITCODE -ne 0) { throw "gh release create 실패" }
+}
 Write-Host "릴리즈 완료: https://github.com/$Repo/releases/tag/$Tag"

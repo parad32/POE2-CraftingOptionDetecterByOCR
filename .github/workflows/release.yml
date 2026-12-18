@@ -5,6 +5,8 @@ name: release
 on:
   push:
     tags: ["v*"]
+  release:
+    types: [published]  # GitHub 웹에서 새 태그로 릴리즈를 만든 경우에도 빌드
   workflow_dispatch:
     inputs:
       tag:
@@ -14,13 +16,17 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ inputs.tag || github.event.release.tag_name || github.ref_name }}  # 태그 푸시 + 릴리즈 게시가 겹쳐도 한 번만
+  cancel-in-progress: false
+
 jobs:
   build-and-release:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag || github.ref }}
+          ref: ${{ inputs.tag || github.event.release.tag_name || github.ref }}
 
       - uses: actions/setup-python@v5
         with:
@@ -40,5 +46,5 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
         run: powershell -ExecutionPolicy Bypass -File installer\ci_release.ps1
