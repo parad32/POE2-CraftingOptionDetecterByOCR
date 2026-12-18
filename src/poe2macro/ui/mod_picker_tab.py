@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
 from poe2macro.config import Config, RegexFavorite
 from poe2macro.mod_data import ClassMods, DataInfo, Family, ItemClass, ModDataError, load_class, load_index, tag_label
 from poe2macro.regex_builder import BuildResult, build, join_patterns, quote_for_search
+from poe2macro.weights import PickChance, any_of, chances, format_chance
 from poe2macro.ui.collapsible import Section
 from poe2macro.ui.flow_layout import FlowLayout
 from poe2macro.ui.mod_tree import ModTree
@@ -54,7 +55,7 @@ class BasketRow(QWidget):
 
     removed = Signal(str)
 
-    def __init__(self, family: Family, min_tier: int, result: BuildResult):
+    def __init__(self, family: Family, min_tier: int, result: BuildResult, chance: PickChance | None = None):
         super().__init__()
         self.setObjectName("BasketRow")
         remove = QPushButton("✕")
@@ -76,6 +77,13 @@ class BasketRow(QWidget):
         layout.setContentsMargins(4, 2, 6, 2)
         layout.addWidget(remove)
         layout.addWidget(summary, 1)
+        if chance is not None:
+            prob = QLabel("분열됨 (이미 보유)" if chance.fractured else format_chance(chance.probability))
+            prob.setObjectName("ChanceText")
+            prob.setToolTip("이미 아이템에 고정된 옵션이라 확률 계산에서 제외했습니다" if chance.fractured else
+                            f"가중치 {chance.weight:,} (T1~T{min_tier} 합) ÷ 전체 가중치\n"
+                            "옵션 1개를 뽑을 때 이 옵션(이 티어 이상)이 나올 확률")
+            layout.addWidget(prob)
         layout.addWidget(regex)
 
         warnings = list(result.notes)
@@ -164,6 +172,7 @@ class ModPickerTab(QWidget):
             spin.setValue(value)
             spin.setFixedWidth(56)
             spin.valueChanged.connect(lambda _v: self._refresh_trees())
+        self.lv_max.valueChanged.connect(lambda _v: self._refresh_basket())
         row2 = QHBoxLayout()
         row2.addWidget(self.search, 1)
         row2.addSpacing(8)
@@ -190,6 +199,7 @@ class ModPickerTab(QWidget):
             box.body.layout().addWidget(tree)
             box.setMinimumWidth(320)
             tree.tierClicked.connect(self._on_tier_clicked)
+            tree.fractureClicked.connect(self._on_fracture_clicked)
         trees = QHBoxLayout()
         trees.setSpacing(8)
         trees.addWidget(self.prefix_box, 1)
@@ -224,6 +234,14 @@ class ModPickerTab(QWidget):
         bl.setContentsMargins(0, 0, 0, 0)
         bl.addWidget(self.basket_hint)
         bl.addWidget(self.basket)
+        self.chance_label = QLabel()
+        self.chance_label.setObjectName("ChanceSummary")
+        self.chance_label.setWordWrap(True)
+        self.chance_label.setToolTip(
+            "장비의 모든 접두어·접미어 티어가 가중치만큼 들어 있는 주머니에서 옵션 1개를 뽑는다고 보고 계산합니다.\n"
+            "아이템 레벨(필터의 최대값)보다 높은 티어와 분열된 옵션 계열은 주머니에서 뺍니다.\n"
+            "가중치는 PoE2DB의 추정값이라 실제 게임 확률과 다를 수 있습니다.")
+        bl.addWidget(self.chance_label)
 
         # ⑥ 결과
         self.preview = QLineEdit()
@@ -343,6 +361,7 @@ class ModPickerTab(QWidget):
         if self._mods is not None:
             self._rebuild_tag_chips()
         self._refresh_trees()
+        self._refresh_basket()  # 아이템 레벨이 바뀌었을 수 있음 → 확률 다시 계산
 
     def _filtered(self, families: list[Family]) -> list:
         query = _norm(self.search.text())
@@ -370,9 +389,31 @@ class ModPickerTab(QWidget):
             total += len(rows)
             expanded = tree.expanded_keys()
             tree.picks = picks
+            tree.fractured_key = self._fractured_key()
             tree.set_content(rows, expanded)
             box.title.setText(f"{title}  {len(rows)}")
         self.tree_stack.setCurrentIndex(0 if total else 1)
+
+    # ================================================================ 분열
+    def _fractured_key(self) -> str | None:
+        if self._mods is None:
+            return None
+        key = self.config.db_fractured.get(self._mods.item_class.slug)
+        return key if key and self._mods.family(key) is not None else None
+
+    def _on_fracture_clicked(self, key: str) -> None:
+        """장비당 분열은 최대 1개: 같은 계열을 다시 누르면 해제, 다른 계열을 누르면 그쪽으로 이동."""
+        slug = self._mods.item_class.slug
+        if self.config.db_fractured.get(slug) == key:
+            del self.config.db_fractured[slug]
+        else:
+            self.config.db_fractured[slug] = key
+        fractured = self._fractured_key()
+        for tree in (self.prefix_tree, self.suffix_tree):
+            tree.fractured_key = fractured
+            tree.refresh()
+        self._refresh_basket()
+        self.changed.emit()
 
     # ================================================================ 선택 바구니
     def _current_picks(self) -> list[dict]:
@@ -435,14 +476,19 @@ class ModPickerTab(QWidget):
         return [r.pattern for _f, _t, r in self._picked()]
 
     def _refresh_basket(self) -> None:
+        if self._mods is None:
+            return
         self.basket.clear()
         stale = []
+        bag, picked = chances(self._mods, self._picks_map(), self.lv_max.value(), self._fractured_key())
+        by_key = {c.family.key: c for c in picked}
         for p in self._current_picks():
             family = self._mods.family(p["key"])
             if family is None:  # 데이터가 바뀌어 사라진 계열
                 stale.append(p)
                 continue
-            row = BasketRow(family, int(p["min_tier"]), self._result(family, int(p["min_tier"])))
+            row = BasketRow(family, int(p["min_tier"]), self._result(family, int(p["min_tier"])),
+                            by_key.get(family.key))
             row.removed.connect(self._remove_pick)
             item = QListWidgetItem()
             item.setSizeHint(row.sizeHint())
@@ -456,7 +502,20 @@ class ModPickerTab(QWidget):
         self.basket.setVisible(has)
         self.basket_hint.setVisible(not has)
         self.basket_section.title.setText(f"선택한 옵션  {self.basket.count()}")
+        self._update_chances(bag, picked)
         self._update_preview()
+
+    def _update_chances(self, bag, picked: list[PickChance]) -> None:
+        lines = [f"가중치 합  접두 {bag.prefix:,} + 접미 {bag.suffix:,} = {bag.total:,}"
+                 + (f"  (아이템 레벨 {bag.item_level} 기준)" if bag.item_level < 100 else "")]
+        fractured = self._fractured_key()
+        if fractured:
+            name = self._mods.family(fractured).template.replace("|", " / ")
+            lines.append(f"분열: {name}  −{bag.excluded:,}")
+        live = [c for c in picked if not c.fractured]
+        if len(live) > 1:
+            lines.append(f"선택한 옵션 중 하나가 나올 확률  {format_chance(any_of(live))}")
+        self.chance_label.setText("\n".join(lines))
 
     # ================================================================ 결과
     def _copy_text(self) -> str:

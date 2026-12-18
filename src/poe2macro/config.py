@@ -99,6 +99,7 @@ class Config:
     # 옵션 DB 탭
     db_slug: str = "Body_Armours_str"
     db_picks: list[dict] = field(default_factory=list)  # [{slug, key, min_tier}]
+    db_fractured: dict[str, str] = field(default_factory=dict)  # {장비 slug: 분열된 계열 key} (장비당 최대 1개)
     db_window_size: list[int] = field(default_factory=list)  # 옵션 DB 탭에서의 창 크기 [w, h]
     # 연속 제작 탭
     batch_grid: Region | None = None  # 12x12 보관함 영역 (정사각형)

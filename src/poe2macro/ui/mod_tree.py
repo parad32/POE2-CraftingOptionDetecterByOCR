@@ -27,6 +27,9 @@ BADGES = (  # (배경, 글자)
     (QColor("#5a2f2f"), QColor("#f0c8c0")),  # 최고 티어 레벨
     (QColor("#2a2622"), QColor("#8b8257")),  # 가중치
 )
+C_FRACTURED = QColor("#A29160")  # 게임의 분열 옵션 글자색
+C_FRACTURED_TEXT = QColor("#1a1408")
+C_PILL_OFF = QColor("#5a4526")
 RANGE_SPLIT = re.compile(r"(\([^)]*—[^)]*\)|[+-]?\d+(?:\.\d+)?)")
 
 
@@ -64,11 +67,37 @@ class ModTreeDelegate(QStyledItemDelegate):
             p.drawText(QRect(x, rect.y(), 16, rect.height()), Qt.AlignVCenter, "✔")
         x += 16
         badges_w = self._paint_badges(p, rect, [str(len(family.tiers)), str(family.top_level), str(family.weight)])
+        fractured = family.key == self.tree.fractured_key
+        pill_w = self._paint_fracture_pill(p, rect, badges_w, family.key, fractured)
         text = family.template.replace("|", " / ")
-        avail = rect.right() - badges_w - 8 - x
-        p.setPen(C_GOLD if picked is not None else C_MOD)
+        avail = rect.right() - badges_w - pill_w - 12 - x
+        p.setPen(C_FRACTURED if fractured else (C_GOLD if picked is not None else C_MOD))
         p.drawText(QRect(x, rect.y(), avail, rect.height()), Qt.AlignVCenter,
                    fm.elidedText(text, Qt.ElideRight, avail))
+
+    def _paint_fracture_pill(self, p: QPainter, rect: QRect, badges_w: int, key: str, on: bool) -> int:
+        """배지 왼쪽의 [분열] 버튼. 클릭 영역은 트리가 기억해 두었다가 판정한다."""
+        font = QFont(p.font())
+        font.setPointSizeF(max(7.0, font.pointSizeF() - 1.5))
+        p.setFont(font)
+        fm = QFontMetrics(font)
+        w = fm.horizontalAdvance("분열") + 12
+        h = fm.height() + 2
+        pill = QRect(rect.right() - badges_w - 6 - w, rect.y() + (rect.height() - h) // 2, w, h)
+        self.tree.fracture_rects[key] = pill
+        if on:
+            p.setPen(Qt.NoPen)
+            p.setBrush(C_FRACTURED)
+            p.drawRoundedRect(pill, 3, 3)
+            p.setPen(C_FRACTURED_TEXT)
+        else:
+            p.setPen(QPen(C_PILL_OFF, 1))
+            p.setBrush(Qt.NoBrush)
+            p.drawRoundedRect(pill.adjusted(0, 0, -1, -1), 3, 3)
+            p.setPen(C_MUTED)
+        p.drawText(pill, Qt.AlignCenter, "분열")
+        p.setFont(QFont(self.tree.font()))
+        return w + 6
 
     def _paint_badges(self, p: QPainter, rect: QRect, texts: list[str], styles=BADGES) -> int:
         font = QFont(p.font())
@@ -78,8 +107,11 @@ class ModTreeDelegate(QStyledItemDelegate):
         x = rect.right()
         h = fm.height() + 2
         y = rect.y() + (rect.height() - h) // 2
+        # 배지 너비를 자릿수 기준으로 고정 → [분열] 버튼과 배지가 행마다 같은 세로줄에 정렬됨
+        mins = {0: fm.horizontalAdvance("00"), 1: fm.horizontalAdvance("00"), 2: fm.horizontalAdvance("0000")}
         for text, (bg, fg) in reversed(list(zip(texts, styles))):
-            w = max(fm.horizontalAdvance(text) + 10, 24)
+            kind = BADGES.index((bg, fg)) if (bg, fg) in BADGES else 2
+            w = max(fm.horizontalAdvance(text), mins[kind]) + 10
             x -= w
             badge = QRect(x, y, w, h)
             p.setPen(Qt.NoPen)
@@ -131,6 +163,7 @@ class ModTreeDelegate(QStyledItemDelegate):
 
 class ModTree(QTreeWidget):
     tierClicked = Signal(str, int)  # family key, tier
+    fractureClicked = Signal(str)  # family key
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -145,16 +178,22 @@ class ModTree(QTreeWidget):
         self.setFocusPolicy(Qt.NoFocus)
         self.setItemDelegate(ModTreeDelegate(self))
         self.picks: dict[str, int] = {}
+        self.fractured_key: str | None = None
+        self.fracture_rects: dict[str, QRect] = {}  # 계열 key → [분열] 버튼 위치 (뷰포트 좌표, 그릴 때 갱신)
+        self._pill_key: str | None = None
         self.itemClicked.connect(self._on_clicked)
 
     def set_content(self, rows: list[tuple[Family, list[Tier]]], expanded: set[str]) -> None:
         self.clear()
+        self.fracture_rects.clear()
         for family, tiers in rows:
             top = QTreeWidgetItem([family.template])
             top.setData(0, ROLE, ("family", family))
             tags = ", ".join(tag_label(t) for t in sorted(family.tags))
             top.setToolTip(0, f"{family.template.replace('|', ' / ')}\n태그: {tags}\n"
-                              f"티어 {len(family.tiers)}개 · 최고 티어 Lv{family.top_level} · 가중치 {family.weight}")
+                              f"티어 {len(family.tiers)}개 · 최고 티어 Lv{family.top_level} · 가중치 {family.weight}"
+                              f" (전체 티어 합 {sum(t.weight for t in family.tiers):,})\n"
+                              "[분열]: 이 옵션이 분열되어 아이템에 고정된 경우 클릭 (장비당 1개, 확률 계산에서 제외)")
             for tier in tiers:
                 child = QTreeWidgetItem([""])
                 child.setData(0, ROLE, ("tier", family, tier))
@@ -173,9 +212,23 @@ class ModTree(QTreeWidget):
                 keys.add(item.data(0, ROLE)[1].key)
         return keys
 
+    def mousePressEvent(self, event) -> None:
+        self._pill_key = None
+        item = self.itemAt(event.position().toPoint())
+        data = item.data(0, ROLE) if item else None
+        if data and data[0] == "family":
+            pill = self.fracture_rects.get(data[1].key)
+            if pill is not None and pill.contains(event.position().toPoint()):
+                self._pill_key = data[1].key
+        super().mousePressEvent(event)
+
     def _on_clicked(self, item: QTreeWidgetItem, _col: int) -> None:
         data = item.data(0, ROLE)
         if not data:
+            return
+        if data[0] == "family" and self._pill_key == data[1].key:
+            self._pill_key = None
+            self.fractureClicked.emit(data[1].key)  # [분열] 버튼: 펼치지 않음
             return
         if data[0] == "family":
             item.setExpanded(not item.isExpanded())
