@@ -155,8 +155,8 @@ def batch_diagram() -> None:
     p.setPen(QPen(QColor("#e62828"), 2))
     p.setBrush(Qt.NoBrush)
     p.drawRect(QRectF(gx - 1, gy - 1, 12 * cs + 2, 12 * cs + 2))
-    stash_tab = tab_button(gx, 40, "인벤토리 열기")
-    marker(stash_tab.x(), stash_tab.y(), "⑤ 인벤토리 열기", -40, -36)
+    stash_tab = tab_button(gx, 40, "보관함 탭")
+    marker(stash_tab.x(), stash_tab.y(), "⑤ 보관함 탭", -40, -36)
 
     # 제작대
     bx, by = 360, 170
@@ -169,9 +169,9 @@ def batch_diagram() -> None:
     p.drawRect(QRectF(bx + 8, by + 8, 74, 124))
     p.setPen(QPen(QColor("#e62828"), 2))
     p.drawRect(QRectF(bx - 4, by - 4, 98, 148))
-    bench_tab = tab_button(bx - 30, 40, "제작대 열기")
-    marker(bench_tab.x(), bench_tab.y(), "① 제작대 열기", -40, -36)
-    marker(bx + 45, by + 70, "② 제작대 넣기", 18, 40)
+    bench_tab = tab_button(bx - 30, 40, "화폐 탭 위치")
+    marker(bench_tab.x(), bench_tab.y(), "① 화폐 탭 위치", -40, -36)
+    marker(bx + 45, by + 70, "② 화폐탭 제작대", 18, 40)
     p.setPen(QColor("#8b8257"))
     p.drawText(QRect(bx - 75, by + 172, 240, 20), Qt.AlignCenter, "감지 영역 = 이 칸의 테두리")
 
@@ -191,7 +191,7 @@ def batch_diagram() -> None:
     p.setPen(QPen(QColor("#5ad06a"), 1, Qt.DashLine))
     p.setBrush(Qt.NoBrush)
     p.drawRect(QRectF(ix + 2 * ics + 2, iy + ics + 2, ics - 4, ics - 4))
-    marker(bag.x(), bag.y(), "④ 소지품 칸 (비워 두기)", 12, -34)
+    marker(bag.x(), bag.y(), "④ 인벤토리 첫 칸 (비워 두기)", 12, -34)
 
     # 순서
     p.setFont(bold)

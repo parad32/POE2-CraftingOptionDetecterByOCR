@@ -76,13 +76,13 @@ def test_full_cycle_order():
     first = f.events[:10]
     assert first == [
         f"L{CELLS[0]}",               # 1) 보관함에서 집기
-        f"L{POINTS['bench_open']}",   # 2) 제작대 열기
+        f"L{POINTS['bench_open']}",   # 2) 화폐 탭 위치
         f"L{POINTS['bench_slot']}",   # 3) 제작대에 놓기
         f"R{POINTS['chaos']}+S",      # 4) Shift + 카오스 우클릭
         f"craft3@{POINTS['bench_slot']}",
         f"L{POINTS['bench_slot']}",   # 5) 제작대에서 집기
         f"L{POINTS['bag']}",          #    소지품에 놓기
-        f"L{POINTS['stash_open']}",   # 6) 인벤토리 열기
+        f"L{POINTS['stash_open']}",   # 6) 보관함 탭
         f"L{POINTS['bag']}",          # 7) 소지품에서 집기
         f"L{CELLS[0]}",               #    원래 칸에 놓기
     ]

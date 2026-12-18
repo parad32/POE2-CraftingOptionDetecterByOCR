@@ -96,11 +96,11 @@ def _batch(start: str, stop: str) -> str:
 <li><b>좌표 5개</b>: 각 행의 <b>지정</b>을 누르고 게임 화면에서 그 위치를 클릭합니다.</li>
 </ol>
 <table>
-<tr><td class="key">① 제작대 열기</td><td>제작대 화면(탭)으로 전환하는 버튼</td></tr>
-<tr><td class="key">② 제작대 넣기</td><td>제작대의 아이템 칸 (감지 영역이 있는 칸)</td></tr>
+<tr><td class="key">① 화폐 탭 위치</td><td>제작대가 있는 화폐 탭으로 전환하는 탭 버튼</td></tr>
+<tr><td class="key">② 화폐탭 제작대</td><td>화폐 탭 제작대의 아이템 칸 (감지 영역이 있는 칸)</td></tr>
 <tr><td class="key">③ 카오스 오브</td><td>카오스 오브가 있는 칸</td></tr>
-<tr><td class="key">④ 소지품 칸</td><td>완성품을 잠시 둘 <b>비어 있는</b> 소지품 칸</td></tr>
-<tr><td class="key">⑤ 인벤토리 열기</td><td>12×12 아이템 보관함으로 돌아오는 버튼</td></tr>
+<tr><td class="key">④ 인벤토리 첫 칸</td><td>완성품을 잠시 둘 <b>비어 있는</b> 인벤토리 첫 칸</td></tr>
+<tr><td class="key">⑤ 보관함 탭</td><td>12×12 아이템 보관함으로 돌아오는 버튼</td></tr>
 </table>
 
 <h3>실행</h3>
